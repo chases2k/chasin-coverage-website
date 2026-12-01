@@ -76,6 +76,15 @@
       .blog-body blockquote{border-left:4px solid var(--cyan);background:var(--bg);border-radius:0 14px 14px 0;padding:14px 20px;color:var(--navy);font-size:19px}
       .blog-body blockquote p{margin:0}
       .blog-body pre{background:var(--bg-soft);padding:16px;border-radius:14px;overflow:auto;font-size:14px}
+      .blog-body .blog-table{margin:0 0 24px;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--border);border-radius:16px;background:var(--bg-white)}
+      .blog-body .blog-table:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+      .blog-body table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.5}
+      .blog-body th,.blog-body td{min-width:120px;padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--border)}
+      .blog-body thead th{background:var(--bg-soft);color:var(--navy);font-weight:700}
+      .blog-body tbody th{color:var(--navy);font-weight:700}
+      .blog-body tbody tr:nth-child(even){background:var(--bg)}
+      .blog-body tbody tr:last-child>*{border-bottom:0}
+      .blog-body .a-c{text-align:center}.blog-body .a-r{text-align:right}
       .blog-faq{margin:52px 0 0;scroll-margin-top:140px}
       .blog-faq h2{font-size:clamp(24px,3.4vw,30px);line-height:1.2;margin:0 0 18px}
       .blog-faq h2::before{content:"";display:block;width:44px;height:4px;border-radius:4px;background:var(--grad);margin:0 0 14px}
@@ -147,6 +156,7 @@
         .blog-shell{margin-top:-84px;padding:0 12px 64px}
         .blog-card{border-radius:20px}
         .blog-body{font-size:17px}
+        .blog-body table{font-size:15px}.blog-body th,.blog-body td{min-width:84px;padding:10px 10px}
         .blog-answer p:last-child{font-size:17.5px}
         .blog-cta-band{grid-template-columns:1fr}
         .blog-index{grid-template-columns:1fr}
