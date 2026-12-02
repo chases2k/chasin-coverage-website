@@ -549,9 +549,10 @@
       _replyto: email,
     };
 
-    const giveUp = new AbortController();
-    const giveUpTimer = setTimeout(() => giveUp.abort(), FORM_WAIT_MS);
-    try {
+    // The email send is never cancelled: a slow one still arrives. After 20 s without an answer the page also saves
+    // the message to HQ (same person, not a second lead).
+    let giveUpTimer;
+    const emailSend = (async () => {
       const res = await fetch(FORM_ENDPOINT, {
         method: "POST",
         headers: {
@@ -559,7 +560,6 @@
           Accept: "application/json",
         },
         body: JSON.stringify(payload),
-        signal: giveUp.signal,
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || String(data && data.success) === "false") {
@@ -567,6 +567,15 @@
           (data && (data.error || data.message)) || `Send failed (${res.status})`
         );
       }
+    })();
+    emailSend.catch(() => {}); // a late failure after the backup is not an error on the page
+    try {
+      await Promise.race([
+        emailSend,
+        new Promise((_, reject) => {
+          giveUpTimer = setTimeout(() => reject(new Error("slow")), FORM_WAIT_MS);
+        }),
+      ]);
       form.reset();
       // Analytics: the event name only, never what was typed
       if (typeof window.gtag === "function") window.gtag("event", "contact_form_sent");
