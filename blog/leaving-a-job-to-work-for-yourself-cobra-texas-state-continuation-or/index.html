@@ -8,7 +8,15 @@
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
 
-      gtag('config', 'G-FX1JZG5YDH');
+      // the team's own visits count as internal, which Analytics leaves out: any host but chasincoverage.com,
+      // or a browser that opened a page once with ?cc_team=1 (?cc_team=0 undoes it)
+      var ccTeam = !/(^|\.)chasincoverage\.com$/.test(location.hostname);
+      try {
+        var ccFlag = location.search.match(/[?&]cc_team=([01])/);
+        if (ccFlag) localStorage.setItem('cc_team', ccFlag[1]);
+        if (localStorage.getItem('cc_team') === '1') ccTeam = true;
+      } catch (e) {}
+      gtag('config', 'G-FX1JZG5YDH', ccTeam ? { traffic_type: 'internal' } : {});
     </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -287,7 +295,7 @@
         </aside>
         <section class="blog-more" aria-labelledby="more-title">
           <h2 id="more-title">Related guides</h2>
-          <div class="blog-grid"><a class="blog-tile" href="/blog/can-a-business-with-2-employees-get-group-health-insurance-in-texas/"><span class="blog-tile-meta">December 1, 2026 · 7 min read</span><span class="blog-tile-title">Can a Business With 2 Employees Get Group Health Insurance in Texas? The Rules in Plain Words</span><span class="blog-tile-desc">Yes. Texas law treats a business with 2 to 50 employees as a small employer, so a business with 2 or 3 employees can buy a group health insurance plan.</span><span class="blog-tile-more">Read the article →</span></a><a class="blog-tile" href="/blog/self-employed-with-a-spouse-who-has-coverage-at-work-how-to-choose/"><span class="blog-tile-meta">November 17, 2026 · 6 min read</span><span class="blog-tile-title">Self-Employed With a Spouse Who Has Coverage at Work? How to Choose Between Their Insurance Plan and Your Own</span><span class="blog-tile-desc">If your spouse's job offers health coverage for family members, joining that insurance plan is often the simplest answer, but not always the best one....</span><span class="blog-tile-more">Read the article →</span></a><a class="blog-tile" href="/blog/senators-question-insurers-about-760-000-marketplace-cancellations-how/"><span class="blog-tile-meta">October 27, 2026 · 4 min read</span><span class="blog-tile-title">Senators Question Insurers About 760,000 Marketplace Cancellations: How to Check Your Own Coverage</span><span class="blog-tile-desc">If you buy your own health insurance through HealthCare.gov, take five minutes this week to log in and confirm your plan is still active. Then open...</span><span class="blog-tile-more">Read the article →</span></a></div>
+          <div class="blog-grid"><a class="blog-tile" href="/blog/can-a-business-with-2-employees-get-group-health-insurance-in-texas/"><span class="blog-tile-meta">December 1, 2026 · 7 min read</span><span class="blog-tile-title">Can a Business With 2 Employees Get Group Health Insurance in Texas? The Rules in Plain Words</span><span class="blog-tile-desc">Yes. Texas law treats a business with 2 to 50 employees as a small employer, so a business with 2 or 3 employees can buy a group health insurance plan.</span><span class="blog-tile-more">Read the article →</span></a><a class="blog-tile" href="/blog/how-long-do-you-have-to-add-a-newborn-to-health-insurance-in-texas-the/"><span class="blog-tile-meta">December 1, 2026 · 8 min read</span><span class="blog-tile-title">How Long Do You Have to Add a Newborn to Health Insurance in Texas? The New 60-Day Rule in Plain Words</span><span class="blog-tile-desc">In Texas, you have 60 days to add a newborn to a state-regulated health insurance plan issued or renewed on or after January 1, 2026.</span><span class="blog-tile-more">Read the article →</span></a><a class="blog-tile" href="/blog/self-employed-with-a-spouse-who-has-coverage-at-work-how-to-choose/"><span class="blog-tile-meta">November 17, 2026 · 6 min read</span><span class="blog-tile-title">Self-Employed With a Spouse Who Has Coverage at Work? How to Choose Between Their Insurance Plan and Your Own</span><span class="blog-tile-desc">If your spouse's job offers health coverage for family members, joining that insurance plan is often the simplest answer, but not always the best one....</span><span class="blog-tile-more">Read the article →</span></a></div>
         </section>
       </div>
     </main>

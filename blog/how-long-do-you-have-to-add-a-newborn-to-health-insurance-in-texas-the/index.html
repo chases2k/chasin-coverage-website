@@ -8,7 +8,15 @@
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
 
-      gtag('config', 'G-FX1JZG5YDH');
+      // the team's own visits count as internal, which Analytics leaves out: any host but chasincoverage.com,
+      // or a browser that opened a page once with ?cc_team=1 (?cc_team=0 undoes it)
+      var ccTeam = !/(^|\.)chasincoverage\.com$/.test(location.hostname);
+      try {
+        var ccFlag = location.search.match(/[?&]cc_team=([01])/);
+        if (ccFlag) localStorage.setItem('cc_team', ccFlag[1]);
+        if (localStorage.getItem('cc_team') === '1') ccTeam = true;
+      } catch (e) {}
+      gtag('config', 'G-FX1JZG5YDH', ccTeam ? { traffic_type: 'internal' } : {});
     </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -305,7 +313,7 @@
         </aside>
         <section class="blog-more" aria-labelledby="more-title">
           <h2 id="more-title">Related guides</h2>
-          <div class="blog-grid"><a class="blog-tile" href="/blog/leaving-a-job-to-work-for-yourself-cobra-texas-state-continuation-or/"><span class="blog-tile-meta">November 23, 2026 · 6 min read</span><span class="blog-tile-title">Leaving a Job to Work for Yourself? COBRA, Texas State Continuation, or Your Own Health Insurance Plan</span><span class="blog-tile-desc">When you leave a job to work for yourself, you do not have to keep your old employer's coverage through COBRA. You can continue that group insurance...</span><span class="blog-tile-more">Read the article →</span></a><a class="blog-tile" href="/blog/can-a-business-with-2-employees-get-group-health-insurance-in-texas/"><span class="blog-tile-meta">December 1, 2026 · 7 min read</span><span class="blog-tile-title">Can a Business With 2 Employees Get Group Health Insurance in Texas? The Rules in Plain Words</span><span class="blog-tile-desc">Yes. Texas law treats a business with 2 to 50 employees as a small employer, so a business with 2 or 3 employees can buy a group health insurance plan.</span><span class="blog-tile-more">Read the article →</span></a><a class="blog-tile" href="/blog/marketplace-open-enrollment-dates-for-self-employed-people/"><span class="blog-tile-meta">October 19, 2026 · 4 min read</span><span class="blog-tile-title">Marketplace Open Enrollment Dates for Self-Employed People</span><span class="blog-tile-desc">November 1 through January 15. That is the yearly window HealthCare.gov lists for enrolling in, renewing, or changing a Marketplace health plan. Their...</span><span class="blog-tile-more">Read the article →</span></a></div>
+          <div class="blog-grid"><a class="blog-tile" href="/blog/leaving-a-job-to-work-for-yourself-cobra-texas-state-continuation-or/"><span class="blog-tile-meta">November 23, 2026 · 6 min read</span><span class="blog-tile-title">Leaving a Job to Work for Yourself? COBRA, Texas State Continuation, or Your Own Health Insurance Plan</span><span class="blog-tile-desc">When you leave a job to work for yourself, you do not have to keep your old employer's coverage through COBRA. You can continue that group insurance...</span><span class="blog-tile-more">Read the article →</span></a><a class="blog-tile" href="/blog/best-health-insurance-if-youre-self-employed-in-texas-how-to-pick-the/"><span class="blog-tile-meta">December 2, 2026 · 6 min read</span><span class="blog-tile-title">Best Health Insurance If You're Self-Employed in Texas: How to Pick the Right Type for You</span><span class="blog-tile-desc">The short answer: no single insurance plan is best for every self-employed Texan. If your income could earn a Marketplace tax credit, or someone in...</span><span class="blog-tile-more">Read the article →</span></a><a class="blog-tile" href="/blog/can-a-business-with-2-employees-get-group-health-insurance-in-texas/"><span class="blog-tile-meta">December 1, 2026 · 7 min read</span><span class="blog-tile-title">Can a Business With 2 Employees Get Group Health Insurance in Texas? The Rules in Plain Words</span><span class="blog-tile-desc">Yes. Texas law treats a business with 2 to 50 employees as a small employer, so a business with 2 or 3 employees can buy a group health insurance plan.</span><span class="blog-tile-more">Read the article →</span></a></div>
         </section>
       </div>
     </main>

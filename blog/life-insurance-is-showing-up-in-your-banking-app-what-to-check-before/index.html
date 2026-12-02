@@ -8,7 +8,15 @@
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
 
-      gtag('config', 'G-FX1JZG5YDH');
+      // the team's own visits count as internal, which Analytics leaves out: any host but chasincoverage.com,
+      // or a browser that opened a page once with ?cc_team=1 (?cc_team=0 undoes it)
+      var ccTeam = !/(^|\.)chasincoverage\.com$/.test(location.hostname);
+      try {
+        var ccFlag = location.search.match(/[?&]cc_team=([01])/);
+        if (ccFlag) localStorage.setItem('cc_team', ccFlag[1]);
+        if (localStorage.getItem('cc_team') === '1') ccTeam = true;
+      } catch (e) {}
+      gtag('config', 'G-FX1JZG5YDH', ccTeam ? { traffic_type: 'internal' } : {});
     </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -284,7 +292,7 @@
         </aside>
         <section class="blog-more" aria-labelledby="more-title">
           <h2 id="more-title">Related guides</h2>
-          <div class="blog-grid"><a class="blog-tile" href="/blog/term-vs-whole-life-insurance-how-to-choose-when-youre-self-employed/"><span class="blog-tile-meta">November 4, 2026 · 5 min read</span><span class="blog-tile-title">Term vs Whole Life Insurance: How to Choose When You're Self-Employed</span><span class="blog-tile-desc">For most self-employed people, the choice comes down to how long you need the coverage. Term life covers you for a set number of years and pays your...</span><span class="blog-tile-more">Read the article →</span></a><a class="blog-tile" href="/blog/how-self-employed-people-can-deduct-health-insurance-premiums/"><span class="blog-tile-meta">October 18, 2026 · 4 min read</span><span class="blog-tile-title">How Self-Employed People Can Deduct Health Insurance Premiums</span><span class="blog-tile-desc">Yes, in most cases you can. If you work for yourself and show a profit, the IRS lets you deduct what you pay for health insurance for yourself, your...</span><span class="blog-tile-more">Read the article →</span></a><a class="blog-tile" href="/blog/vision-insurance-when-youre-self-employed-what-marketplace-plans-cover/"><span class="blog-tile-meta">October 26, 2026 · 4 min read</span><span class="blog-tile-title">Vision Insurance When You're Self-Employed: What Marketplace Plans Cover and What They Don't</span><span class="blog-tile-desc">If you work for yourself, your kids' vision care is already part of every Marketplace health plan, but your own may not be. HealthCare.gov says all...</span><span class="blog-tile-more">Read the article →</span></a></div>
+          <div class="blog-grid"><a class="blog-tile" href="/blog/term-vs-whole-life-insurance-how-to-choose-when-youre-self-employed/"><span class="blog-tile-meta">November 4, 2026 · 5 min read</span><span class="blog-tile-title">Term vs Whole Life Insurance: How to Choose When You're Self-Employed</span><span class="blog-tile-desc">For most self-employed people, the choice comes down to how long you need the coverage. Term life covers you for a set number of years and pays your...</span><span class="blog-tile-more">Read the article →</span></a><a class="blog-tile" href="/blog/how-self-employed-people-can-deduct-health-insurance-premiums/"><span class="blog-tile-meta">October 18, 2026 · 4 min read</span><span class="blog-tile-title">How Self-Employed People Can Deduct Health Insurance Premiums</span><span class="blog-tile-desc">Yes, in most cases you can. If you work for yourself and show a profit, the IRS lets you deduct what you pay for health insurance for yourself, your...</span><span class="blog-tile-more">Read the article →</span></a><a class="blog-tile" href="/blog/best-health-insurance-if-youre-self-employed-in-texas-how-to-pick-the/"><span class="blog-tile-meta">December 2, 2026 · 6 min read</span><span class="blog-tile-title">Best Health Insurance If You're Self-Employed in Texas: How to Pick the Right Type for You</span><span class="blog-tile-desc">The short answer: no single insurance plan is best for every self-employed Texan. If your income could earn a Marketplace tax credit, or someone in...</span><span class="blog-tile-more">Read the article →</span></a></div>
         </section>
       </div>
     </main>
