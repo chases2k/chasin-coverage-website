@@ -560,6 +560,8 @@
         );
       }
       form.reset();
+      // Analytics: the event name only, never what was typed
+      if (typeof window.gtag === "function") window.gtag("event", "contact_form_sent");
       if (note) {
         note.classList.remove("error");
         note.textContent =

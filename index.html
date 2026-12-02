@@ -8,7 +8,15 @@
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
 
-      gtag('config', 'G-FX1JZG5YDH');
+      // the team's own visits count as internal, which Analytics leaves out: any host but chasincoverage.com,
+      // or a browser that opened a page once with ?cc_team=1 (?cc_team=0 undoes it)
+      var ccTeam = !/(^|\.)chasincoverage\.com$/.test(location.hostname);
+      try {
+        var ccFlag = location.search.match(/[?&]cc_team=([01])/);
+        if (ccFlag) localStorage.setItem('cc_team', ccFlag[1]);
+        if (localStorage.getItem('cc_team') === '1') ccTeam = true;
+      } catch (e) {}
+      gtag('config', 'G-FX1JZG5YDH', ccTeam ? { traffic_type: 'internal' } : {});
     </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -1068,7 +1076,7 @@
     </div>
 
     <script src="tap-events.js?v=20261123v1" defer></script>
-    <script src="script.js?v=20261123v1"></script>
+    <script src="script.js?v=20261202v1"></script>
     <script src="chat.js?v=20261006v5" defer></script>
   </body>
 </html>
