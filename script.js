@@ -3,6 +3,10 @@
   // First successful submit may require confirming the email (FormSubmit activation).
   // To switch to Formspree later, set FORM_ENDPOINT to https://formspree.io/f/YOUR_ID
   const FORM_ENDPOINT = "https://formsubmit.co/ajax/chasincoverage@gmail.com";
+  // Backup: when that send fails or takes over 20 seconds, the same fields go to Chase's HQ, which keeps the message
+  // as a Website lead and tells Lucy (Dec 2). The visitor sees "Saved" only when HQ confirms.
+  const FORM_BACKUP = "https://chasin-hq.chasincoverage.workers.dev/api/site/form";
+  const FORM_WAIT_MS = 20000;
 
   const year = document.getElementById("year");
   if (year) year.textContent = String(new Date().getFullYear());
@@ -545,6 +549,8 @@
       _replyto: email,
     };
 
+    const giveUp = new AbortController();
+    const giveUpTimer = setTimeout(() => giveUp.abort(), FORM_WAIT_MS);
     try {
       const res = await fetch(FORM_ENDPOINT, {
         method: "POST",
@@ -553,9 +559,10 @@
           Accept: "application/json",
         },
         body: JSON.stringify(payload),
+        signal: giveUp.signal,
       });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok) {
+      if (!res.ok || String(data && data.success) === "false") {
         throw new Error(
           (data && (data.error || data.message)) || `Send failed (${res.status})`
         );
@@ -569,12 +576,37 @@
           "Thanks - your message was sent. Chase will follow up soon.";
       }
     } catch (err) {
-      if (note) {
+      // Analytics: the event name only, never what was typed
+      if (typeof window.gtag === "function") window.gtag("event", "contact_form_failed");
+      let saved = false;
+      const backupStop = new AbortController();
+      const backupTimer = setTimeout(() => backupStop.abort(), 15000);
+      try {
+        const res = await fetch(FORM_BACKUP, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=UTF-8" },
+          body: JSON.stringify({ ...payload, _gotcha: "" }),
+          signal: backupStop.signal,
+        });
+        saved = res.ok;
+      } catch (e) {
+        saved = false;
+      } finally {
+        clearTimeout(backupTimer);
+      }
+      if (saved) {
+        form.reset();
+        if (note) {
+          note.classList.remove("error");
+          note.textContent = "Saved - Chase will follow up soon.";
+        }
+      } else if (note) {
         note.classList.add("error");
         note.textContent =
           "Could not send right now. Email chasincoverage@gmail.com or call 318-880-7508.";
       }
     } finally {
+      clearTimeout(giveUpTimer);
       if (submitBtn) {
         submitBtn.disabled = false;
         submitBtn.textContent = "Send message";
