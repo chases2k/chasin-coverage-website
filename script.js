@@ -8,6 +8,64 @@
   const FORM_BACKUP = "https://chasin-hq.chasincoverage.workers.dev/api/site/form";
   const FORM_WAIT_MS = 20000;
 
+  // One send path for every form on the site (the contact form, the quote popup). The email send is never cancelled:
+  // a slow one still arrives. After 20 s without an answer, or a failure, the same fields also go to HQ (same person,
+  // not a second lead). Answers "email", "backup", or "" when neither confirmed. onEmailFail runs before the backup.
+  // A confirmed send also tells the quote popup never to open in this browser again.
+  const sendLead = async (payload, onEmailFail) => {
+    let giveUpTimer;
+    const emailSend = (async () => {
+      const res = await fetch(FORM_ENDPOINT, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || String(data && data.success) === "false") {
+        throw new Error(
+          (data && (data.error || data.message)) || `Send failed (${res.status})`
+        );
+      }
+    })();
+    emailSend.catch(() => {}); // a late failure after the backup is not an error on the page
+    const sentOk = (how) => {
+      try { localStorage.setItem("cc_qp_done", "1"); } catch (_) { /* ignore */ }
+      return how;
+    };
+    try {
+      await Promise.race([
+        emailSend,
+        new Promise((_, reject) => {
+          giveUpTimer = setTimeout(() => reject(new Error("slow")), FORM_WAIT_MS);
+        }),
+      ]);
+      return sentOk("email");
+    } catch (err) {
+      if (onEmailFail) onEmailFail();
+      const backupStop = new AbortController();
+      const backupTimer = setTimeout(() => backupStop.abort(), 15000);
+      try {
+        const res = await fetch(FORM_BACKUP, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=UTF-8" },
+          body: JSON.stringify({ ...payload, _gotcha: "" }),
+          signal: backupStop.signal,
+        });
+        return res.ok ? sentOk("backup") : "";
+      } catch (e) {
+        return "";
+      } finally {
+        clearTimeout(backupTimer);
+      }
+    } finally {
+      clearTimeout(giveUpTimer);
+    }
+  };
+  window.ccSendLead = sendLead;
+
   const year = document.getElementById("year");
   if (year) year.textContent = String(new Date().getFullYear());
 
@@ -549,61 +607,21 @@
       _replyto: email,
     };
 
-    // The email send is never cancelled: a slow one still arrives. After 20 s without an answer the page also saves
-    // the message to HQ (same person, not a second lead).
-    let giveUpTimer;
-    const emailSend = (async () => {
-      const res = await fetch(FORM_ENDPOINT, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify(payload),
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || String(data && data.success) === "false") {
-        throw new Error(
-          (data && (data.error || data.message)) || `Send failed (${res.status})`
-        );
-      }
-    })();
-    emailSend.catch(() => {}); // a late failure after the backup is not an error on the page
     try {
-      await Promise.race([
-        emailSend,
-        new Promise((_, reject) => {
-          giveUpTimer = setTimeout(() => reject(new Error("slow")), FORM_WAIT_MS);
-        }),
-      ]);
-      form.reset();
-      // Analytics: the event name only, never what was typed
-      if (typeof window.gtag === "function") window.gtag("event", "contact_form_sent");
-      if (note) {
-        note.classList.remove("error");
-        note.textContent =
-          "Thanks - your message was sent. Chase will follow up soon.";
-      }
-    } catch (err) {
-      // Analytics: the event name only, never what was typed
-      if (typeof window.gtag === "function") window.gtag("event", "contact_form_failed");
-      let saved = false;
-      const backupStop = new AbortController();
-      const backupTimer = setTimeout(() => backupStop.abort(), 15000);
-      try {
-        const res = await fetch(FORM_BACKUP, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=UTF-8" },
-          body: JSON.stringify({ ...payload, _gotcha: "" }),
-          signal: backupStop.signal,
-        });
-        saved = res.ok;
-      } catch (e) {
-        saved = false;
-      } finally {
-        clearTimeout(backupTimer);
-      }
-      if (saved) {
+      const how = await sendLead(payload, () => {
+        // Analytics: the event name only, never what was typed
+        if (typeof window.gtag === "function") window.gtag("event", "contact_form_failed");
+      });
+      if (how === "email") {
+        form.reset();
+        // Analytics: the event name only, never what was typed
+        if (typeof window.gtag === "function") window.gtag("event", "contact_form_sent");
+        if (note) {
+          note.classList.remove("error");
+          note.textContent =
+            "Thanks - your message was sent. Chase will follow up soon.";
+        }
+      } else if (how === "backup") {
         form.reset();
         if (note) {
           note.classList.remove("error");
@@ -615,7 +633,6 @@
           "Could not send right now. Email chasincoverage@gmail.com or call 318-880-7508.";
       }
     } finally {
-      clearTimeout(giveUpTimer);
       if (submitBtn) {
         submitBtn.disabled = false;
         submitBtn.textContent = "Send message";
@@ -721,6 +738,19 @@
   window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(fill, 120); }, { passive: true });
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(fill).catch(() => {});
+  }
+})();
+
+/* Quote popup (Chase, 12-02): every page that loads script.js; privacy, terms and /hi/ don't. */
+(() => {
+  try {
+    if (document.querySelector('script[src*="quote-popup.js"]')) return;
+    const s = document.createElement("script");
+    s.src = "/quote-popup.js?v=20261202v1";
+    s.defer = true;
+    document.head.appendChild(s);
+  } catch (_) {
+    /* ignore */
   }
 })();
 
