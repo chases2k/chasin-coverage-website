@@ -90,7 +90,7 @@
     </button>
     <section class="chat-panel" id="chat-panel" role="dialog" aria-label="Chasin' Coverage assistant" hidden>
       <header class="chat-head">
-        <img class="chat-avatar" src="assets/logo-mark.png" alt="" width="34" height="34" />
+        <img class="chat-avatar" src="/assets/logo-mark.png" alt="" width="34" height="34" />
         <div class="chat-head-text">
           <strong>Chasin' Coverage Assistant</strong>
           <span>AI helper · Chase follows up personally</span>
