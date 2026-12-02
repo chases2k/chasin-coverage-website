@@ -16,8 +16,9 @@
     document.documentElement.style.setProperty("--header-offset", `${h}px`);
   };
   const stickyCta = document.getElementById("sticky-cta");
-  const heroEl = document.querySelector(".hero");
-  const contactEl = document.getElementById("contact");
+  // the home page's hero, or the town / blog page's; the bar steps aside again at the page's own booking block
+  const heroEl = document.querySelector(".hero, .town-hero, .blog-hero");
+  const contactEl = document.getElementById("contact") || document.querySelector(".town-cta-band, .blog-cta-band");
   const updateStickyCta = () => {
     if (!stickyCta || !heroEl) return;
     // Desktop: always hidden (CSS also display:none above 900px)
