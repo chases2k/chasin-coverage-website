@@ -6,7 +6,14 @@
     <atom:link href="https://chasincoverage.com/blog/feed.xml" rel="self" type="application/rss+xml" />
     <description>Plain-English answers about health insurance from licensed agent Chase Tabor.</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 01 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Best Health Insurance If You're Self-Employed in Texas: How to Pick the Right Type for You</title>
+      <link>https://chasincoverage.com/blog/best-health-insurance-if-youre-self-employed-in-texas-how-to-pick-the/</link>
+      <guid isPermaLink="true">https://chasincoverage.com/blog/best-health-insurance-if-youre-self-employed-in-texas-how-to-pick-the/</guid>
+      <pubDate>Wed, 02 Dec 2026 12:00:00 GMT</pubDate>
+      <description>The short answer: no single insurance plan is best for every self-employed Texan. If your income could earn a Marketplace tax credit, or someone in...</description>
+    </item>
     <item>
       <title>How Long Do You Have to Add a Newborn to Health Insurance in Texas? The New 60-Day Rule in Plain Words</title>
       <link>https://chasincoverage.com/blog/how-long-do-you-have-to-add-a-newborn-to-health-insurance-in-texas-the/</link>
@@ -139,13 +146,6 @@
       <guid isPermaLink="true">https://chasincoverage.com/blog/vision-insurance-when-youre-self-employed-what-marketplace-plans-cover/</guid>
       <pubDate>Mon, 26 Oct 2026 12:00:00 GMT</pubDate>
       <description>If you work for yourself, your kids' vision care is already part of every Marketplace health plan, but your own may not be. HealthCare.gov says all...</description>
-    </item>
-    <item>
-      <title>Dental Insurance When You're Self-Employed: How It Works With Marketplace Health Plans</title>
-      <link>https://chasincoverage.com/blog/dental-insurance-when-youre-self-employed-how-it-works-with/</link>
-      <guid isPermaLink="true">https://chasincoverage.com/blog/dental-insurance-when-youre-self-employed-how-it-works-with/</guid>
-      <pubDate>Fri, 23 Oct 2026 12:00:00 GMT</pubDate>
-      <description>If you work for yourself, you can get dental coverage two ways in the Marketplace: pick a health plan that already includes dental, or add a separate...</description>
     </item>
   </channel>
 </rss>
