@@ -210,4 +210,10 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
+  <url>
+    <loc>https://chasincoverage.com/blog/local-agent-or-healthcare-gov-in-texas-how-to-decide-who-helps-you/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
 </urlset>
