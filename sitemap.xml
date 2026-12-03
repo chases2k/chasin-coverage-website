@@ -38,7 +38,7 @@
   </url>
   <url>
     <loc>https://chasincoverage.com/blog/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -201,6 +201,12 @@
   <url>
     <loc>https://chasincoverage.com/blog/private-health-insurance-in-texas-not-obamacare-who-it-fits-and-who/</loc>
     <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://chasincoverage.com/blog/1099-in-texas-your-health-insurance-options-when-no-employer-covers/</loc>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
