@@ -4220,3 +4220,24 @@ body.has-sticky-cta .chat-widget {
     transform: translateY(8px) scale(0.97);
   }
 }
+
+/* Google map embed (Lana, 2026-12-05): lazy iframe, fixed box so nothing shifts */
+.map-embed {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  max-height: 360px;
+  margin: 1rem 0 1.25rem;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #e8eef6;
+}
+
+.map-embed iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
