@@ -6,7 +6,14 @@
     <atom:link href="https://chasincoverage.com/blog/feed.xml" rel="self" type="application/rss+xml" />
     <description>Plain-English answers about health insurance from licensed agent Chase Tabor.</description>
     <language>en-us</language>
-    <lastBuildDate>Fri, 04 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Can You Buy Health Insurance Any Time of Year in Texas? Your Options Outside Open Enrollment</title>
+      <link>https://chasincoverage.com/blog/can-you-buy-health-insurance-any-time-of-year-in-texas-your-options/</link>
+      <guid isPermaLink="true">https://chasincoverage.com/blog/can-you-buy-health-insurance-any-time-of-year-in-texas-your-options/</guid>
+      <pubDate>Sat, 05 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Only some kinds. In Texas, traditional health insurance is sold in open enrollment or after a life change. Some other insurance plans sell all year.</description>
+    </item>
     <item>
       <title>Can My Child Stay on My Health Insurance Until 26 in Texas? What Parents Should Know</title>
       <link>https://chasincoverage.com/blog/can-my-child-stay-on-my-health-insurance-until-26-in-texas-what/</link>
@@ -139,13 +146,6 @@
       <guid isPermaLink="true">https://chasincoverage.com/blog/term-vs-whole-life-insurance-how-to-choose-when-youre-self-employed/</guid>
       <pubDate>Wed, 04 Nov 2026 12:00:00 GMT</pubDate>
       <description>For most self-employed people, the choice comes down to how long you need the coverage. Term life covers you for a set number of years and pays your...</description>
-    </item>
-    <item>
-      <title>How a Health Savings Account Works When You're Self-Employed</title>
-      <link>https://chasincoverage.com/blog/how-a-health-savings-account-works-when-youre-self-employed/</link>
-      <guid isPermaLink="true">https://chasincoverage.com/blog/how-a-health-savings-account-works-when-youre-self-employed/</guid>
-      <pubDate>Mon, 02 Nov 2026 12:00:00 GMT</pubDate>
-      <description>A health savings account, or HSA, is a savings account for medical costs that you can open on your own when you work for yourself, as long as you're...</description>
     </item>
   </channel>
 </rss>
