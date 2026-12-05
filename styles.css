@@ -4296,3 +4296,36 @@ body.has-sticky-cta .chat-widget {
     justify-content: center;
   }
 }
+
+/* Home H1 is the search term; the slogan is the big line under it (Lana, 2026-12-05) */
+.hero .hero-title {
+  font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin: 0 0 0.6rem;
+  color: var(--navy);
+}
+
+.hero .hero-slogan {
+  font-family: var(--display);
+  font-size: clamp(2.35rem, 4.8vw, 3.55rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+  color: var(--navy);
+  margin: 0 0 1.15rem;
+}
+
+@media (max-width: 900px) {
+  .hero .hero-title {
+    font-size: clamp(1.2rem, 5.2vw, 1.45rem);
+    margin-bottom: 0.4rem;
+  }
+
+  .hero .hero-slogan {
+    font-size: clamp(1.95rem, 8.6vw, 2.45rem);
+    line-height: 1.08;
+    margin-bottom: 0.65rem;
+  }
+}
