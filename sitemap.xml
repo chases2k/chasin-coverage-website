@@ -264,4 +264,10 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
+  <url>
+    <loc>https://chasincoverage.com/blog/epo-vs-ppo-in-texas-which-health-insurance-plan-type-fits-you-and-your/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
 </urlset>
