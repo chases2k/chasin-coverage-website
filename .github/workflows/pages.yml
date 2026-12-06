@@ -37,15 +37,18 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
 
-  # Tell Bing (IndexNow: Bing, Copilot, ChatGPT search, DuckDuckGo) about blog pages this push added or changed, once
-  # they're live. A separate job that can't block or break the deploy above. Run it by hand (Actions > Run workflow)
-  # to resubmit every blog page.
+  # Tell Bing (IndexNow: Bing, Copilot, ChatGPT search, DuckDuckGo) about every public page that went live since the
+  # last successful deploy: blog posts and /blog/, the home page, town and service pages, any page added later. Pages
+  # marked noindex are skipped, and so are assets (CSS, JS). It compares with the last deploy that succeeded, not the
+  # previous push, so the pages of a failed or cancelled deploy go out with the next one that works. A separate job
+  # that can't block or break the deploy above. Run it by hand (Actions > Run workflow) to resubmit every page.
   indexnow:
     needs: deploy
     runs-on: ubuntu-latest
     continue-on-error: true
     permissions:
       contents: read
+      actions: read
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -56,16 +59,30 @@ jobs:
         env:
           BEFORE: ${{ github.event.before }}
           EVENT: ${{ github.event_name }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           KEY=$(ls | grep -E '^[0-9a-f]{32}\.txt$' | head -1 | sed 's/\.txt$//')
           if [ -z "$KEY" ]; then echo "No IndexNow key file at the site root."; exit 0; fi
-          if [ "$EVENT" = "workflow_dispatch" ] && [ -f blog/posts.json ]; then
-            URLS=$( (echo "https://chasincoverage.com/blog/"; jq -r '.[].slug | "https://chasincoverage.com/blog/\(.)/"' blog/posts.json) )
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            FILES=$(git ls-files '*.html')
           else
-            if [ -n "$BEFORE" ] && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then FILES=$(git diff --name-only "$BEFORE" HEAD); else FILES=$(git show --name-only --format= HEAD); fi
-            URLS=$(echo "$FILES" | grep -E '^blog/(.+/)?index\.html$' | sed -E 's#index\.html$##; s#^#https://chasincoverage.com/#')
+            # The newest run that finished as success; this run is still going, so it is never its own base.
+            BASE=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/pages.yml/runs?branch=main&status=success&per_page=1" --jq '.workflow_runs[0].head_sha' 2>/dev/null || true)
+            if [ -z "$BASE" ] || ! git cat-file -e "$BASE^{commit}" 2>/dev/null; then echo "No successful run found; using the previous push."; BASE=$BEFORE; fi
+            if [ -n "$BASE" ] && git cat-file -e "$BASE^{commit}" 2>/dev/null; then
+              echo "Pages changed since $BASE:"
+              FILES=$(git diff --name-only --diff-filter=d "$BASE" HEAD -- '*.html')
+            else
+              FILES=$(git show --name-only --format= HEAD -- '*.html')
+            fi
           fi
-          if [ -z "$URLS" ]; then echo "No blog pages changed in this push."; exit 0; fi
+          URLS=""
+          for F in $FILES; do
+            [ -f "$F" ] || continue
+            if grep -oiE '<meta[^>]*robots[^>]*>' "$F" | grep -qi noindex; then echo "Skipped (noindex): $F"; continue; fi
+            URLS="$URLS https://chasincoverage.com/$(echo "$F" | sed -E 's#(^|/)index\.html$#\1#')"
+          done
+          if [ -z "$URLS" ]; then echo "No public pages changed."; exit 0; fi
           BODY=$(printf '%s\n' $URLS | jq -R . | jq -s --arg key "$KEY" '{host: "chasincoverage.com", key: $key, keyLocation: ("https://chasincoverage.com/" + $key + ".txt"), urlList: .}')
           echo "$BODY"
           curl -s -w "\nIndexNow answered HTTP %{http_code}\n" -X POST "https://api.indexnow.org/indexnow" -H "content-type: application/json; charset=utf-8" -d "$BODY"
