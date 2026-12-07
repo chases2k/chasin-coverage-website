@@ -6,7 +6,14 @@
     <atom:link href="https://chasincoverage.com/blog/feed.xml" rel="self" type="application/rss+xml" />
     <description>Plain-English answers about health insurance from licensed agent Chase Tabor.</description>
     <language>en-us</language>
-    <lastBuildDate>Sun, 06 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Can a Health Insurance Company Drop You for Getting Sick in Texas? Your Rights in Plain Words</title>
+      <link>https://chasincoverage.com/blog/can-a-health-insurance-company-drop-you-for-getting-sick-in-texas-your/</link>
+      <guid isPermaLink="true">https://chasincoverage.com/blog/can-a-health-insurance-company-drop-you-for-getting-sick-in-texas-your/</guid>
+      <pubDate>Mon, 07 Dec 2026 12:00:00 GMT</pubDate>
+      <description>No. In Texas, an insurance company can't cancel traditional health insurance just because you got sick or filed claims.</description>
+    </item>
     <item>
       <title>EPO vs PPO in Texas: Which Health Insurance Plan Type Fits You and Your Doctors</title>
       <link>https://chasincoverage.com/blog/epo-vs-ppo-in-texas-which-health-insurance-plan-type-fits-you-and-your/</link>
@@ -139,13 +146,6 @@
       <guid isPermaLink="true">https://chasincoverage.com/blog/is-a-health-care-sharing-ministry-the-same-as-health-insurance-what/</guid>
       <pubDate>Wed, 18 Nov 2026 12:00:00 GMT</pubDate>
       <description>No. In Texas, a health care sharing ministry is not health insurance. The Texas Department of Insurance (TDI) calls it &quot;a non-insurance arrangement...</description>
-    </item>
-    <item>
-      <title>Self-Employed With a Spouse Who Has Coverage at Work? How to Choose Between Their Insurance Plan and Your Own</title>
-      <link>https://chasincoverage.com/blog/self-employed-with-a-spouse-who-has-coverage-at-work-how-to-choose/</link>
-      <guid isPermaLink="true">https://chasincoverage.com/blog/self-employed-with-a-spouse-who-has-coverage-at-work-how-to-choose/</guid>
-      <pubDate>Tue, 17 Nov 2026 12:00:00 GMT</pubDate>
-      <description>If your spouse's job offers health coverage for family members, joining that insurance plan is often the simplest answer, but not always the best one....</description>
     </item>
   </channel>
 </rss>
