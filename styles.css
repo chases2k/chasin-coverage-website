@@ -1703,6 +1703,16 @@ body.has-sticky-cta {
   flex: 1;
 }
 
+/* Home reviews layout (Chase 12-06: short review beside the wide card, long reviews paired). Rows add up to 6 columns. */
+@media (min-width: 901px) {
+  #reviews .review-grid { grid-template-columns: repeat(6, 1fr); }
+  #reviews .review-grid > .review-card { grid-column: span 3; }
+  #reviews .review-grid > .review-card-featured { grid-column: span 4; }
+  #reviews .review-grid > .review-card-short { grid-column: span 2; }
+}
+
+.review-card-short .review-text { font-size: 1.02rem; }
+
 .review-meta {
   display: flex;
   align-items: center;
