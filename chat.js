@@ -26,7 +26,7 @@
   const ABSENT_NOTICE_HTML =
     'The AI helper is offline right now — but Chase is one tap away:<br>' +
     '<a href="tel:+13188807508">Call or text 318-880-7508</a> · ' +
-    '<a href="mailto:chasincoverage@gmail.com">Email</a> · ' +
+    '<a href="mailto:chase@chasincoverage.com">Email</a> · ' +
     '<a href="#book">Book a time</a>';
 
   // Offline brain: preset answers for the most common visitor questions.
@@ -52,7 +52,7 @@
     { k: ["dental", "vision", "life insurance", "medicare"],
       a: "Chase covers Medical, Life, Dental, and Vision for individuals, families, and small businesses. Tell him what you need on the free call and he'll point you the right way." },
     { k: ["contact", "phone", "number", "call", "text", "email", "reach", "reach you", "get in touch", "contact you", "talk to", "talk with", "speak to", "speak with", "phone number", "email address", "your number", "book", "schedule", "calendly"],
-      a: 'Easiest: <a href="#book">book a free 15-minute call</a>. Or <a href="tel:+13188807508">call/text 318-880-7508</a> · <a href="mailto:chasincoverage@gmail.com">chasincoverage@gmail.com</a>.', isHTML: true },
+      a: 'Easiest: <a href="#book">book a free 15-minute call</a>. Or <a href="tel:+13188807508">call/text 318-880-7508</a> · <a href="mailto:chase@chasincoverage.com">chase@chasincoverage.com</a>.', isHTML: true },
     { k: ["hello", "hi there", "hey", "what do you help", "what do you do", "help with"],
       a: "Chase helps with Medical, Life, Dental, and Vision coverage — job changes, COBRA, early retirement, or a plan review. The free 15-minute call is the fastest way to real answers." },
     { k: ["human", "real person", "chase", "are you", "ai", "robot", "bot"],

@@ -239,7 +239,7 @@ body.qp-on .sticky-cta,body.qp-on .chat-widget{visibility:hidden}
           send.disabled = false;
           send.textContent = "Get my free quote";
           note.classList.add("err");
-          note.textContent = "Could not send right now. Email chasincoverage@gmail.com or call 318-880-7508.";
+          note.textContent = "Could not send right now. Email chase@chasincoverage.com or call 318-880-7508.";
         }
       });
       const done = (msg) => {

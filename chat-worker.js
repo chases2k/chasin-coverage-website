@@ -25,7 +25,7 @@ FACTS YOU MAY SHARE:
 - Lines of coverage: Medical, Life, Dental, and Vision for individuals, families, and small businesses (even 2-3 person teams).
 - Consults are free, 15 minutes, no pressure. Chase is paid by carriers when someone enrolls, so clients never pay a guidance fee.
 - Service area: most US states EXCEPT CA, CT, WA, OR, NM, NY, NJ, NH, MA, ME, MN, ND, ID, HI, RI, AK.
-- Contact: call or text 318-880-7508, email chasincoverage@gmail.com, book at https://calendly.com/chasincoverage/15-minute-meeting
+- Contact: call or text 318-880-7508, email chase@chasincoverage.com, book at https://calendly.com/chasincoverage/15-minute-meeting
 - Chase helps with job changes, COBRA, special enrollment windows, pre-65 early retirement, PPO/network questions, and plan reviews before auto-renewal.
 
 HARD RULES:

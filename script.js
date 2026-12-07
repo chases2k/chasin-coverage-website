@@ -630,7 +630,7 @@
       } else if (note) {
         note.classList.add("error");
         note.textContent =
-          "Could not send right now. Email chasincoverage@gmail.com or call 318-880-7508.";
+          "Could not send right now. Email chase@chasincoverage.com or call 318-880-7508.";
       }
     } finally {
       if (submitBtn) {
