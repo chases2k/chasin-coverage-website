@@ -168,6 +168,9 @@
     return e;
   }
 
+  // IRS Topic 502 (checked 2026-12-08): medical expenses on Schedule A count only above 7.5% of AGI.
+  var SCHED_A = " If you itemize, the IRS says premiums you can't deduct on Schedule 1, line 17, can be counted with your other medical and dental expenses on Schedule A (Form 1040). There, only the part of your total medical and dental expenses (not paid by insurance or otherwise) above 7.5% of your adjusted gross income is deductible.";
+
   var LIMIT_TEXT = {
     premiums: function (r) {
       return "Your premiums. Your net earnings limit (Form 7206, line 13) is " + money(r.line13) +
@@ -175,13 +178,13 @@
     },
     earnings: function (r) {
       return "The net earnings limit (Form 7206, line 13). The deduction can't be more than your net profit minus the deductible part of self-employment tax and any retirement plan contributions: " +
-        money(r.line13) + ". The other " + money(r.overLimit) + " of premiums can't go on Schedule 1, line 17. If you itemize, the IRS says premiums not deductible there can be included as medical expenses on Schedule A (Form 1040).";
+        money(r.line13) + ". The other " + money(r.overLimit) + " of premiums can't go on Schedule 1, line 17." + SCHED_A;
     },
     limitZero: function () {
-      return "The net earnings limit (Form 7206, line 13). After subtracting the deductible part of self-employment tax and retirement plan contributions from your net profit, nothing is left, so the estimate is $0. If you itemize, the IRS says premiums not deductible on Schedule 1, line 17, can be included as medical expenses on Schedule A (Form 1040).";
+      return "The net earnings limit (Form 7206, line 13). After subtracting the deductible part of self-employment tax and retirement plan contributions from your net profit, nothing is left, so the estimate is $0." + SCHED_A;
     },
     noProfit: function () {
-      return "No net profit. The deduction needs a net profit from the business the plan is set up under (Form 7206 instructions), so the estimate is $0. If you itemize, the IRS says premiums not deductible on Schedule 1, line 17, can be included as medical expenses on Schedule A (Form 1040).";
+      return "No net profit. The deduction needs a net profit from the business the plan is set up under (Form 7206 instructions), so the estimate is $0." + SCHED_A;
     },
     noPremiums: function () {
       return "No premiums entered. Add what you paid for health insurance in " + RULES.year + " to see an estimate.";

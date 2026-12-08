@@ -1,23 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-FX1JZG5YDH"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      // the team's own visits count as internal, which Analytics leaves out: any host but chasincoverage.com,
-      // or a browser that opened a page once with ?cc_team=1 (?cc_team=0 undoes it)
-      var ccTeam = !/(^|\.)chasincoverage\.com$/.test(location.hostname);
-      try {
-        var ccFlag = location.search.match(/[?&]cc_team=([01])/);
-        if (ccFlag) localStorage.setItem('cc_team', ccFlag[1]);
-        if (localStorage.getItem('cc_team') === '1') ccTeam = true;
-      } catch (e) {}
-      gtag('config', 'G-FX1JZG5YDH', ccTeam ? { traffic_type: 'internal' } : {});
-    </script>
+    <!-- Calculator page: no Google tag, Google Fonts or chat. It loads nothing from outside the site and stores nothing. -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="only light" />
@@ -37,11 +21,6 @@
     <meta name="twitter:image" content="https://chasincoverage.com/assets/og-image.png" />
     <link rel="icon" href="/assets/logo.webp" type="image/webp" />
     <link rel="icon" href="/assets/logo.png" type="image/png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Outfit:wght@500;600;700;800&display=swap" />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-    <noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" /></noscript>
     <link rel="stylesheet" href="/styles.css" />
     <style>
       .town-hero{position:relative;overflow:hidden;background:var(--banner-bg);color:#fff;padding:52px 20px 132px}
@@ -155,7 +134,7 @@
       @media (max-width:480px){.dde{padding:18px 14px}.dde-result{padding:16px 12px}.dde-lines table{font-size:14px}.dde-lines th,.dde-lines td{padding:7px 6px}.dde-lines caption{padding:9px 8px}}
     </style>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Self-Employed Health Insurance Deduction Calculator for 2026","url":"https://chasincoverage.com/self-employed-health-insurance-deduction-calculator/","description":"Estimate your 2026 self-employed health insurance deduction with the IRS Form 7206 rules, and see which limit applies. An estimate, not tax advice.","inLanguage":"en-US","dateModified":"2026-12-08","isPartOf":{"@type":"WebSite","name":"Chasin' Coverage","url":"https://chasincoverage.com/"},"publisher":{"@type":"InsuranceAgency","name":"Chasin' Coverage","url":"https://chasincoverage.com/"}}</script>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does the self-employed health insurance deduction lower my self-employment tax?","acceptedAnswer":{"@type":"Answer","text":"No. The IRS says you can't subtract it when you figure net earnings for self-employment tax. It lowers the income your income tax is figured on."}},{"@type":"Question","name":"What happens to premiums over the limit?","acceptedAnswer":{"@type":"Answer","text":"They can't go on Schedule 1, line 17. If you itemize, the IRS says premiums not deductible there can be included as medical expenses on Schedule A (Form 1040). Don't count the amount you deducted on line 17 again on Schedule A."}},{"@type":"Question","name":"My spouse's job offers a health plan. Can I still deduct my premiums?","acceptedAnswer":{"@type":"Answer","text":"Not for any month you were eligible to join a subsidized plan through your spouse's employer, even if you didn't join. Months when no such plan was open to you can still count."}},{"@type":"Question","name":"Do I have to file Form 7206?","acceptedAnswer":{"@type":"Answer","text":"The IRS requires Form 7206 if you had more than one source of income subject to self-employment tax, you file Form 2555, or you're counting long-term care premiums. Otherwise you can use the worksheet in the Form 1040 instructions."}},{"@type":"Question","name":"Is what I type into the calculator saved?","acceptedAnswer":{"@type":"Answer","text":"No. The math runs in your browser. Nothing you type into the calculator is saved or sent, and it asks for no contact details."}}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does the self-employed health insurance deduction lower my self-employment tax?","acceptedAnswer":{"@type":"Answer","text":"No. The IRS says you can't subtract it when you figure net earnings for self-employment tax. It lowers the income your income tax is figured on."}},{"@type":"Question","name":"What happens to premiums over the limit?","acceptedAnswer":{"@type":"Answer","text":"They can't go on Schedule 1, line 17. If you itemize, the IRS says premiums you can't deduct there can be counted with your other medical and dental expenses on Schedule A (Form 1040). On Schedule A, only the part of your total medical and dental expenses (not paid by insurance or otherwise) above 7.5% of your adjusted gross income is deductible. Don't count the amount you deducted on line 17 again on Schedule A."}},{"@type":"Question","name":"My spouse's job offers a health plan. Can I still deduct my premiums?","acceptedAnswer":{"@type":"Answer","text":"Not for any month you were eligible to join a subsidized plan through your spouse's employer, even if you didn't join. Months when no such plan was open to you can still count."}},{"@type":"Question","name":"Do I have to file Form 7206?","acceptedAnswer":{"@type":"Answer","text":"The IRS requires Form 7206 if you had more than one source of income subject to self-employment tax, you file Form 2555, or you're counting long-term care premiums. Otherwise you can use the worksheet in the Form 1040 instructions."}},{"@type":"Question","name":"Is what I type into the calculator saved?","acceptedAnswer":{"@type":"Answer","text":"No. The math runs in your browser. Nothing you type into the calculator is saved or sent, and it asks for no contact details. This page also runs no analytics and no chat."}}]}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://chasincoverage.com/"},{"@type":"ListItem","position":2,"name":"Health Insurance for Self-Employed and 1099 Workers in Texas","item":"https://chasincoverage.com/self-employed-health-insurance-texas/"},{"@type":"ListItem","position":3,"name":"Self-Employed Health Insurance Deduction Calculator for 2026","item":"https://chasincoverage.com/self-employed-health-insurance-deduction-calculator/"}]}</script>
   </head>
   <body>
@@ -251,11 +230,11 @@
             <details class="dde-more">
               <summary>Long-term care insurance (optional)</summary>
               <div class="dde-more-in">
-                <p class="dde-hint">Qualified long-term care premiums count only up to an age limit for each person (Form 7206, line 2).</p>
+                <p class="dde-hint">Qualified long-term care premiums count only up to an age limit for each person (Form 7206, line 2). Leave out payments for any month the person could have joined a long-term care plan subsidized by an employer: yours, your spouse's, or that of your dependent or your child under 27. This month rule is checked on its own, separately from the health insurance months above.</p>
                 <div class="dde-pair">
                   <div class="dde-field">
                     <label for="dde-ltc1">Person 1: long-term care premiums paid</label>
-                    <p class="dde-hint" id="dde-ltc1-hint">What you paid in 2026 for person 1's qualified long-term care policy.</p>
+                    <p class="dde-hint" id="dde-ltc1-hint">What you paid in 2026 for person 1's qualified long-term care policy, minus payments for months they could have joined an employer-subsidized long-term care plan.</p>
                     <div class="dde-input"><span aria-hidden="true">$</span><input id="dde-ltc1" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="dde-ltc1-hint dde-ltc1-err" /></div>
                     <p class="dde-err" id="dde-ltc1-err" hidden></p>
                   </div>
@@ -273,7 +252,7 @@
                 <div class="dde-pair">
                   <div class="dde-field">
                     <label for="dde-ltc2">Person 2: long-term care premiums paid</label>
-                    <p class="dde-hint" id="dde-ltc2-hint">What you paid in 2026 for person 2's qualified long-term care policy, if any.</p>
+                    <p class="dde-hint" id="dde-ltc2-hint">What you paid in 2026 for person 2's qualified long-term care policy, if any, minus payments for months they could have joined an employer-subsidized long-term care plan.</p>
                     <div class="dde-input"><span aria-hidden="true">$</span><input id="dde-ltc2" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="dde-ltc2-hint dde-ltc2-err" /></div>
                     <p class="dde-err" id="dde-ltc2-err" hidden></p>
                   </div>
@@ -295,7 +274,7 @@
               <div class="dde-more-in">
                 <div class="dde-field">
                   <label for="dde-w2">Social Security wages from a job</label>
-                  <p class="dde-hint" id="dde-w2-hint">Only if you also had a job: Form W-2, boxes 3 and 7. Wages can lower the Social Security part of self-employment tax (Schedule SE, line 8a).</p>
+                  <p class="dde-hint" id="dde-w2-hint">Only if you also had a job: Form W-2, boxes 3 and 7. Wages can lower the Social Security part of self-employment tax (Schedule SE, line 8a). This field doesn't cover railroad retirement (tier 1) pay, unreported tips (Form 4137) or wages on Form 8919: if you had any of those, enter your Schedule 1, line 15 amount in the "Deductible part of self-employment tax" field below instead.</p>
                   <div class="dde-input"><span aria-hidden="true">$</span><input id="dde-w2" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="dde-w2-hint dde-w2-err" /></div>
                   <p class="dde-err" id="dde-w2-err" hidden></p>
                 </div>
@@ -376,15 +355,16 @@
   <li><a href="https://www.irs.gov/pub/irs-pdf/f1040sse.pdf" target="_blank" rel="noopener noreferrer">Schedule SE (Form 1040) (2026), PDF</a></li>
   <li><a href="https://www.irs.gov/instructions/i1040sse" target="_blank" rel="noopener noreferrer">Instructions for Schedule SE (2026)</a></li>
   <li><a href="https://www.irs.gov/forms-pubs/about-publication-974" target="_blank" rel="noopener noreferrer">Publication 974, Premium Tax Credit</a></li>
+  <li><a href="https://www.irs.gov/taxtopics/tc502" target="_blank" rel="noopener noreferrer">Topic no. 502, Medical and dental expenses</a></li>
 </ul>
           </div>
           <section class="town-faq" id="faq" aria-labelledby="faq-title">
             <h2 id="faq-title">FAQ</h2>
             <details open><summary>Does the self-employed health insurance deduction lower my self-employment tax?</summary><div class="town-faq-a"><p>No. The IRS says you can't subtract it when you figure net earnings for self-employment tax. It lowers the income your income tax is figured on.</p></div></details>
-            <details><summary>What happens to premiums over the limit?</summary><div class="town-faq-a"><p>They can't go on Schedule 1, line 17. If you itemize, the IRS says premiums not deductible there can be included as medical expenses on Schedule A (Form 1040). Don't count the amount you deducted on line 17 again on Schedule A.</p></div></details>
+            <details><summary>What happens to premiums over the limit?</summary><div class="town-faq-a"><p>They can't go on Schedule 1, line 17. If you itemize, the IRS says premiums you can't deduct there can be counted with your other medical and dental expenses on Schedule A (Form 1040). On Schedule A, only the part of your total medical and dental expenses (not paid by insurance or otherwise) above 7.5% of your adjusted gross income is deductible. Don't count the amount you deducted on line 17 again on Schedule A.</p></div></details>
             <details><summary>My spouse's job offers a health plan. Can I still deduct my premiums?</summary><div class="town-faq-a"><p>Not for any month you were eligible to join a subsidized plan through your spouse's employer, even if you didn't join. Months when no such plan was open to you can still count.</p></div></details>
             <details><summary>Do I have to file Form 7206?</summary><div class="town-faq-a"><p>The IRS requires Form 7206 if you had more than one source of income subject to self-employment tax, you file Form 2555, or you're counting long-term care premiums. Otherwise you can use the worksheet in the Form 1040 instructions.</p></div></details>
-            <details><summary>Is what I type into the calculator saved?</summary><div class="town-faq-a"><p>No. The math runs in your browser. Nothing you type into the calculator is saved or sent, and it asks for no contact details.</p></div></details>
+            <details><summary>Is what I type into the calculator saved?</summary><div class="town-faq-a"><p>No. The math runs in your browser. Nothing you type into the calculator is saved or sent, and it asks for no contact details. This page also runs no analytics and no chat.</p></div></details>
           </section>
           <p class="town-also">Read next: <a href="/blog/how-self-employed-people-can-deduct-health-insurance-premiums/">How self-employed people can deduct health insurance premiums</a> · <a href="/self-employed-health-insurance-texas/">Health insurance for self-employed and 1099 workers in Texas</a> · <a href="/blog/most-affordable-way-to-get-decent-health-insurance-when-youre-self/">Most affordable ways to get decent health insurance when you're self-employed</a></p>
         </article>
@@ -453,13 +433,12 @@
       <a class="sticky-cta-call" href="tel:+13188807508">Call</a>
       <a class="sticky-cta-book" href="https://calendly.com/chasincoverage/15-minute-meeting" target="_blank" rel="noopener noreferrer">Book my free call</a>
     </div>
-    <script>window.__ccQuotePopup = true; /* no quote popup on the calculator page */</script>
+    <script>window.__ccQuotePopup = true; window.__ccTapEventsBound = true; /* calculator page: no quote popup, no tap tracking */</script>
     <script src="/script.js"></script>
     <script>
       new MutationObserver(() => document.querySelectorAll('img[src^="assets/"]').forEach((i) => i.setAttribute("src", "/" + i.getAttribute("src"))))
         .observe(document.documentElement, { subtree: true, childList: true });
     </script>
     <script src="/assets/deduction-estimator.js?v=20261208" defer></script>
-    <script src="/chat.js" defer></script>
   </body>
 </html>
