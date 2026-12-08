@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-FX1JZG5YDH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      // the team's own visits count as internal, which Analytics leaves out: any host but chasincoverage.com,
+      // or a browser that opened a page once with ?cc_team=1 (?cc_team=0 undoes it)
+      var ccTeam = !/(^|\.)chasincoverage\.com$/.test(location.hostname);
+      try {
+        var ccFlag = location.search.match(/[?&]cc_team=([01])/);
+        if (ccFlag) localStorage.setItem('cc_team', ccFlag[1]);
+        if (localStorage.getItem('cc_team') === '1') ccTeam = true;
+      } catch (e) {}
+      gtag('config', 'G-FX1JZG5YDH', ccTeam ? { traffic_type: 'internal' } : {});
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="only light" />
+    <meta name="supported-color-schemes" content="light" />
+    <meta name="theme-color" content="#0a3d8f" />
+    <title>Self-Employed Health Insurance Deduction Calculator 2026 | Chasin' Coverage</title>
+    <meta name="description" content="Estimate your 2026 self-employed health insurance deduction with the IRS Form 7206 rules, and see which limit applies. An estimate, not tax advice." />
+    <link rel="canonical" href="https://chasincoverage.com/self-employed-health-insurance-deduction-calculator/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://chasincoverage.com/self-employed-health-insurance-deduction-calculator/" />
+    <meta property="og:title" content="Self-Employed Health Insurance Deduction Calculator 2026 | Chasin' Coverage" />
+    <meta property="og:description" content="Estimate your 2026 self-employed health insurance deduction with the IRS Form 7206 rules, and see which limit applies. An estimate, not tax advice." />
+    <meta property="og:image" content="https://chasincoverage.com/assets/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Self-Employed Health Insurance Deduction Calculator 2026 | Chasin' Coverage" />
+    <meta name="twitter:description" content="Estimate your 2026 self-employed health insurance deduction with the IRS Form 7206 rules, and see which limit applies. An estimate, not tax advice." />
+    <meta name="twitter:image" content="https://chasincoverage.com/assets/og-image.png" />
+    <link rel="icon" href="/assets/logo.webp" type="image/webp" />
+    <link rel="icon" href="/assets/logo.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Outfit:wght@500;600;700;800&display=swap" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+    <link rel="stylesheet" href="/styles.css" />
+    <style>
+      .town-hero{position:relative;overflow:hidden;background:var(--banner-bg);color:#fff;padding:52px 20px 132px}
+      .town-hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 85% 0%,rgba(91,160,255,.35),transparent 60%),radial-gradient(ellipse 50% 70% at 0% 100%,rgba(6,24,58,.45),transparent 60%);pointer-events:none}
+      .town-hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:32px 32px;mask-image:linear-gradient(180deg,#000,transparent 85%);-webkit-mask-image:linear-gradient(180deg,#000,transparent 85%);pointer-events:none}
+      .town-hero-in{position:relative;z-index:1;max-width:860px;margin:0 auto}
+      .town-crumb{display:flex;gap:8px;align-items:center;font-size:14px;margin:0 0 20px;color:rgba(255,255,255,.68)}
+      .town-crumb a{color:rgba(255,255,255,.9)}
+      .town-crumb a:hover{color:#fff}
+      .town-eyebrow{display:inline-block;margin:0 0 14px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);font:700 12px/1 var(--font);letter-spacing:.12em;text-transform:uppercase;color:#d7e8ff}
+      .town-hero h1{color:#fff;font-size:clamp(32px,5vw,50px);line-height:1.08;letter-spacing:-.03em;margin:0 0 18px;max-width:22ch}
+      .town-meta{margin:0;font-size:15px;color:rgba(255,255,255,.82);display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+      .town-shell{position:relative;max-width:860px;margin:-96px auto 0;padding:0 16px 80px}
+      .town-card{background:var(--bg-white);border:1px solid var(--border);border-radius:24px;box-shadow:0 30px 70px rgba(15,40,80,.14);padding:clamp(24px,5.5vw,56px)}
+      .town-label{margin:0 0 8px;font:700 12px/1 var(--font);letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+      .town-answer{background:linear-gradient(180deg,#eef5ff,#f7faff);border:1px solid var(--border-strong);border-left:4px solid var(--cyan);border-radius:16px;padding:20px 24px;margin:0 0 28px}
+      .town-answer p:last-child{margin:0;font-size:18.5px;line-height:1.65;color:var(--navy)}
+      .town-body{font-size:18px;line-height:1.75;color:var(--text)}
+      .town-body h2{font-size:clamp(24px,3.4vw,30px);line-height:1.2;margin:44px 0 14px;scroll-margin-top:140px}
+      .town-body h2::before{content:"";display:block;width:44px;height:4px;border-radius:4px;background:var(--grad);margin:0 0 14px}
+      .town-body p,.town-body ul{margin:0 0 18px}
+      .town-body ul{padding-left:22px}
+      .town-body li{margin:8px 0;padding-left:4px}
+      .town-body li::marker{color:var(--cyan);font-weight:700}
+      .town-body a{color:var(--cyan);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
+      .town-body a:hover{color:var(--navy)}
+      .town-body strong{color:var(--navy)}
+      .town-nap{background:var(--bg);border:1px solid var(--border);border-radius:16px;padding:18px 22px;margin:0 0 20px}
+      .town-nap p{margin:0;line-height:1.7}
+      .town-quote{border-left:4px solid var(--cyan);background:var(--bg);border-radius:0 16px 16px 0;padding:18px 22px;margin:0 0 20px;color:var(--navy)}
+      .town-quote p{margin:0 0 10px;font-size:18px;line-height:1.65}
+      .town-quote cite{display:block;font-style:normal;font-size:14.5px;font-weight:600;color:var(--muted)}
+      .town-faq{margin:44px 0 0;scroll-margin-top:140px}
+      .town-faq h2{font-size:clamp(24px,3.4vw,30px);line-height:1.2;margin:0 0 18px}
+      .town-faq h2::before{content:"";display:block;width:44px;height:4px;border-radius:4px;background:var(--grad);margin:0 0 14px}
+      .town-faq details{border:1px solid var(--border);border-radius:16px;background:var(--bg-white);margin:0 0 12px}
+      .town-faq details[open]{border-color:var(--border-strong);box-shadow:var(--shadow-sm)}
+      .town-faq summary{position:relative;list-style:none;cursor:pointer;padding:18px 56px 18px 22px;font:700 17.5px/1.4 var(--display);color:var(--navy)}
+      .town-faq summary::-webkit-details-marker{display:none}
+      .town-faq summary::after{content:"+";position:absolute;right:18px;top:50%;width:28px;height:28px;margin-top:-14px;border-radius:50%;background:var(--bg-soft);color:var(--cyan);font:600 20px/28px var(--font);text-align:center}
+      .town-faq details[open] summary::after{content:"\2212";background:var(--grad);color:#fff}
+      .town-faq-a{padding:0 22px 18px;font-size:17px;line-height:1.7;color:var(--text)}
+      .town-faq-a p{margin:0 0 10px}
+      .town-faq-a p:last-child{margin:0}
+      .town-faq-a a{color:var(--cyan);text-decoration:underline;text-underline-offset:3px}
+      .town-also{margin:28px 0 0;padding-top:20px;border-top:1px solid var(--border);font-size:16px;color:var(--muted)}
+      .town-also a{color:var(--cyan);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+      .town-cta-band{position:relative;overflow:hidden;display:grid;grid-template-columns:1fr auto;gap:22px 32px;align-items:center;margin:28px 0 0;padding:clamp(26px,5vw,42px);border-radius:24px;background:var(--banner-bg);color:#fff;box-shadow:0 24px 60px rgba(10,61,143,.3)}
+      .town-cta-band::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 55% 90% at 100% 0%,rgba(91,160,255,.4),transparent 60%);pointer-events:none}
+      .town-cta-band > *{position:relative}
+      .town-cta-band .town-label{color:#9fc6ff}
+      .town-cta-band h2{color:#fff;font-size:clamp(24px,3.4vw,32px);line-height:1.15;margin:0 0 10px}
+      .town-cta-band p{margin:0;color:rgba(255,255,255,.88);font-size:16.5px;line-height:1.6;max-width:52ch}
+      .town-cta-actions{display:flex;flex-direction:column;gap:10px;min-width:240px}
+      .town-btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;padding:15px 24px;border-radius:999px;background:#fff;color:var(--navy);font:700 16px/1 var(--font);box-shadow:0 12px 30px rgba(0,0,0,.25);text-decoration:none}
+      .town-btn:hover{color:var(--navy);transform:translateY(-2px)}
+      .town-btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55);box-shadow:none}
+      .town-btn.ghost:hover{color:#fff;border-color:#fff}
+      @media (max-width:720px){
+        .town-hero{padding:34px 18px 112px}
+        .town-shell{margin-top:-84px;padding:0 12px 64px}
+        .town-card{border-radius:20px}
+        .town-body{font-size:17px}
+        .town-answer p:last-child{font-size:17.5px}
+        .town-cta-band{grid-template-columns:1fr}
+        .town-cta-actions{min-width:0}
+      }
+    .town-body .town-table{margin:0 0 24px;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--border);border-radius:16px;background:var(--bg-white)}.town-body .town-table:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}.town-body table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.5}.town-body th,.town-body td{min-width:120px;padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--border)}.town-body thead th{background:var(--bg-soft);color:var(--navy);font-weight:700}.town-body tbody th{color:var(--navy);font-weight:700}@media (max-width:640px){.town-body table{font-size:15px}.town-body th,.town-body td{min-width:84px;padding:10px 10px}}
+      .dde{margin:0 0 36px;padding:clamp(20px,4vw,32px);border:1px solid var(--border-strong);border-radius:20px;background:var(--bg)}
+      .dde h2{font-size:clamp(22px,3vw,28px);line-height:1.2;margin:0 0 8px}
+      .dde-intro{margin:0 0 20px;color:var(--muted);font-size:16px;line-height:1.6}
+      .dde-field{margin:0 0 18px;max-width:560px}
+      .dde-field label{display:block;margin:0 0 4px;font:700 16px/1.35 var(--font);color:var(--navy)}
+      .dde-hint{margin:0 0 8px;font-size:14.5px;line-height:1.5;color:var(--muted)}
+      .dde-input{display:flex;align-items:center;gap:6px;padding:0 14px;background:#fff;border:1.5px solid var(--border-strong);border-radius:12px}
+      .dde-input:focus-within{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(26,111,212,.18)}
+      .dde-input span{color:var(--muted);font-weight:700}
+      .dde-input input{flex:1;min-width:0;padding:13px 2px;border:0;outline:0;background:transparent;font:500 17px/1.2 var(--font);color:var(--text)}
+      .dde select{width:100%;padding:12px 14px;border:1.5px solid var(--border-strong);border-radius:12px;background:#fff;font:500 16px/1.2 var(--font);color:var(--text)}
+      .dde select:focus-visible{outline:3px solid rgba(26,111,212,.35);outline-offset:1px}
+      .dde-err{margin:6px 0 0;color:#b42318;font-size:14.5px;font-weight:600}
+      .dde-more{margin:0 0 18px;border:1px solid var(--border);border-radius:14px;background:#fff}
+      .dde-more summary{cursor:pointer;padding:14px 18px;font:700 16px/1.3 var(--font);color:var(--navy)}
+      .dde-more[open] summary{border-bottom:1px solid var(--border)}
+      .dde-more-in{padding:16px 18px 2px}
+      .dde-pair{display:grid;grid-template-columns:1.4fr 1fr;gap:0 16px;align-items:end;margin:0 0 6px}
+      .dde-pair .dde-field{max-width:none}
+      .dde-actions{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 0}
+      .dde-btn{appearance:none;cursor:pointer;padding:15px 26px;border:0;border-radius:999px;background:var(--grad-cta);color:#fff;font:700 16px/1 var(--font);box-shadow:0 10px 24px rgba(10,61,143,.25)}
+      .dde-btn:hover{transform:translateY(-1px)}
+      .dde-btn.ghost{background:transparent;color:var(--navy);border:1.5px solid var(--border-strong);box-shadow:none}
+      .dde-btn:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+      .dde-result{margin:24px 0 0;padding:22px;background:#fff;border:1px solid var(--border-strong);border-left:4px solid var(--cyan);border-radius:16px;scroll-margin-top:140px}
+      .dde-result:focus{outline:none}
+      .dde-big-label{margin:0;font:700 12px/1 var(--font);letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+      .dde-big-num{margin:8px 0 2px;font:800 clamp(34px,6vw,46px)/1.05 var(--display);color:var(--navy)}
+      .dde-big-sub{margin:0 0 14px;font-size:14.5px;color:var(--muted)}
+      .dde-why{margin:0 0 12px;font-size:16.5px;line-height:1.65;color:var(--text)}
+      .dde-why strong{color:var(--navy)}
+      .dde-notes{margin:0 0 14px;padding-left:20px;font-size:15.5px;line-height:1.6}
+      .dde-notes li{margin:6px 0}
+      .dde-lines{overflow-x:auto;margin:0 0 4px;border:1px solid var(--border);border-radius:12px}
+      .dde-lines table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.45}
+      .dde-lines caption{padding:10px 14px;text-align:left;font-weight:700;color:var(--navy);background:var(--bg-soft)}
+      .dde-lines th,.dde-lines td{padding:9px 14px;border-top:1px solid var(--border);text-align:left;vertical-align:top}
+      .dde-lines th{white-space:nowrap;font-weight:600;color:var(--muted)}
+      .dde-lines td.dde-num{text-align:right;white-space:nowrap;font-weight:700;color:var(--navy)}
+      .dde-fine{margin:16px 0 0;font-size:14.5px;line-height:1.6;color:var(--muted)}
+      .dde-fine strong{color:var(--navy)}
+      @media (max-width:720px){.dde-pair{grid-template-columns:1fr}.dde-lines th,.dde-lines td{padding:8px 10px}}
+      @media (max-width:480px){.dde{padding:18px 14px}.dde-result{padding:16px 12px}.dde-lines table{font-size:14px}.dde-lines th,.dde-lines td{padding:7px 6px}.dde-lines caption{padding:9px 8px}}
+    </style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Self-Employed Health Insurance Deduction Calculator for 2026","url":"https://chasincoverage.com/self-employed-health-insurance-deduction-calculator/","description":"Estimate your 2026 self-employed health insurance deduction with the IRS Form 7206 rules, and see which limit applies. An estimate, not tax advice.","inLanguage":"en-US","dateModified":"2026-12-08","isPartOf":{"@type":"WebSite","name":"Chasin' Coverage","url":"https://chasincoverage.com/"},"publisher":{"@type":"InsuranceAgency","name":"Chasin' Coverage","url":"https://chasincoverage.com/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does the self-employed health insurance deduction lower my self-employment tax?","acceptedAnswer":{"@type":"Answer","text":"No. The IRS says you can't subtract it when you figure net earnings for self-employment tax. It lowers the income your income tax is figured on."}},{"@type":"Question","name":"What happens to premiums over the limit?","acceptedAnswer":{"@type":"Answer","text":"They can't go on Schedule 1, line 17. If you itemize, the IRS says premiums not deductible there can be included as medical expenses on Schedule A (Form 1040). Don't count the amount you deducted on line 17 again on Schedule A."}},{"@type":"Question","name":"My spouse's job offers a health plan. Can I still deduct my premiums?","acceptedAnswer":{"@type":"Answer","text":"Not for any month you were eligible to join a subsidized plan through your spouse's employer, even if you didn't join. Months when no such plan was open to you can still count."}},{"@type":"Question","name":"Do I have to file Form 7206?","acceptedAnswer":{"@type":"Answer","text":"The IRS requires Form 7206 if you had more than one source of income subject to self-employment tax, you file Form 2555, or you're counting long-term care premiums. Otherwise you can use the worksheet in the Form 1040 instructions."}},{"@type":"Question","name":"Is what I type into the calculator saved?","acceptedAnswer":{"@type":"Answer","text":"No. The math runs in your browser. Nothing you type into the calculator is saved or sent, and it asks for no contact details."}}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://chasincoverage.com/"},{"@type":"ListItem","position":2,"name":"Health Insurance for Self-Employed and 1099 Workers in Texas","item":"https://chasincoverage.com/self-employed-health-insurance-texas/"},{"@type":"ListItem","position":3,"name":"Self-Employed Health Insurance Deduction Calculator for 2026","item":"https://chasincoverage.com/self-employed-health-insurance-deduction-calculator/"}]}</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header" id="top">
+      <div class="top-banner">
+        <div class="container top-banner-inner">
+          <p class="top-banner-text">
+            <span class="top-banner-tag">Free</span>
+            <span class="top-banner-long">15-minute consult · No pressure</span>
+            <span class="top-banner-short">15-min consult · No pressure</span>
+          </p>
+          <div class="top-banner-actions">
+            <a class="top-banner-phone" href="tel:+13188807508">
+              <span class="hp-icon" aria-hidden="true">☎</span>
+              <span class="phone-num">318-880-7508</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="header-bar">
+        <div class="container header-inner">
+          <a class="brand" href="/" aria-label="Chasin' Coverage home">
+            <span class="logo-on-white">
+              <picture>
+                <source srcset="/assets/logo.webp" type="image/webp" />
+                <img src="/assets/logo.png" alt="Chasin' Coverage" width="68" height="68" decoding="async" />
+              </picture>
+            </span>
+            <span class="brand-text">
+              <strong class="brand-name">
+                <span class="brand-chasin-wrap">
+                  <img class="brand-chasin-img" src="/assets/brand-chasin.png" alt="Chasin+" width="160" height="48" decoding="async" />
+                  <span class="plus-spark" aria-hidden="true"></span>
+                </span>
+                <span class="brand-coverage">Coverage</span>
+              </strong>
+              <em>Medical · Life · Dental · Vision</em>
+            </span>
+          </a>
+          <nav class="site-nav" id="site-nav" aria-label="Primary">
+            <div class="nav-drawer-head">
+              <p class="nav-drawer-label">Menu</p>
+              <button type="button" class="nav-drawer-close" id="nav-close" aria-label="Close menu">✕</button>
+            </div>
+            <a class="nav-drawer-book" href="/#book">Book my free 15-min call</a>
+            <a class="nav-drawer-call" href="tel:+13188807508">Call 318-880-7508</a>
+            <a href="/#fit">Who it's for</a>
+            <a href="/#services">Services</a>
+            <a href="/#process">How it works</a>
+            <a href="/#reviews">Reviews</a>
+            <a href="/#faq">FAQ</a>
+            <a href="/#about">About</a>
+            <a href="/blog/">Blog</a>
+            <a href="/#contact">Contact</a>
+          </nav>
+          <div class="header-actions">
+            <a href="/#book" class="nav-cta" aria-label="Book my free 15-minute call"><span class="nav-cta-short">Book</span><span class="nav-cta-long">Book free call</span></a>
+            <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
+          </div>
+        </div>
+      </div>
+      <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+    </header>
+    <main id="main">
+      <header class="town-hero">
+        <div class="town-hero-in">
+          <nav class="town-crumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">›</span><a href="/self-employed-health-insurance-texas/">Self-employed health insurance</a><span aria-hidden="true">›</span><span>Deduction calculator</span></nav>
+          <p class="town-eyebrow">Tax year 2026 · Estimate</p>
+          <h1>Self-Employed Health Insurance Deduction Calculator for 2026</h1>
+          <p class="town-meta"><span>IRS rules checked December 8, 2026</span><span>Chase Tabor · NPN 22123071</span><span>Office in Magnolia, TX</span></p>
+        </div>
+      </header>
+      <div class="town-shell">
+        <article class="town-card">
+          <div class="town-answer"><p class="town-label">Quick answer</p><p>For tax year 2026, if you're self-employed and pay for your own health insurance, you may be able to deduct the premiums on Schedule 1 (Form 1040), line 17. The IRS limits the deduction to the smaller of two amounts: the premiums that count, or your business's net profit minus the deductible part of your self-employment tax and any SEP, SIMPLE or qualified plan contributions (Form 7206). Enter your numbers below for an estimate. It's an estimate, not tax advice.</p></div>
+          <section class="dde" id="dde" aria-labelledby="dde-title">
+            <h2 id="dde-title">Estimate your 2026 deduction</h2>
+            <p class="dde-intro">Use your 2026 numbers. Nothing you type here is saved or sent: the math runs in your browser.</p>
+            <noscript><p class="dde-err">The calculator needs JavaScript. The steps under "How the estimate works" show how to figure it by hand.</p></noscript>
+              <div class="dde-field">
+                <label for="dde-premiums">Health insurance premiums you paid in 2026</label>
+                <p class="dde-hint" id="dde-premiums-hint">Medical, dental and vision insurance for you, your spouse, your dependents and any child under 27 at the end of 2026. Leave out months you could have joined a subsidized employer plan, and leave out long-term care (it has its own fields below).</p>
+                <div class="dde-input"><span aria-hidden="true">$</span><input id="dde-premiums" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="dde-premiums-hint dde-premiums-err" /></div>
+                <p class="dde-err" id="dde-premiums-err" hidden></p>
+              </div>
+              <div class="dde-field">
+                <label for="dde-profit">Net profit from your business</label>
+                <p class="dde-hint" id="dde-profit-hint">Schedule C, line 31, for the business the health plan is set up under. Use a minus sign for a loss.</p>
+                <div class="dde-input"><span aria-hidden="true">$</span><input id="dde-profit" type="text" inputmode="text" autocomplete="off" spellcheck="false" aria-describedby="dde-profit-hint dde-profit-err" /></div>
+                <p class="dde-err" id="dde-profit-err" hidden></p>
+              </div>
+            <details class="dde-more">
+              <summary>Long-term care insurance (optional)</summary>
+              <div class="dde-more-in">
+                <p class="dde-hint">Qualified long-term care premiums count only up to an age limit for each person (Form 7206, line 2).</p>
+                <div class="dde-pair">
+                  <div class="dde-field">
+                    <label for="dde-ltc1">Person 1: long-term care premiums paid</label>
+                    <p class="dde-hint" id="dde-ltc1-hint">What you paid in 2026 for person 1's qualified long-term care policy.</p>
+                    <div class="dde-input"><span aria-hidden="true">$</span><input id="dde-ltc1" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="dde-ltc1-hint dde-ltc1-err" /></div>
+                    <p class="dde-err" id="dde-ltc1-err" hidden></p>
+                  </div>
+                  <div class="dde-field">
+                    <label for="dde-ltc1-age">Person 1's age at the end of 2026</label>
+                    <select id="dde-ltc1-age" autocomplete="off">
+                      <option value="40">40 or younger</option>
+                      <option value="50">41 to 50</option>
+                      <option value="60">51 to 60</option>
+                      <option value="70">61 to 70</option>
+                      <option value="71">71 or older</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="dde-pair">
+                  <div class="dde-field">
+                    <label for="dde-ltc2">Person 2: long-term care premiums paid</label>
+                    <p class="dde-hint" id="dde-ltc2-hint">What you paid in 2026 for person 2's qualified long-term care policy, if any.</p>
+                    <div class="dde-input"><span aria-hidden="true">$</span><input id="dde-ltc2" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="dde-ltc2-hint dde-ltc2-err" /></div>
+                    <p class="dde-err" id="dde-ltc2-err" hidden></p>
+                  </div>
+                  <div class="dde-field">
+                    <label for="dde-ltc2-age">Person 2's age at the end of 2026</label>
+                    <select id="dde-ltc2-age" autocomplete="off">
+                      <option value="40">40 or younger</option>
+                      <option value="50">41 to 50</option>
+                      <option value="60">51 to 60</option>
+                      <option value="70">61 to 70</option>
+                      <option value="71">71 or older</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </details>
+            <details class="dde-more">
+              <summary>More fields (optional)</summary>
+              <div class="dde-more-in">
+                <div class="dde-field">
+                  <label for="dde-w2">Social Security wages from a job</label>
+                  <p class="dde-hint" id="dde-w2-hint">Only if you also had a job: Form W-2, boxes 3 and 7. Wages can lower the Social Security part of self-employment tax (Schedule SE, line 8a).</p>
+                  <div class="dde-input"><span aria-hidden="true">$</span><input id="dde-w2" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="dde-w2-hint dde-w2-err" /></div>
+                  <p class="dde-err" id="dde-w2-err" hidden></p>
+                </div>
+                <div class="dde-field">
+                  <label for="dde-retire">SEP, SIMPLE or qualified plan contributions</label>
+                  <p class="dde-hint" id="dde-retire-hint">Schedule 1 (Form 1040), line 16, the part for this business.</p>
+                  <div class="dde-input"><span aria-hidden="true">$</span><input id="dde-retire" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="dde-retire-hint dde-retire-err" /></div>
+                  <p class="dde-err" id="dde-retire-err" hidden></p>
+                </div>
+                <div class="dde-field">
+                  <label for="dde-sehalf">Deductible part of self-employment tax, if you know it</label>
+                  <p class="dde-hint" id="dde-sehalf-hint">Schedule 1 (Form 1040), line 15. Leave it blank and the calculator figures it from your net profit with the 2026 Schedule SE rates.</p>
+                  <div class="dde-input"><span aria-hidden="true">$</span><input id="dde-sehalf" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="dde-sehalf-hint dde-sehalf-err" /></div>
+                  <p class="dde-err" id="dde-sehalf-err" hidden></p>
+                </div>
+              </div>
+            </details>
+              <div class="dde-field">
+                <label for="dde-rate">Your federal income tax rate (optional)</label>
+                <p class="dde-hint" id="dde-rate-hint">Only used to show roughly how much less federal income tax the deduction could mean. Leave it blank to skip.</p>
+                <div class="dde-input"><input id="dde-rate" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="dde-rate-hint dde-rate-err" /><span aria-hidden="true">%</span></div>
+                <p class="dde-err" id="dde-rate-err" hidden></p>
+              </div>
+            <div class="dde-actions">
+              <button type="button" class="dde-btn" id="dde-go">Estimate my deduction</button>
+              <button type="button" class="dde-btn ghost" id="dde-clear">Clear</button>
+            </div>
+            <div class="dde-result" id="dde-result" tabindex="-1" hidden></div>
+            <p class="dde-fine"><strong>An estimate, not tax advice.</strong> This calculator follows the 2026 Form 7206 lines for one business on Schedule C and leaves out the special cases listed below. Check your numbers with a tax preparer before you file. Chase Tabor is a licensed health insurance agent: he can help you with the health plan, and a tax preparer can help you with the taxes.</p>
+          </section>
+          <div class="town-body">
+<h2 id="how-the-estimate-works">How the estimate works</h2>
+<p>The calculator follows the lines of IRS <a href="https://www.irs.gov/pub/irs-pdf/f7206.pdf" target="_blank" rel="noopener noreferrer">Form 7206 (2026)</a> for one business:</p>
+<ol>
+  <li><strong>Premiums (line 1):</strong> what you paid in 2026 for medical, dental and vision insurance for you, your spouse, your dependents and any child under 27 at the end of 2026, minus months you could have joined a subsidized employer plan.</li>
+  <li><strong>Long-term care (line 2):</strong> qualified long-term care premiums for each person, up to the age limit in the table below.</li>
+  <li><strong>Net profit (line 4):</strong> your Schedule C, line 31 profit from the business the plan is set up under.</li>
+  <li><strong>Self-employment tax (line 7):</strong> the deductible half of your self-employment tax. The calculator figures it with the 2026 <a href="https://www.irs.gov/pub/irs-pdf/f1040sse.pdf" target="_blank" rel="noopener noreferrer">Schedule SE</a> math: net profit times 92.35%, then 12.4% Social Security tax on up to $184,500 of earnings (less any W-2 Social Security wages) plus 2.9% Medicare tax, then half of the total. If 92.35% of your profit is under $400, there's no self-employment tax. You can enter your own Schedule 1, line 15 amount instead.</li>
+  <li><strong>Retirement plans (line 9):</strong> SEP, SIMPLE and qualified plan contributions for the same business (Schedule 1, line 16).</li>
+  <li><strong>The limit (line 13):</strong> net profit minus lines 7 and 9.</li>
+  <li><strong>The estimate (line 14):</strong> the smaller of your total premiums (line 3) or the limit (line 13). This is the amount that goes on Schedule 1 (Form 1040), line 17.</li>
+</ol>
+<div class="town-table" role="region" aria-label="Table: 2026 long-term care premium limits by age" tabindex="0"><table>
+<thead><tr><th scope="col">Age at the end of 2026</th><th scope="col">Most long-term care premium that counts per person</th></tr></thead>
+<tbody>
+<tr><th scope="row">40 or younger</th><td>$500</td></tr>
+<tr><th scope="row">41 to 50</th><td>$930</td></tr>
+<tr><th scope="row">51 to 60</th><td>$1,860</td></tr>
+<tr><th scope="row">61 to 70</th><td>$4,960</td></tr>
+<tr><th scope="row">71 or older</th><td>$6,200</td></tr>
+</tbody>
+</table></div>
+<p>Figures are rounded to whole dollars, so your forms may differ by a dollar or two.</p>
+<h2 id="which-premiums-count">Which premiums count?</h2>
+<ul>
+  <li>Medical, dental and vision insurance, plus qualified long-term care insurance, for you, your spouse and your dependents.</li>
+  <li>A child who was under 27 at the end of 2026, even if the child isn't your dependent.</li>
+  <li>The plan has to be set up under your business. For people who file Schedule C, the IRS says the policy "can be either in the name of the business or in the name of the individual."</li>
+  <li>Medicare premiums you pay voluntarily for insurance in your name can count, according to the Form 7206 instructions.</li>
+  <li>Leave out any month you were eligible for a subsidized health plan through your job, your spouse's job, or the job of a dependent or a child under 27, "even if you didn't actually participate," in the IRS's words.</li>
+</ul>
+<h2 id="when-to-ask-a-tax-preparer">When to use Form 7206 or ask a tax preparer instead</h2>
+<p>This calculator covers one business on Schedule C. Don't rely on it if any of these apply to you:</p>
+<ul>
+  <li>You had more than one business, or other income subject to self-employment tax.</li>
+  <li>You're a partner (Schedule K-1) or a more-than-2% shareholder in an S corporation.</li>
+  <li>You farm (Schedule F), or you used an optional method on Schedule SE.</li>
+  <li>You file Form 2555 for foreign earned income.</li>
+  <li>Your plan came through the Marketplace and advance payments of the premium tax credit were made, or you're claiming the credit. The IRS points you to <a href="https://www.irs.gov/forms-pubs/about-publication-974" target="_blank" rel="noopener noreferrer">Publication 974</a>.</li>
+  <li>You're a member of the clergy, had church employee income, or are a retired public safety officer.</li>
+</ul>
+<p>For any of these, use <a href="https://www.irs.gov/instructions/i7206" target="_blank" rel="noopener noreferrer">the Form 7206 instructions</a> or ask a tax preparer.</p>
+<h2 id="irs-sources">IRS sources (checked December 8, 2026)</h2>
+<ul>
+  <li><a href="https://www.irs.gov/instructions/i7206" target="_blank" rel="noopener noreferrer">Instructions for Form 7206 (2026)</a></li>
+  <li><a href="https://www.irs.gov/pub/irs-pdf/f7206.pdf" target="_blank" rel="noopener noreferrer">Form 7206 (2026), PDF</a></li>
+  <li><a href="https://www.irs.gov/forms-pubs/about-form-7206" target="_blank" rel="noopener noreferrer">About Form 7206</a> (recent developments: "None at this time" on December 8, 2026)</li>
+  <li><a href="https://www.irs.gov/pub/irs-pdf/f1040sse.pdf" target="_blank" rel="noopener noreferrer">Schedule SE (Form 1040) (2026), PDF</a></li>
+  <li><a href="https://www.irs.gov/instructions/i1040sse" target="_blank" rel="noopener noreferrer">Instructions for Schedule SE (2026)</a></li>
+  <li><a href="https://www.irs.gov/forms-pubs/about-publication-974" target="_blank" rel="noopener noreferrer">Publication 974, Premium Tax Credit</a></li>
+</ul>
+          </div>
+          <section class="town-faq" id="faq" aria-labelledby="faq-title">
+            <h2 id="faq-title">FAQ</h2>
+            <details open><summary>Does the self-employed health insurance deduction lower my self-employment tax?</summary><div class="town-faq-a"><p>No. The IRS says you can't subtract it when you figure net earnings for self-employment tax. It lowers the income your income tax is figured on.</p></div></details>
+            <details><summary>What happens to premiums over the limit?</summary><div class="town-faq-a"><p>They can't go on Schedule 1, line 17. If you itemize, the IRS says premiums not deductible there can be included as medical expenses on Schedule A (Form 1040). Don't count the amount you deducted on line 17 again on Schedule A.</p></div></details>
+            <details><summary>My spouse's job offers a health plan. Can I still deduct my premiums?</summary><div class="town-faq-a"><p>Not for any month you were eligible to join a subsidized plan through your spouse's employer, even if you didn't join. Months when no such plan was open to you can still count.</p></div></details>
+            <details><summary>Do I have to file Form 7206?</summary><div class="town-faq-a"><p>The IRS requires Form 7206 if you had more than one source of income subject to self-employment tax, you file Form 2555, or you're counting long-term care premiums. Otherwise you can use the worksheet in the Form 1040 instructions.</p></div></details>
+            <details><summary>Is what I type into the calculator saved?</summary><div class="town-faq-a"><p>No. The math runs in your browser. Nothing you type into the calculator is saved or sent, and it asks for no contact details.</p></div></details>
+          </section>
+          <p class="town-also">Read next: <a href="/blog/how-self-employed-people-can-deduct-health-insurance-premiums/">How self-employed people can deduct health insurance premiums</a> · <a href="/self-employed-health-insurance-texas/">Health insurance for self-employed and 1099 workers in Texas</a> · <a href="/blog/most-affordable-way-to-get-decent-health-insurance-when-youre-self/">Most affordable ways to get decent health insurance when you're self-employed</a></p>
+        </article>
+        <aside class="town-cta-band" aria-label="Book a call">
+          <div>
+            <p class="town-label">Free 15-minute call</p>
+            <h2>Questions about the health plan itself?</h2>
+            <p>Chase Tabor, a licensed agent in Magnolia, helps self-employed Texans compare health insurance plans. For tax questions, ask a tax preparer. Chasin' Coverage · 7511 FM 1488, Magnolia, TX 77354 · National Producer Number 22123071 · Phone and text: (318) 880-7508</p>
+          </div>
+          <div class="town-cta-actions">
+            <a class="town-btn" href="https://calendly.com/chasincoverage/15-minute-meeting" target="_blank" rel="noopener noreferrer">Book a free 15-minute call with Chase →</a>
+            <a class="town-btn ghost" href="tel:+13188807508">Call 318-880-7508</a>
+          </div>
+        </aside>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <span class="logo-on-white logo-on-white-sm">
+            <picture>
+              <source srcset="/assets/logo.webp" type="image/webp" />
+              <img src="/assets/logo.png" alt="" width="40" height="40" />
+            </picture>
+          </span>
+          <div>
+            <strong><a class="footer-brand-link" href="https://maps.google.com/maps?cid=8813581625745333476" target="_blank" rel="noopener noreferrer">Chasin' Coverage</a></strong>
+            <span>© <span id="year">2026</span> · Medical · Life · Dental · Vision</span>
+          </div>
+        </div>
+        <div class="footer-links">
+          <a href="/#book">Book my free call</a>
+          <a href="tel:+13188807508">318-880-7508</a>
+          <a href="mailto:chase@chasincoverage.com">chase@chasincoverage.com</a>
+          <a href="/blog/">Blog</a>
+          <a href="/reviews/">Reviews</a>
+        </div>
+        <div class="footer-links" aria-label="Areas we serve">
+          <a href="/magnolia-tx-health-insurance/">Magnolia</a>
+          <a href="/the-woodlands-tx-health-insurance/">The Woodlands</a>
+          <a href="/conroe-tx-health-insurance/">Conroe</a>
+          <a href="/tomball-tx-health-insurance/">Tomball</a>
+          <a href="/spring-tx-health-insurance/">Spring</a>
+        </div>
+        <div class="footer-links" aria-label="Services">
+          <a href="/self-employed-health-insurance-texas/">Self-employed health insurance</a>
+          <a href="/private-ppo-health-insurance-texas/">Private PPO</a>
+          <a href="/owner-operator-truck-driver-health-insurance/">Owner-operators and truck drivers</a>
+        </div>
+        <div class="footer-profiles" aria-label="Chasin' Coverage on Google and social sites">
+          <a href="https://maps.google.com/maps?cid=8813581625745333476" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z"/></svg><span>Google</span></a>
+          <a href="https://www.yelp.com/biz/chasin-coverage-magnolia" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="m7.6885 15.1415-3.6715.8483c-.3769.0871-.755.183-1.1452.155-.2611-.0188-.5122-.0414-.7606-.213a1.179 1.179 0 0 1-.331-.3594c-.3486-.5519-.3656-1.3661-.3697-2.0004a6.2874 6.2874 0 0 1 .3314-2.0642 1.857 1.857 0 0 1 .1073-.2474 2.3426 2.3426 0 0 1 .1255-.2165 2.4572 2.4572 0 0 1 .1563-.1975 1.1736 1.1736 0 0 1 .399-.2831 1.082 1.082 0 0 1 .4592-.0837c.2355.0016.5139.052.91.1734.0555.0191.1237.0382.1856.0572.3277.1013.7048.2404 1.1499.3987.6863.2404 1.3663.487 2.0463.7397l1.2117.4423c.2217.0807.4363.18.6412.297.174.0984.3273.2298.4512.387a1.217 1.217 0 0 1 .192.4309 1.2205 1.2205 0 0 1-.872 1.4522c-.0468.0151-.0852.0239-.1085.0293l-1.105.2553-.0031-.001zM18.8208 7.565a1.8506 1.8506 0 0 0-.2042-.1754 2.4082 2.4082 0 0 0-.2077-.1394 2.3607 2.3607 0 0 0-.2269-.109 1.1705 1.1705 0 0 0-.482-.0796 1.0862 1.0862 0 0 0-.4498.1263c-.2107.1048-.4388.2732-.742.5551-.042.0417-.0947.0886-.142.133-.2502.2351-.5286.5252-.8599.863a114.6363 114.6363 0 0 0-1.5166 1.5629l-.8962.9293a4.1897 4.1897 0 0 0-.4466.5483 1.541 1.541 0 0 0-.2364.5459 1.2199 1.2199 0 0 0 .0107.4518l.0046.02a1.218 1.218 0 0 0 1.4184.923 1.162 1.162 0 0 0 .1105-.0213l4.7781-1.104c.3766-.087.7587-.1667 1.097-.3631.2269-.1316.4428-.262.5909-.5252a1.1793 1.1793 0 0 0 .1405-.4683c.0733-.6512-.2668-1.3908-.5403-1.963a6.2792 6.2792 0 0 0-1.2001-1.7103zM8.9703.0754a8.6724 8.6724 0 0 0-.83.1564c-.2754.066-.548.1383-.8146.2236-.868.2844-2.0884.8063-2.295 1.8065-.1165.5655.1595 1.1439.3737 1.66.2595.6254.614 1.1889.9373 1.7777.8543 1.5545 1.7245 3.0993 2.5922 4.6457.259.4617.5416 1.0464 1.043 1.2856a1.058 1.058 0 0 0 .1013.0383c.2248.0851.4699.1016.7041.0471a4.3015 4.3015 0 0 0 .0418-.0097 1.2136 1.2136 0 0 0 .5658-.3397 1.1033 1.1033 0 0 0 .079-.0822c.3463-.435.3454-1.0833.3764-1.6134.1042-1.771.2139-3.5423.3009-5.3142.0332-.6712.1055-1.3333.0655-2.0096-.0328-.5579-.0368-1.1984-.3891-1.6563-.6218-.8073-1.9476-.741-2.8523-.6158zm2.084 15.9505a1.1053 1.1053 0 0 0-1.2306-.4145 1.1398 1.1398 0 0 0-.1526.0633 1.4806 1.4806 0 0 0-.2171.1354c-.1992.1475-.3668.3392-.5196.5315-.0386.049-.074.1143-.12.1562l-.7686 1.0573a113.9168 113.9168 0 0 0-1.2913 1.789c-.278.3895-.5184.7184-.7083 1.0094-.036.0547-.0734.116-.1075.1647-.2277.3522-.3566.6092-.4228.8381a1.0945 1.0945 0 0 0-.046.4721c.0211.1655.0768.3246.1635.467.046.0715.0957.1406.1487.207a2.334 2.334 0 0 0 .1754.1825 1.843 1.843 0 0 0 .2108.1732c.5304.369 1.1112.6342 1.722.8391a6.0958 6.0958 0 0 0 1.5716.3004c.091.0046.1821.0025.2728-.006a2.3878 2.3878 0 0 0 .2506-.0351 2.3862 2.3862 0 0 0 .2447-.071 1.1927 1.1927 0 0 0 .4175-.2658c.1127-.113.1994-.249.2541-.3989.0889-.2214.1473-.5026.1857-.92.0034-.0593.0118-.1305.0177-.1958.0304-.3463.0443-.7531.0666-1.2315.0375-.7357.067-1.4681.0903-2.2026 0 0 .0495-1.3053.0494-1.306.0113-.3008.002-.6342-.0814-.9336a1.396 1.396 0 0 0-.1756-.4054zm8.6754 2.0439c-.1605-.176-.3878-.3514-.7462-.5682-.0518-.0288-.1124-.0674-.1684-.1009-.2985-.1795-.658-.3684-1.078-.5965a120.7615 120.7615 0 0 0-1.9427-1.042l-1.1515-.6107c-.0597-.0175-.1203-.0607-.1766-.0878-.2212-.1058-.4558-.2045-.6992-.2498a1.4915 1.4915 0 0 0-.2545-.0265 1.1527 1.1527 0 0 0-.1648.01 1.1077 1.1077 0 0 0-.9227.9133 1.4186 1.4186 0 0 0 .0159.439c.0563.3065.1932.6096.3346.875l.615 1.1526c.3422.65.6884 1.2963 1.0435 1.9406.229.4202.4196.7799.5982 1.078.0338.056.0721.1163.1011.1682.2173.3584.392.584.569.7458.1146.1107.252.195.4026.247.1583.0525.326.071.4919.0546a2.368 2.368 0 0 0 .251-.0435c.0817-.022.1622-.048.241-.0784a1.863 1.863 0 0 0 .2475-.1143 6.1018 6.1018 0 0 0 1.2818-.9597c.4596-.4522.8659-.9454 1.182-1.51.044-.08.0819-.163.1138-.2483a2.49 2.49 0 0 0 .0773-.2411c.0186-.083.033-.1669.0429-.2513a1.188 1.188 0 0 0-.0565-.491 1.0933 1.0933 0 0 0-.248-.4041z"/></svg><span>Yelp</span></a>
+          <a href="https://www.facebook.com/profile.php?id=61594724769822" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M22.68 0H1.32A1.32 1.32 0 0 0 0 1.32v21.36A1.32 1.32 0 0 0 1.32 24h11.5v-9.29H9.69v-3.62h3.13V8.41c0-3.1 1.89-4.79 4.66-4.79 1.33 0 2.47.1 2.8.14v3.24h-1.92c-1.5 0-1.8.72-1.8 1.77v2.32h3.59l-.47 3.62h-3.12V24h6.11A1.32 1.32 0 0 0 24 22.68V1.32A1.32 1.32 0 0 0 22.68 0z"/></svg><span>Facebook</span></a>
+          <a href="https://www.linkedin.com/company/chasin-coverage/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.73V1.73C24 .77 23.21 0 22.23 0z"/></svg><span>LinkedIn</span></a>
+          <a href="https://www.youtube.com/@ChasinCoverage" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg><span>YouTube</span></a>
+        </div>
+        <p class="fine footer-geo">Office: <a href="https://maps.google.com/maps?cid=8813581625745333476" target="_blank" rel="noopener noreferrer">7511 FM 1488, Magnolia, TX 77354</a></p>
+        <p class="fine footer-legal">
+          Chasin' Coverage is a licensed insurance agency. Chase Tabor, Owner &amp; Licensed Agent. Producer ID: 22123071
+          (for license verification). Plan availability, premiums, and eligibility vary by state, carrier, and household.
+          This site is informational and does not guarantee coverage or rates.
+        </p>
+      </div>
+    </footer>
+    <div class="sticky-cta" id="sticky-cta" hidden>
+      <a class="sticky-cta-call" href="tel:+13188807508">Call</a>
+      <a class="sticky-cta-book" href="https://calendly.com/chasincoverage/15-minute-meeting" target="_blank" rel="noopener noreferrer">Book my free call</a>
+    </div>
+    <script>window.__ccQuotePopup = true; /* no quote popup on the calculator page */</script>
+    <script src="/script.js"></script>
+    <script>
+      new MutationObserver(() => document.querySelectorAll('img[src^="assets/"]').forEach((i) => i.setAttribute("src", "/" + i.getAttribute("src"))))
+        .observe(document.documentElement, { subtree: true, childList: true });
+    </script>
+    <script src="/assets/deduction-estimator.js?v=20261208" defer></script>
+    <script src="/chat.js" defer></script>
+  </body>
+</html>
