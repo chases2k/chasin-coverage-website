@@ -15,6 +15,9 @@
 - [Private PPO Health Insurance in Texas](https://chasincoverage.com/private-ppo-health-insurance-texas/): What a PPO and a private plan are, who a private PPO can fit, who should look at a Marketplace plan instead, and five questions to ask before buying.
 - [Health Insurance for Owner-Operators and Truck Drivers](https://chasincoverage.com/owner-operator-truck-driver-health-insurance/): How Chase helps owner-operators, leased-on drivers and 1099 truck drivers compare private health insurance plans; occupational accident coverage vs health insurance, network questions for drivers on the road, the DOT physical, and who should look at a Marketplace plan instead; Texas and 30+ states by phone and video.
 
+## Tools
+- [Self-Employed Health Insurance Deduction Calculator for 2026](https://chasincoverage.com/self-employed-health-insurance-deduction-calculator/): Estimates the 2026 self-employed health insurance deduction with the IRS Form 7206 rules and shows which limit applies. Runs in the browser and stores nothing. An estimate, not tax advice.
+
 ## Service area
 Licensed in 30+ states: most US states except CA, CT, WA, OR, NM, NY, NJ, NH, MA, ME, MN, ND, ID, HI, RI, AK. Based in Magnolia, TX (7511 FM 1488), near Houston; serves The Woodlands, Conroe, Tomball, Spring and Houston locally, and works with clients by phone and video, with particular focus on Texas and Louisiana.
 - [Health Insurance in Magnolia, TX: Local Help and Answers](https://chasincoverage.com/magnolia-tx-health-insurance/): Office at 7511 FM 1488, Magnolia, TX 77354 (ZIPs 77354, 77355).
