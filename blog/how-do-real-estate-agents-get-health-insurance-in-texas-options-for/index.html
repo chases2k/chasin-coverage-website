@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-FX1JZG5YDH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      // the team's own visits count as internal, which Analytics leaves out: any host but chasincoverage.com,
+      // or a browser that opened a page once with ?cc_team=1 (?cc_team=0 undoes it)
+      var ccTeam = !/(^|\.)chasincoverage\.com$/.test(location.hostname);
+      try {
+        var ccFlag = location.search.match(/[?&]cc_team=([01])/);
+        if (ccFlag) localStorage.setItem('cc_team', ccFlag[1]);
+        if (localStorage.getItem('cc_team') === '1') ccTeam = true;
+      } catch (e) {}
+      gtag('config', 'G-FX1JZG5YDH', ccTeam ? { traffic_type: 'internal' } : {});
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="only light" />
+    <script>(function(){var t=null;try{t=localStorage.getItem("cc-blog-theme")}catch(e){}if(t!=="dark"&&t!=="light")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);if(t==="dark")document.querySelector('meta[name="color-scheme"]').setAttribute("content","dark")})();</script>
+    <meta name="theme-color" content="#0a3d8f" />
+    <title>Health Insurance for Real Estate Agents in Texas | Chasin Coverage</title>
+    <meta name="description" content="Texas real estate agents are usually self-employed and buy their own health insurance. See the options, the brokerage group rule, and what to check." />
+    <link rel="canonical" href="https://chasincoverage.com/blog/how-do-real-estate-agents-get-health-insurance-in-texas-options-for/" />
+    <link rel="alternate" type="application/rss+xml" title="Chasin' Coverage Blog" href="https://chasincoverage.com/blog/feed.xml" />
+    <meta property="article:published_time" content="2026-12-09" />
+    <meta property="article:modified_time" content="2026-12-09" />
+    <meta property="article:author" content="Chase Tabor" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://chasincoverage.com/blog/how-do-real-estate-agents-get-health-insurance-in-texas-options-for/" />
+    <meta property="og:title" content="Health Insurance for Real Estate Agents in Texas | Chasin Coverage" />
+    <meta property="og:description" content="Texas real estate agents are usually self-employed and buy their own health insurance. See the options, the brokerage group rule, and what to check." />
+    <meta property="og:image" content="https://chasincoverage.com/assets/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Health Insurance for Real Estate Agents in Texas | Chasin Coverage" />
+    <meta name="twitter:description" content="Texas real estate agents are usually self-employed and buy their own health insurance. See the options, the brokerage group rule, and what to check." />
+    <meta name="twitter:image" content="https://chasincoverage.com/assets/og-image.png" />
+    <link rel="icon" href="/assets/logo.webp" type="image/webp" />
+    <link rel="icon" href="/assets/logo.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- the fonts load without holding up the first paint (the text shows in a system font for a moment) -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Outfit:wght@500;600;700;800&display=swap" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+    <link rel="stylesheet" href="/styles.css" />
+    <style>
+      .blog-hero{position:relative;overflow:hidden;background:var(--banner-bg);color:#fff;padding:52px 20px 132px}
+      .blog-hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 85% 0%,rgba(91,160,255,.35),transparent 60%),radial-gradient(ellipse 50% 70% at 0% 100%,rgba(6,24,58,.45),transparent 60%);pointer-events:none}
+      .blog-hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:32px 32px;mask-image:linear-gradient(180deg,#000,transparent 85%);-webkit-mask-image:linear-gradient(180deg,#000,transparent 85%);pointer-events:none}
+      .blog-hero-in{position:relative;z-index:1;max-width:860px;margin:0 auto}
+      .blog-crumb{display:flex;gap:8px;align-items:center;font-size:14px;margin:0 0 22px;color:rgba(255,255,255,.65)}
+      .blog-crumb a{color:rgba(255,255,255,.88)}
+      .blog-crumb a:hover{color:#fff}
+      .blog-eyebrow{display:inline-block;margin:0 0 16px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);font:700 12px/1 var(--font);letter-spacing:.14em;text-transform:uppercase;color:#d7e8ff}
+      .blog-hero h1{color:#fff;font-size:clamp(32px,5.2vw,52px);line-height:1.08;letter-spacing:-.03em;margin:0 0 26px;max-width:22ch}
+      .blog-hero .blog-lede{max-width:60ch;margin:-8px 0 0;font-size:18px;line-height:1.6;color:rgba(255,255,255,.85)}
+      .blog-byline{display:flex;flex-wrap:wrap;gap:12px 14px;align-items:center;font-size:15px;color:rgba(255,255,255,.82)}
+      .blog-byline .blog-face{width:46px;height:46px;border:2px solid rgba(255,255,255,.85);box-shadow:0 6px 18px rgba(0,0,0,.25)}
+      .blog-byline strong{display:block;color:#fff;font-weight:700;line-height:1.2}
+      .blog-byline span{display:block;font-size:13.5px;line-height:1.3}
+      .blog-byline .blog-when{padding-left:14px;border-left:1px solid rgba(255,255,255,.3)}
+      .blog-shell{position:relative;max-width:860px;margin:-96px auto 0;padding:0 16px 80px}
+      .blog-card{background:var(--bg-white);border:1px solid var(--border);border-radius:24px;box-shadow:0 30px 70px rgba(15,40,80,.14);padding:clamp(24px,5.5vw,60px)}
+      .blog-label{margin:0 0 8px;font:700 12px/1 var(--font);letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+      .blog-answer{position:relative;background:linear-gradient(180deg,#eef5ff,#f7faff);border:1px solid var(--border-strong);border-left:4px solid var(--cyan);border-radius:16px;padding:20px 24px;margin:0 0 28px}
+      .blog-answer p:last-child{margin:0;font-size:19px;line-height:1.65;color:var(--navy)}
+      .blog-toc{border:1px solid var(--border);border-radius:16px;padding:18px 22px;margin:0 0 12px;background:var(--bg)}
+      .blog-toc ol{margin:0;padding:0;list-style:none;counter-reset:toc;display:grid;gap:8px}
+      .blog-toc li{counter-increment:toc;display:flex;gap:10px;align-items:baseline;font-size:15.5px}
+      .blog-toc li::before{content:counter(toc,decimal-leading-zero);font:700 12px/1 var(--display);color:var(--cyan);min-width:20px}
+      .blog-toc a{color:var(--navy);font-weight:600}
+      .blog-toc a:hover{color:var(--cyan)}
+      .blog-body{font-size:18px;line-height:1.75;color:var(--text)}
+      .blog-body h2{font-size:clamp(24px,3.4vw,30px);line-height:1.2;margin:52px 0 14px;scroll-margin-top:140px}
+      .blog-body h2::before{content:"";display:block;width:44px;height:4px;border-radius:4px;background:var(--grad);margin:0 0 14px}
+      .blog-body h3{font-size:21px;line-height:1.3;margin:30px 0 8px}
+      .blog-body h4{font:700 18px/1.35 var(--font);color:var(--navy);margin:24px 0 6px}
+      .blog-body p,.blog-body ul,.blog-body ol,.blog-body blockquote,.blog-body pre{margin:0 0 20px}
+      .blog-body ul,.blog-body ol{padding-left:22px}
+      .blog-body li{margin:8px 0;padding-left:4px}
+      .blog-body li::marker{color:var(--cyan);font-weight:700}
+      .blog-body a{color:var(--cyan);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
+      .blog-body a:hover{color:var(--navy)}
+      .blog-body strong{color:var(--navy)}
+      .blog-body img{border-radius:16px;box-shadow:var(--shadow-sm);margin:8px 0 22px}
+      .blog-body blockquote{border-left:4px solid var(--cyan);background:var(--bg);border-radius:0 14px 14px 0;padding:14px 20px;color:var(--navy);font-size:19px}
+      .blog-body blockquote p{margin:0}
+      .blog-body pre{background:var(--bg-soft);padding:16px;border-radius:14px;overflow:auto;font-size:14px}
+      .blog-body .blog-table{margin:0 0 24px;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--border);border-radius:16px;background:var(--bg-white)}
+      .blog-body .blog-table:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+      .blog-body table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.5}
+      .blog-body th,.blog-body td{min-width:120px;padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--border)}
+      .blog-body thead th{background:var(--bg-soft);color:var(--navy);font-weight:700}
+      .blog-body tbody th{color:var(--navy);font-weight:700}
+      .blog-body tbody tr:nth-child(even){background:var(--bg)}
+      .blog-body tbody tr:last-child>*{border-bottom:0}
+      .blog-body .a-c{text-align:center}.blog-body .a-r{text-align:right}
+      .blog-faq{margin:52px 0 0;scroll-margin-top:140px}
+      .blog-faq h2{font-size:clamp(24px,3.4vw,30px);line-height:1.2;margin:0 0 18px}
+      .blog-faq h2::before{content:"";display:block;width:44px;height:4px;border-radius:4px;background:var(--grad);margin:0 0 14px}
+      .blog-faq details{border:1px solid var(--border);border-radius:16px;background:var(--bg-white);margin:0 0 12px;transition:box-shadow .2s var(--ease),border-color .2s var(--ease)}
+      .blog-faq details[open]{border-color:var(--border-strong);box-shadow:var(--shadow-sm)}
+      .blog-faq summary{position:relative;list-style:none;cursor:pointer;padding:18px 60px 18px 22px;font:700 17.5px/1.4 var(--display);color:var(--navy)}
+      .blog-faq summary::-webkit-details-marker{display:none}
+      .blog-faq summary::after{content:"+";position:absolute;right:18px;top:50%;width:28px;height:28px;margin-top:-14px;border-radius:50%;background:var(--bg-soft);color:var(--cyan);font:600 20px/28px var(--font);text-align:center;transition:transform .25s var(--ease)}
+      .blog-faq details[open] summary::after{content:"\2212";background:var(--grad);color:#fff}
+      .blog-faq-a{padding:0 22px 18px;font-size:17px;line-height:1.7;color:var(--text)}
+      .blog-faq-a p,.blog-faq-a ul,.blog-faq-a ol{margin:0 0 12px}
+      .blog-faq-a p:last-child,.blog-faq-a ul:last-child{margin:0}
+      .blog-faq-a a{color:var(--cyan);text-decoration:underline;text-underline-offset:3px}
+      .blog-author{display:flex;gap:20px;align-items:center;margin:52px 0 0;padding:26px 0 0;border-top:1px solid var(--border)}
+      .blog-author .blog-face{width:84px;height:84px;box-shadow:0 0 0 4px var(--bg-white),0 0 0 6px rgba(26,111,212,.25)}
+      /* Chase's photo is 923x2000, full length: the circle shows the head-and-shoulders square at x 90, y 249, side 762 */
+      .blog-face{display:block;flex:none;border-radius:50%;overflow:hidden}
+      .blog-face img{display:block;max-width:none;width:calc(923 / 762 * 100%);height:calc(2000 / 762 * 100%);margin:calc(-249 / 762 * 100%) 0 0 calc(-90 / 762 * 100%)}
+      .blog-author p{margin:0;color:var(--muted);font-size:15.5px;line-height:1.5}
+      .blog-author .blog-label{margin-bottom:6px}
+      .blog-author-name{font:800 21px/1.2 var(--display)!important;color:var(--navy)!important;margin:0 0 4px!important}
+      .blog-author a{display:inline-block;margin-top:8px;font-weight:700;font-size:15px}
+      .blog-towns{margin:26px 0 0;padding:18px 0 0;border-top:1px solid var(--border);color:var(--muted);font-size:15.5px;line-height:1.7}
+      .blog-towns a{color:var(--cyan);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+      .blog-towns a:hover{color:var(--navy)}
+      .blog-cta-band{position:relative;overflow:hidden;display:grid;grid-template-columns:1fr auto;gap:22px 32px;align-items:center;margin:28px 0 0;padding:clamp(26px,5vw,44px);border-radius:24px;background:var(--banner-bg);color:#fff;box-shadow:0 24px 60px rgba(10,61,143,.3)}
+      .blog-cta-band::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 55% 90% at 100% 0%,rgba(91,160,255,.4),transparent 60%);pointer-events:none}
+      .blog-cta-band > *{position:relative}
+      .blog-cta-band .blog-label{color:#9fc6ff}
+      .blog-cta-band h2{color:#fff;font-size:clamp(24px,3.4vw,32px);line-height:1.15;margin:0 0 10px}
+      .blog-cta-band p{margin:0 0 8px;color:rgba(255,255,255,.86);font-size:17px;line-height:1.6;max-width:52ch}
+      .blog-cta-band p:last-child{margin:0}
+      .blog-cta-band a:not(.blog-btn){color:#fff;text-decoration:underline}
+      .blog-cta-actions{display:flex;flex-direction:column;gap:10px;min-width:240px}
+      .blog-btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;padding:15px 24px;border-radius:999px;background:#fff;color:var(--navy);font:700 16px/1 var(--font);box-shadow:0 12px 30px rgba(0,0,0,.25);transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+      .blog-btn:hover{color:var(--navy);transform:translateY(-2px);box-shadow:0 16px 36px rgba(0,0,0,.3)}
+      .blog-btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55);box-shadow:none}
+      .blog-btn.ghost:hover{color:#fff;border-color:#fff}
+      .blog-more{margin:56px 0 0}
+      .blog-more > h2{font-size:clamp(22px,3vw,28px);margin:0 0 18px}
+      .blog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+      .blog-tile{display:flex;flex-direction:column;gap:10px;padding:24px;border-radius:20px;background:var(--bg-white);border:1px solid var(--border);box-shadow:var(--shadow-sm);color:var(--text);transition:transform .25s var(--ease),box-shadow .25s var(--ease),border-color .25s var(--ease)}
+      .blog-tile:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--border-strong);color:var(--text)}
+      .blog-tile-meta{font-size:13px;font-weight:600;color:var(--muted);letter-spacing:.02em}
+      .blog-tile-title{font:700 20px/1.25 var(--display);color:var(--navy);letter-spacing:-.02em}
+      .blog-tile-desc{font-size:15.5px;line-height:1.6;color:var(--muted)}
+      .blog-tile-more{margin-top:auto;font-weight:700;font-size:15px;color:var(--cyan)}
+      .blog-index{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .blog-index > .blog-tile:last-child:nth-child(even){grid-column:1/-1}
+      .blog-tile.feature{grid-column:1/-1;padding:32px;background:linear-gradient(135deg,#ffffff 0%,#eef5ff 100%);border-color:var(--border-strong)}
+      .blog-tile.feature .blog-tile-title{font-size:clamp(24px,3.4vw,30px)}
+      .blog-empty{padding:32px;border-radius:20px;background:var(--bg-white);border:1px dashed var(--border-strong);color:var(--muted);text-align:center}
+      .blog-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 22px}
+      .blog-top .blog-crumb{margin:0}
+      .blog-theme{display:inline-flex;align-items:center;flex:none;padding:8px 14px 8px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.12);color:#fff;font:600 13.5px/1 var(--font);cursor:pointer;transition:background .2s var(--ease),border-color .2s var(--ease)}
+      .blog-theme:hover{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.5)}
+      .blog-theme:focus-visible{outline:2px solid #fff;outline-offset:3px}
+      .blog-theme span{display:inline-flex;align-items:center;gap:8px}
+      .blog-theme svg{width:16px;height:16px;flex:none}
+      .blog-theme .to-light,html[data-theme=dark] .blog-theme .to-dark{display:none}
+      html[data-theme=dark] .blog-theme .to-light{display:inline-flex}
+      html[data-theme=dark]{color-scheme:dark!important;background:#0a1322!important}
+      html[data-theme=dark] body{background-color:#0a1322!important;background-image:linear-gradient(rgba(120,170,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(120,170,255,.045) 1px,transparent 1px)!important;background-size:var(--page-grid) var(--page-grid)!important}
+      html[data-theme=dark] main{--bg:#0f1a2c;--bg-white:#121e33;--bg-soft:#1b2b45;--border:rgba(140,180,255,.14);--border-strong:rgba(120,170,255,.34);--text:#d3deee;--muted:#9aaccb;--navy:#f2f6fd;--cyan:#6fb0ff;--shadow:0 18px 44px rgba(0,0,0,.45);--shadow-sm:0 6px 18px rgba(0,0,0,.35);color:var(--text)}
+      html[data-theme=dark] .blog-card{box-shadow:0 30px 70px rgba(0,0,0,.5)}
+      html[data-theme=dark] .blog-answer{background:linear-gradient(180deg,#15294a,#111f37)}
+      html[data-theme=dark] .blog-tile.feature{background:linear-gradient(135deg,#15284a 0%,#101d34 100%)}
+      html[data-theme=dark] .blog-btn:not(.ghost),html[data-theme=dark] .blog-btn:not(.ghost):hover{color:#0b1f3a}
+      @media (max-width:720px){
+        .blog-hero{padding:34px 18px 112px}
+        .blog-byline .blog-when{padding-left:0;border-left:0;width:100%}
+        .blog-shell{margin-top:-84px;padding:0 12px 64px}
+        .blog-card{border-radius:20px}
+        .blog-body{font-size:17px}
+        .blog-body table{font-size:15px}.blog-body th,.blog-body td{min-width:84px;padding:10px 10px}
+        .blog-answer p:last-child{font-size:17.5px}
+        .blog-cta-band{grid-template-columns:1fr}
+        .blog-index{grid-template-columns:1fr}
+        .blog-cta-actions{min-width:0}
+        .blog-author{align-items:flex-start}
+        .blog-author .blog-face{width:64px;height:64px}
+      }
+    </style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"How Do Real Estate Agents Get Health Insurance in Texas? Options for 1099 Agents and Teams","description":"Texas real estate agents are usually self-employed and buy their own health insurance. See the options, the brokerage group rule, and what to check.","datePublished":"2026-12-09","dateModified":"2026-12-09","mainEntityOfPage":"https://chasincoverage.com/blog/how-do-real-estate-agents-get-health-insurance-in-texas-options-for/","url":"https://chasincoverage.com/blog/how-do-real-estate-agents-get-health-insurance-in-texas-options-for/","timeRequired":"PT8M","image":"https://chasincoverage.com/assets/og-image.png","author":{"@type":"Person","name":"Chase Tabor","jobTitle":"Licensed health insurance agent","url":"https://chasincoverage.com/#about","identifier":{"@type":"PropertyValue","propertyID":"NPN (National Producer Number)","value":"22123071"},"hasCredential":{"@type":"EducationalOccupationalCredential","credentialCategory":"license","name":"Licensed health insurance agent"},"knowsAbout":["Health insurance","Individual and family health plans","Small business health insurance","ACA marketplace plans","Life insurance","Dental insurance","Vision insurance"],"sameAs":["https://www.linkedin.com/in/ChasinCoverage"],"worksFor":{"@type":"InsuranceAgency","name":"Chasin' Coverage","url":"https://chasincoverage.com/"}},"publisher":{"@type":"InsuranceAgency","name":"Chasin' Coverage","url":"https://chasincoverage.com/","logo":"https://chasincoverage.com/assets/logo.png","telephone":"+1-318-880-7508","address":{"@type":"PostalAddress","streetAddress":"7511 FM 1488","addressLocality":"Magnolia","addressRegion":"TX","postalCode":"77354","addressCountry":"US"},"sameAs":["https://www.facebook.com/profile.php?id=61594724769822"]}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do real estate brokerages in Texas give agents health insurance?","acceptedAnswer":{"@type":"Answer","text":"Often not, because agents paid on commission under a written contract are not employees for federal taxes. Texas law lets a group insurance plan include an independent contractor, but only if the brokerage's insurance plan does."}},{"@type":"Question","name":"Are real estate agents self-employed for taxes?","acceptedAnswer":{"@type":"Answer","text":"Usually, yes. IRS Publication 15-A treats licensed real estate agents as self-employed when their pay is tied to sales and a written contract says they are not employees."}},{"@type":"Question","name":"Can a solo real estate agent buy group health insurance in Texas?","acceptedAnswer":{"@type":"Answer","text":"Not alone. Texas law defines a small employer as one with at least two employees, and TDI says owners can enroll if at least one of their employees also enrolls."}},{"@type":"Question","name":"Can a Texas real estate agent deduct health insurance?","acceptedAnswer":{"@type":"Answer","text":"Often, yes, through the IRS self-employed health insurance deduction. The Form 7206 instructions say you can't take it for any month you were eligible to join an employer's subsidized health insurance plan, a spouse's included."}},{"@type":"Question","name":"What if my income is too high for a Marketplace tax credit?","acceptedAnswer":{"@type":"Answer","text":"For 2027, KFF reports that people above 400% of the poverty level must pay the full cost of Marketplace coverage. A private insurance plan outside the ACA rules is worth comparing if everyone in your household is healthy."}}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://chasincoverage.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://chasincoverage.com/blog/"},{"@type":"ListItem","position":3,"name":"How Do Real Estate Agents Get Health Insurance in Texas? Options for 1099 Agents and Teams","item":"https://chasincoverage.com/blog/how-do-real-estate-agents-get-health-insurance-in-texas-options-for/"}]}</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header" id="top">
+      <div class="top-banner">
+        <div class="container top-banner-inner">
+          <p class="top-banner-text">
+            <span class="top-banner-tag">Free</span>
+            <span class="top-banner-long">15‑minute consult · No pressure</span>
+            <span class="top-banner-short">15‑min consult · No pressure</span>
+          </p>
+          <div class="top-banner-actions">
+            <a class="top-banner-phone" href="tel:+13188807508">
+              <span class="hp-icon" aria-hidden="true">☎</span>
+              <span class="phone-num">318-880-7508</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="header-bar">
+        <div class="container header-inner">
+          <a class="brand" href="/" aria-label="Chasin' Coverage home">
+            <span class="logo-on-white">
+              <picture>
+                <source srcset="/assets/logo.webp" type="image/webp" />
+                <img src="/assets/logo.png" alt="Chasin' Coverage" width="68" height="68" decoding="async" />
+              </picture>
+            </span>
+            <span class="brand-text">
+              <strong class="brand-name">
+                <span class="brand-chasin-wrap">
+                  <img class="brand-chasin-img" src="/assets/brand-chasin.png" alt="Chasin+" width="160" height="48" decoding="async" />
+                  <span class="plus-spark" aria-hidden="true"></span>
+                </span>
+                <span class="brand-coverage">Coverage</span>
+              </strong>
+              <em>Medical · Life · Dental · Vision</em>
+            </span>
+          </a>
+          <nav class="site-nav" id="site-nav" aria-label="Primary">
+            <div class="nav-drawer-head">
+              <p class="nav-drawer-label">Menu</p>
+              <button type="button" class="nav-drawer-close" id="nav-close" aria-label="Close menu">✕</button>
+            </div>
+            <a class="nav-drawer-book" href="/#book">Book my free 15‑min call</a>
+            <a class="nav-drawer-call" href="tel:+13188807508">Call 318-880-7508</a>
+            <a href="/#fit">Who it's for</a>
+            <a href="/#services">Services</a>
+            <a href="/#process">How it works</a>
+            <a href="/#reviews">Reviews</a>
+            <a href="/#faq">FAQ</a>
+            <a href="/#about">About</a>
+            <a href="/#contact">Contact</a>
+          </nav>
+          <div class="header-actions">
+            <a href="/#book" class="nav-cta" aria-label="Book my free 15-minute call"><span class="nav-cta-short">Book</span><span class="nav-cta-long">Book free call</span></a>
+            <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
+          </div>
+        </div>
+      </div>
+      <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+    </header>
+    <main id="main">
+      <header class="blog-hero">
+        <div class="blog-hero-in">
+          <div class="blog-top"><nav class="blog-crumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">›</span><a href="/blog/">Blog</a></nav><button type="button" class="blog-theme"><span class="to-dark"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>Dark mode</span><span class="to-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>Light mode</span></button></div>
+          <p class="blog-eyebrow">Chasin' Coverage Blog</p>
+          <h1>How Do Real Estate Agents Get Health Insurance in Texas? Options for 1099 Agents and Teams</h1>
+          <div class="blog-byline"><picture class="blog-face"><source srcset="/assets/chase-tabor.webp" type="image/webp" /><img src="/assets/chase-tabor.jpg" alt="Chase Tabor" width="46" height="46" loading="lazy" decoding="async" /></picture><div><strong>Chase Tabor</strong><span>Licensed health insurance agent</span></div><div class="blog-when"><span><time datetime="2026-12-09">December 9, 2026</time></span><span>8 min read</span></div></div>
+        </div>
+      </header>
+      <div class="blog-shell">
+        <article class="blog-card">
+          <div class="blog-answer"><p class="blog-label">The short answer</p><p>Texas real estate agents usually buy their own health insurance, since the IRS treats agents paid on commission under a written contract as self-employed.</p></div>
+          <nav class="blog-toc" aria-label="In this article">
+            <p class="blog-label">In this article</p>
+            <ol><li><a href="#the-irs-treats-real-estate-agents-paid-on-commission-as-self">The IRS treats real estate agents paid on commission as self-employed</a></li><li><a href="#your-brokerage-can-cover-you-only-if-its-group-insurance-pla">Your brokerage can cover you only if its group insurance plan includes agents</a></li><li><a href="#association-and-real-estate-group-programs-check-what-kind-o">Association and real estate group programs: check what kind of coverage it is</a></li><li><a href="#agents-with-a-team-or-a-small-brokerage-the-group-insurance-">Agents with a team or a small brokerage: the group insurance plan rules</a></li><li><a href="#commission-income-and-the-marketplace-tax-credit">Commission income and the Marketplace tax credit</a></li><li><a href="#where-a-private-insurance-plan-fits-and-where-it-does-not">Where a private insurance plan fits, and where it does not</a></li><li><a href="#health-insurance-options-for-texas-real-estate-agents-at-a-g">Health insurance options for Texas real estate agents at a glance</a></li><li><a href="#just-left-a-salaried-job-to-sell-real-estate">Just left a salaried job to sell real estate</a></li><li><a href="#five-steps-for-a-texas-real-estate-agent">Five steps for a Texas real estate agent</a></li><li><a href="#faq">FAQ</a></li></ol>
+          </nav>
+          <div class="blog-body">
+<p>Your main choices are an individual insurance plan (from the Marketplace or straight from an insurance company), a private insurance plan outside the ACA rules, or a spouse's job-based insurance plan. A brokerage group insurance plan is possible only if the brokerage chooses to include its agents.</p>
+<h2 id="the-irs-treats-real-estate-agents-paid-on-commission-as-self">The IRS treats real estate agents paid on commission as self-employed</h2>
+<p><a href="https://www.irs.gov/publications/p15a" target="_blank" rel="noopener">IRS Publication 15-A</a> calls licensed real estate agents &quot;statutory nonemployees.&quot; It says &quot;Direct sellers and licensed real estate agents are treated as self-employed for all federal tax purposes, including income and employment taxes, if:&quot; two things are true:</p>
+<ul><li>Your pay is tied to sales &quot;rather than to the number of hours worked.&quot;</li><li>Your work is done under &quot;a written contract providing that they won't be treated as employees for federal tax purposes.&quot;</li></ul>
+<p>If your brokerage pays you on commission under an independent contractor agreement, that likely describes you. In plain words, your broker is not your employer for taxes, so there is usually no work insurance plan waiting for you. <a href="https://www.healthcare.gov/self-employed/coverage/" target="_blank" rel="noopener">HealthCare.gov</a> puts it simply: &quot;You're considered self-employed if you have a business that takes in income but doesn't have any employees.&quot;</p>
+<p>So agents usually shop for coverage the same way other 1099 workers do. Our guide to <a href="https://chasincoverage.com/blog/1099-in-texas-your-health-insurance-options-when-no-employer-covers/">health insurance options for 1099 workers in Texas</a> walks through each one.</p>
+<h2 id="your-brokerage-can-cover-you-only-if-its-group-insurance-pla">Your brokerage can cover you only if its group insurance plan includes agents</h2>
+<p>Texas law leaves room for it. <a href="https://tcss.legis.texas.gov/resources/IN/htm/IN.1501.htm" target="_blank" rel="noopener">Texas Insurance Code Section 1501.002</a> says an eligible employee &quot;includes a sole proprietor, a partner, and an independent contractor, if the individual is included as an employee under a health benefit plan of a small or large employer.&quot;</p>
+<p>That condition matters. Texas allows a group insurance plan to include independent contractors, but the brokerage and its insurance company decide whether it does. Before you count on it, ask your broker in writing:</p>
+<ul><li>Does the brokerage's group insurance plan include agents, or only W-2 staff?</li><li>What part of the monthly premium (the amount you pay to keep coverage) is yours?</li><li>What happens to the coverage if you move to another brokerage?</li></ul>
+<h2 id="association-and-real-estate-group-programs-check-what-kind-o">Association and real estate group programs: check what kind of coverage it is</h2>
+<p>The <a href="https://www.tdi.texas.gov/pubs/consumer/cb005.html" target="_blank" rel="noopener">Texas Department of Insurance (TDI) health care coverage guide</a> lists &quot;A membership association, union, or church.&quot; as one way to get health insurance. It adds: &quot;You must be a member of the group to get coverage.&quot;</p>
+<p>TDI also gives a warning. On its page <a href="https://www.tdi.texas.gov/tips/know-what-kind-of-health-insurance-youre-buying.html" target="_blank" rel="noopener">Know what kind of health insurance you're buying</a>, one of the signs that coverage is not traditional health insurance is &quot;You have to pay an application fee or join an association to buy the plan.&quot;</p>
+<p>So an association or real estate group program can be real group insurance, or it can be something much thinner. Ask whether it is traditional health insurance, also called major medical. TDI says traditional health insurance &quot;Covers preexisting conditions.&quot; and &quot;Pays for prescription drugs.&quot;</p>
+<h2 id="agents-with-a-team-or-a-small-brokerage-the-group-insurance-">Agents with a team or a small brokerage: the group insurance plan rules</h2>
+<p>If you run a team or your own brokerage with staff on payroll, a small group insurance plan may be an option. Texas law defines a small employer as one with &quot;at least two employees but not more than 50 employees&quot; during the year before, and at least two on the day the insurance plan year starts.</p>
+<p>Two lines matter for real estate teams:</p>
+<ul><li>HealthCare.gov says &quot;Employees&quot; are generally workers whose income you report on a W-2 form at the end of the year. Agents on a 1099 split are usually not W-2 employees.</li><li>The <a href="https://www.tdi.texas.gov/pubs/consumer/cb040.html" target="_blank" rel="noopener">TDI small employer health insurance guide</a> says &quot;Business owners can enroll in their small-employer health plan if at least one of their employees also enrolls.&quot;</li></ul>
+<p>Once you offer a group insurance plan, TDI says &quot;you must offer it to all your employees who work 30 hours or more each week. You must also offer coverage for their dependents.&quot; Our post on <a href="https://chasincoverage.com/blog/can-a-business-with-2-employees-get-group-health-insurance-in-texas/">group health insurance for a business with 2 employees in Texas</a> covers the rest of the rules.</p>
+<h2 id="commission-income-and-the-marketplace-tax-credit">Commission income and the Marketplace tax credit</h2>
+<p>Closings rarely come in evenly. That matters if you look at a Marketplace insurance plan, because the tax credit is based on what your household earns for the whole year.</p>
+<p>TDI says that to get a tax credit, &quot;you must buy through the federal marketplace. Your income must be between 100% and 400% of the federal poverty level.&quot; If you take the credit in advance and earn more than you guessed, the IRS settles the difference on your tax return with <a href="https://www.irs.gov/forms-pubs/about-form-8962" target="_blank" rel="noopener">Form 8962</a>. Our post on <a href="https://chasincoverage.com/blog/self-employed-with-income-that-changes-month-to-month-how-to-choose-a/">choosing a health insurance plan when your income changes month to month</a> shows how to plan for a big closing year.</p>
+<p>A strong year has another edge. For 2027, <a href="https://www.kff.org/affordable-care-act/9-things-to-watch-for-the-2027-aca-open-enrollment-period/" target="_blank" rel="noopener">KFF reports</a> that people with incomes above 400% of the poverty level &quot;no longer qualify for premium tax credits and must pay the full cost of coverage.&quot;</p>
+<p>Chase Tabor works with private insurance plans and does not sell Marketplace insurance plans. When a Marketplace insurance plan fits you better, he tells you and points you to <a href="https://localhelp.healthcare.gov/" target="_blank" rel="noopener">HealthCare.gov's Find Local Help</a>.</p>
+<h2 id="where-a-private-insurance-plan-fits-and-where-it-does-not">Where a private insurance plan fits, and where it does not</h2>
+<p>A private insurance plan outside the ACA rules can make sense for a healthy agent or family whose income is above the tax credit line. It is not for everyone. TDI says companies selling these limited types of coverage &quot;can deny you coverage or charge you more if you have a preexisting condition. They also usually limit the amount they will pay for your care.&quot;</p>
+<p>So if anyone in your household has an ongoing health problem, start with an ACA insurance plan. If everyone is healthy, compare both side by side.</p>
+<p>Agents also spend a lot of time on the road. Showings in Magnolia one hour and Houston the next mean your network matters. A network is the list of doctors and hospitals that have a contract with the insurance company; in network means they are on that list. Check that the doctors and hospitals near where you work are in network before you pick.</p>
+<h2 id="health-insurance-options-for-texas-real-estate-agents-at-a-g">Health insurance options for Texas real estate agents at a glance</h2>
+<div class="blog-table" role="region" aria-label="Table: Option, Who it can fit, What to check" tabindex="0"><table><thead><tr><th scope="col">Option</th><th scope="col">Who it can fit</th><th scope="col">What to check</th></tr></thead><tbody><tr><th scope="row">Marketplace insurance plan</th><td>Household income between 100% and 400% of the poverty level, or anyone with a health condition</td><td>Your yearly income guess, since a tax credit can be paid back</td></tr><tr><th scope="row">ACA insurance plan bought straight from an insurance company</th><td>Agents who want ACA protections and get no tax credit</td><td>Network and deductible (what you pay before the insurance plan starts paying)</td></tr><tr><th scope="row">Private insurance plan outside the ACA rules</th><td>Healthy agents and families above the tax credit line</td><td>Health questions, what it will not pay for, and limits on what it pays</td></tr><tr><th scope="row">A spouse's job-based insurance plan</th><td>Agents whose spouse has work coverage</td><td>The cost to add you and your children</td></tr><tr><th scope="row">Brokerage or team group insurance plan</th><td>Agents whose brokerage includes them</td><td>Whether it covers agents, and what you pay</td></tr><tr><th scope="row">Association or real estate group program</th><td>Members of that group</td><td>Whether it is traditional health insurance</td></tr><tr><th scope="row">COBRA or Texas state continuation</th><td>Agents who just left a W-2 job</td><td>The full monthly cost</td></tr></tbody></table></div>
+<h2 id="just-left-a-salaried-job-to-sell-real-estate">Just left a salaried job to sell real estate</h2>
+<p>Leaving a W-2 job opens a window. <a href="https://www.healthcare.gov/have-job-based-coverage/if-you-lose-job-based-coverage/" target="_blank" rel="noopener">HealthCare.gov says</a> &quot;you need to apply for Marketplace coverage within 60 days of losing your job-based coverage.&quot; You can also keep your old work coverage for a while through COBRA or Texas state continuation, at the full cost. Use that window to compare, so you are not rushed into a choice later.</p>
+<h2 id="five-steps-for-a-texas-real-estate-agent">Five steps for a Texas real estate agent</h2>
+<ol><li>Ask your broker in writing whether the brokerage group insurance plan includes agents.</li><li>Write down a yearly income range from your last two years of closings.</li><li>List your doctors and the hospitals near where you show homes, and check that they are in network.</li><li>If anyone in your household has an ongoing health problem, start with an ACA insurance plan.</li><li>Check any agent or company before you buy. TDI says &quot;Buy only from licensed companies and agents.&quot; You can use the <a href="https://www.tdi.texas.gov/agent/agent-lookup.html" target="_blank" rel="noopener">TDI agent lookup</a>.</li></ol>
+          </div>
+          <section class="blog-faq" id="faq" aria-labelledby="faq-title">
+            <h2 id="faq-title">FAQ</h2>
+            <details open><summary>Do real estate brokerages in Texas give agents health insurance?</summary><div class="blog-faq-a"><p>Often not, because agents paid on commission under a written contract are not employees for federal taxes. Texas law lets a group insurance plan include an independent contractor, but only if the brokerage's insurance plan does.</p></div></details>
+            <details><summary>Are real estate agents self-employed for taxes?</summary><div class="blog-faq-a"><p>Usually, yes. IRS Publication 15-A treats licensed real estate agents as self-employed when their pay is tied to sales and a written contract says they are not employees.</p></div></details>
+            <details><summary>Can a solo real estate agent buy group health insurance in Texas?</summary><div class="blog-faq-a"><p>Not alone. Texas law defines a small employer as one with at least two employees, and TDI says owners can enroll if at least one of their employees also enrolls.</p></div></details>
+            <details><summary>Can a Texas real estate agent deduct health insurance?</summary><div class="blog-faq-a"><p>Often, yes, through the IRS self-employed health insurance deduction. The <a href="https://www.irs.gov/instructions/i7206" target="_blank" rel="noopener">Form 7206 instructions</a> say you can't take it for any month you were eligible to join an employer's subsidized health insurance plan, a spouse's included.</p></div></details>
+            <details><summary>What if my income is too high for a Marketplace tax credit?</summary><div class="blog-faq-a"><p>For 2027, KFF reports that people above 400% of the poverty level must pay the full cost of Marketplace coverage. A private insurance plan outside the ACA rules is worth comparing if everyone in your household is healthy.</p></div></details>
+          </section>
+          <aside class="blog-author" aria-label="About the author"><picture class="blog-face"><source srcset="/assets/chase-tabor.webp" type="image/webp" /><img src="/assets/chase-tabor.jpg" alt="Chase Tabor" width="84" height="84" loading="lazy" decoding="async" /></picture><div><p class="blog-label">Written by</p><p class="blog-author-name">Chase Tabor</p><p>Licensed health insurance agent</p><a href="/#about">More about Chase →</a></div></aside>
+          <p class="blog-towns">Local Texas guides: <a href="/magnolia-tx-health-insurance/">Magnolia</a> · <a href="/the-woodlands-tx-health-insurance/">The Woodlands</a> · <a href="/conroe-tx-health-insurance/">Conroe</a> · <a href="/tomball-tx-health-insurance/">Tomball</a> · <a href="/spring-tx-health-insurance/">Spring</a></p>
+        </article>
+        <aside class="blog-cta-band" aria-label="Book a call">
+          <div><p class="blog-label">Free 15-minute call</p><h2>Licensed help in Magnolia</h2><p>Chase Tabor is a licensed health insurance agent (National Producer Number 22123071) with Chasin' Coverage, 7511 FM 1488, Magnolia, TX 77354. Call or text (318) 880-7508.</p>
+<p>He works with self-employed people and families in Magnolia, The Woodlands, Spring and Houston.</p>
+<p>Selling homes and not sure which health insurance option fits you? Book a free 15-minute call with Chase.</p></div>
+          <div class="blog-cta-actions"><a class="blog-btn" href="https://calendly.com/chasincoverage/15-minute-meeting" target="_blank" rel="noopener">Book a free 15-minute call with Chase →</a><a class="blog-btn ghost" href="tel:+13188807508">Call 318-880-7508</a></div>
+        </aside>
+        <section class="blog-more" aria-labelledby="more-title">
+          <h2 id="more-title">Related guides</h2>
+          <div class="blog-grid"><a class="blog-tile" href="/blog/1099-in-texas-your-health-insurance-options-when-no-employer-covers/"><span class="blog-tile-meta">December 3, 2026 · 5 min read</span><span class="blog-tile-title">1099 in Texas: Your Health Insurance Options When No Employer Covers You</span><span class="blog-tile-desc">The short answer: as a 1099 worker in Texas, you buy your own health insurance. Your choices are a Marketplace insurance plan from HealthCare.gov, an...</span><span class="blog-tile-more">Read the article →</span></a><a class="blog-tile" href="/blog/local-agent-or-healthcare-gov-in-texas-how-to-decide-who-helps-you/"><span class="blog-tile-meta">December 3, 2026 · 4 min read</span><span class="blog-tile-title">Local Agent or HealthCare.gov in Texas? How to Decide Who Helps You Pick a Health Insurance Plan</span><span class="blog-tile-desc">The short answer: if you expect a Marketplace tax credit, start on HealthCare.gov, on your own or with the free help it lists near your ZIP code. A...</span><span class="blog-tile-more">Read the article →</span></a><a class="blog-tile" href="/blog/can-you-buy-health-insurance-any-time-of-year-in-texas-your-options/"><span class="blog-tile-meta">December 5, 2026 · 10 min read</span><span class="blog-tile-title">Can You Buy Health Insurance Any Time of Year in Texas? Your Options Outside Open Enrollment</span><span class="blog-tile-desc">Only some kinds. In Texas, traditional health insurance is sold in open enrollment or after a life change. Some other insurance plans sell all year.</span><span class="blog-tile-more">Read the article →</span></a></div>
+        </section>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <span class="logo-on-white logo-on-white-sm">
+            <picture>
+              <source srcset="/assets/logo.webp" type="image/webp" />
+              <img src="/assets/logo.png" alt="" width="40" height="40" />
+            </picture>
+          </span>
+          <div>
+            <strong><a class="footer-brand-link" href="https://maps.google.com/maps?cid=8813581625745333476" target="_blank" rel="noopener noreferrer">Chasin' Coverage</a></strong>
+            <span>© <span id="year">2026</span> · Medical · Life · Dental · Vision</span>
+          </div>
+        </div>
+        <div class="footer-links">
+          <a href="/#book">Book my free call</a>
+          <a href="tel:+13188807508">318-880-7508</a>
+          <a href="mailto:chase@chasincoverage.com">chase@chasincoverage.com</a>
+          <a href="/blog/">Blog</a>
+          <a href="/reviews/">Reviews</a>
+        </div>
+        <div class="footer-links" aria-label="Areas we serve">
+          <a href="/magnolia-tx-health-insurance/">Magnolia</a>
+          <a href="/the-woodlands-tx-health-insurance/">The Woodlands</a>
+          <a href="/conroe-tx-health-insurance/">Conroe</a>
+          <a href="/tomball-tx-health-insurance/">Tomball</a>
+          <a href="/spring-tx-health-insurance/">Spring</a>
+        </div>
+        <div class="footer-links" aria-label="Services">
+          <a href="/self-employed-health-insurance-texas/">Self-employed health insurance</a>
+          <a href="/private-ppo-health-insurance-texas/">Private PPO</a>
+          <a href="/owner-operator-truck-driver-health-insurance/">Owner-operators and truck drivers</a>
+        </div>
+        <div class="footer-profiles" aria-label="Chasin' Coverage on Google and social sites">
+          <a href="https://maps.google.com/maps?cid=8813581625745333476" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z"/></svg><span>Google</span></a>
+          <a href="https://www.yelp.com/biz/chasin-coverage-magnolia" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="m7.6885 15.1415-3.6715.8483c-.3769.0871-.755.183-1.1452.155-.2611-.0188-.5122-.0414-.7606-.213a1.179 1.179 0 0 1-.331-.3594c-.3486-.5519-.3656-1.3661-.3697-2.0004a6.2874 6.2874 0 0 1 .3314-2.0642 1.857 1.857 0 0 1 .1073-.2474 2.3426 2.3426 0 0 1 .1255-.2165 2.4572 2.4572 0 0 1 .1563-.1975 1.1736 1.1736 0 0 1 .399-.2831 1.082 1.082 0 0 1 .4592-.0837c.2355.0016.5139.052.91.1734.0555.0191.1237.0382.1856.0572.3277.1013.7048.2404 1.1499.3987.6863.2404 1.3663.487 2.0463.7397l1.2117.4423c.2217.0807.4363.18.6412.297.174.0984.3273.2298.4512.387a1.217 1.217 0 0 1 .192.4309 1.2205 1.2205 0 0 1-.872 1.4522c-.0468.0151-.0852.0239-.1085.0293l-1.105.2553-.0031-.001zM18.8208 7.565a1.8506 1.8506 0 0 0-.2042-.1754 2.4082 2.4082 0 0 0-.2077-.1394 2.3607 2.3607 0 0 0-.2269-.109 1.1705 1.1705 0 0 0-.482-.0796 1.0862 1.0862 0 0 0-.4498.1263c-.2107.1048-.4388.2732-.742.5551-.042.0417-.0947.0886-.142.133-.2502.2351-.5286.5252-.8599.863a114.6363 114.6363 0 0 0-1.5166 1.5629l-.8962.9293a4.1897 4.1897 0 0 0-.4466.5483 1.541 1.541 0 0 0-.2364.5459 1.2199 1.2199 0 0 0 .0107.4518l.0046.02a1.218 1.218 0 0 0 1.4184.923 1.162 1.162 0 0 0 .1105-.0213l4.7781-1.104c.3766-.087.7587-.1667 1.097-.3631.2269-.1316.4428-.262.5909-.5252a1.1793 1.1793 0 0 0 .1405-.4683c.0733-.6512-.2668-1.3908-.5403-1.963a6.2792 6.2792 0 0 0-1.2001-1.7103zM8.9703.0754a8.6724 8.6724 0 0 0-.83.1564c-.2754.066-.548.1383-.8146.2236-.868.2844-2.0884.8063-2.295 1.8065-.1165.5655.1595 1.1439.3737 1.66.2595.6254.614 1.1889.9373 1.7777.8543 1.5545 1.7245 3.0993 2.5922 4.6457.259.4617.5416 1.0464 1.043 1.2856a1.058 1.058 0 0 0 .1013.0383c.2248.0851.4699.1016.7041.0471a4.3015 4.3015 0 0 0 .0418-.0097 1.2136 1.2136 0 0 0 .5658-.3397 1.1033 1.1033 0 0 0 .079-.0822c.3463-.435.3454-1.0833.3764-1.6134.1042-1.771.2139-3.5423.3009-5.3142.0332-.6712.1055-1.3333.0655-2.0096-.0328-.5579-.0368-1.1984-.3891-1.6563-.6218-.8073-1.9476-.741-2.8523-.6158zm2.084 15.9505a1.1053 1.1053 0 0 0-1.2306-.4145 1.1398 1.1398 0 0 0-.1526.0633 1.4806 1.4806 0 0 0-.2171.1354c-.1992.1475-.3668.3392-.5196.5315-.0386.049-.074.1143-.12.1562l-.7686 1.0573a113.9168 113.9168 0 0 0-1.2913 1.789c-.278.3895-.5184.7184-.7083 1.0094-.036.0547-.0734.116-.1075.1647-.2277.3522-.3566.6092-.4228.8381a1.0945 1.0945 0 0 0-.046.4721c.0211.1655.0768.3246.1635.467.046.0715.0957.1406.1487.207a2.334 2.334 0 0 0 .1754.1825 1.843 1.843 0 0 0 .2108.1732c.5304.369 1.1112.6342 1.722.8391a6.0958 6.0958 0 0 0 1.5716.3004c.091.0046.1821.0025.2728-.006a2.3878 2.3878 0 0 0 .2506-.0351 2.3862 2.3862 0 0 0 .2447-.071 1.1927 1.1927 0 0 0 .4175-.2658c.1127-.113.1994-.249.2541-.3989.0889-.2214.1473-.5026.1857-.92.0034-.0593.0118-.1305.0177-.1958.0304-.3463.0443-.7531.0666-1.2315.0375-.7357.067-1.4681.0903-2.2026 0 0 .0495-1.3053.0494-1.306.0113-.3008.002-.6342-.0814-.9336a1.396 1.396 0 0 0-.1756-.4054zm8.6754 2.0439c-.1605-.176-.3878-.3514-.7462-.5682-.0518-.0288-.1124-.0674-.1684-.1009-.2985-.1795-.658-.3684-1.078-.5965a120.7615 120.7615 0 0 0-1.9427-1.042l-1.1515-.6107c-.0597-.0175-.1203-.0607-.1766-.0878-.2212-.1058-.4558-.2045-.6992-.2498a1.4915 1.4915 0 0 0-.2545-.0265 1.1527 1.1527 0 0 0-.1648.01 1.1077 1.1077 0 0 0-.9227.9133 1.4186 1.4186 0 0 0 .0159.439c.0563.3065.1932.6096.3346.875l.615 1.1526c.3422.65.6884 1.2963 1.0435 1.9406.229.4202.4196.7799.5982 1.078.0338.056.0721.1163.1011.1682.2173.3584.392.584.569.7458.1146.1107.252.195.4026.247.1583.0525.326.071.4919.0546a2.368 2.368 0 0 0 .251-.0435c.0817-.022.1622-.048.241-.0784a1.863 1.863 0 0 0 .2475-.1143 6.1018 6.1018 0 0 0 1.2818-.9597c.4596-.4522.8659-.9454 1.182-1.51.044-.08.0819-.163.1138-.2483a2.49 2.49 0 0 0 .0773-.2411c.0186-.083.033-.1669.0429-.2513a1.188 1.188 0 0 0-.0565-.491 1.0933 1.0933 0 0 0-.248-.4041z"/></svg><span>Yelp</span></a>
+          <a href="https://www.facebook.com/profile.php?id=61594724769822" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M22.68 0H1.32A1.32 1.32 0 0 0 0 1.32v21.36A1.32 1.32 0 0 0 1.32 24h11.5v-9.29H9.69v-3.62h3.13V8.41c0-3.1 1.89-4.79 4.66-4.79 1.33 0 2.47.1 2.8.14v3.24h-1.92c-1.5 0-1.8.72-1.8 1.77v2.32h3.59l-.47 3.62h-3.12V24h6.11A1.32 1.32 0 0 0 24 22.68V1.32A1.32 1.32 0 0 0 22.68 0z"/></svg><span>Facebook</span></a>
+          <a href="https://www.linkedin.com/company/chasin-coverage/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.73V1.73C24 .77 23.21 0 22.23 0z"/></svg><span>LinkedIn</span></a>
+          <a href="https://www.youtube.com/@ChasinCoverage" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg><span>YouTube</span></a>
+        </div>
+        <p class="fine footer-geo">Office: <a href="https://maps.google.com/maps?cid=8813581625745333476" target="_blank" rel="noopener noreferrer">7511 FM 1488, Magnolia, TX 77354</a></p>
+        <p class="fine footer-legal">
+          Chasin' Coverage is a licensed insurance agency. Chase Tabor, Owner &amp; Licensed Agent. Producer ID: 22123071
+          (for license verification). Plan availability, premiums, and eligibility vary by state, carrier, and household.
+          This site is informational and does not guarantee coverage or rates.
+        </p>
+      </div>
+    </footer>
+    <div class="sticky-cta" id="sticky-cta" hidden>
+      <a class="sticky-cta-call" href="tel:+13188807508">Call</a>
+      <a class="sticky-cta-book" href="/#book">Book my free call</a>
+    </div>
+    <script src="/script.js"></script>
+    <script>
+      /* the site's chat widget loads its images with paths like assets/x.png, which would point inside /blog/ here */
+      new MutationObserver(() => document.querySelectorAll('img[src^="assets/"]').forEach((i) => i.setAttribute("src", "/" + i.getAttribute("src"))))
+        .observe(document.documentElement, { subtree: true, childList: true });
+    </script>
+    <script src="/chat.js" defer></script>
+    <script>(function(){var root=document.documentElement,meta=document.querySelector('meta[name="color-scheme"]'),mq=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)");function set(t){root.setAttribute("data-theme",t);meta.setAttribute("content",t==="dark"?"dark":"only light")}function saved(){try{return localStorage.getItem("cc-blog-theme")}catch(e){return null}}document.querySelectorAll(".blog-theme").forEach(function(b){b.addEventListener("click",function(){var t=root.getAttribute("data-theme")==="dark"?"light":"dark";set(t);try{localStorage.setItem("cc-blog-theme",t)}catch(e){}})});if(mq&&mq.addEventListener)mq.addEventListener("change",function(e){var s=saved();if(s!=="dark"&&s!=="light")set(e.matches?"dark":"light")})})();</script>
+  </body>
+</html>

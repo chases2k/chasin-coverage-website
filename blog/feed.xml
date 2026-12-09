@@ -6,7 +6,14 @@
     <atom:link href="https://chasincoverage.com/blog/feed.xml" rel="self" type="application/rss+xml" />
     <description>Plain-English answers about health insurance from licensed agent Chase Tabor.</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 08 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <item>
+      <title>How Do Real Estate Agents Get Health Insurance in Texas? Options for 1099 Agents and Teams</title>
+      <link>https://chasincoverage.com/blog/how-do-real-estate-agents-get-health-insurance-in-texas-options-for/</link>
+      <guid isPermaLink="true">https://chasincoverage.com/blog/how-do-real-estate-agents-get-health-insurance-in-texas-options-for/</guid>
+      <pubDate>Wed, 09 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Texas real estate agents usually buy their own health insurance, since the IRS treats agents paid on commission under a written contract as self-employed.</description>
+    </item>
     <item>
       <title>Most Affordable Way to Get Decent Health Insurance When You're Self-Employed in Texas</title>
       <link>https://chasincoverage.com/blog/most-affordable-way-to-get-decent-health-insurance-when-youre-self/</link>
@@ -139,13 +146,6 @@
       <guid isPermaLink="true">https://chasincoverage.com/blog/self-employed-with-income-that-changes-month-to-month-how-to-choose-a/</guid>
       <pubDate>Fri, 20 Nov 2026 12:00:00 GMT</pubDate>
       <description>When your pay goes up and down, choose your health insurance plan by your slow months, not your best ones. Pick a monthly price you can still pay when...</description>
-    </item>
-    <item>
-      <title>Running a Food Truck or Small Food Business? How Health Insurance Works for You and Your Crew</title>
-      <link>https://chasincoverage.com/blog/running-a-food-truck-or-small-food-business-how-health-insurance-works/</link>
-      <guid isPermaLink="true">https://chasincoverage.com/blog/running-a-food-truck-or-small-food-business-how-health-insurance-works/</guid>
-      <pubDate>Thu, 19 Nov 2026 12:00:00 GMT</pubDate>
-      <description>If you run a food truck or a small catering business by yourself, you get health insurance the way any self-employed person does: an individual...</description>
     </item>
   </channel>
 </rss>
