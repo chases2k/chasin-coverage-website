@@ -6,7 +6,14 @@
     <atom:link href="https://chasincoverage.com/blog/feed.xml" rel="self" type="application/rss+xml" />
     <description>Plain-English answers about health insurance from licensed agent Chase Tabor.</description>
     <language>en-us</language>
-    <lastBuildDate>Fri, 11 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <item>
+      <title>How Does a Family Deductible Work in Texas if One Person Needs Care</title>
+      <link>https://chasincoverage.com/blog/how-does-a-family-deductible-work-in-texas-if-one-person-needs-care/</link>
+      <guid isPermaLink="true">https://chasincoverage.com/blog/how-does-a-family-deductible-work-in-texas-if-one-person-needs-care/</guid>
+      <pubDate>Sat, 12 Dec 2026 12:00:00 GMT</pubDate>
+      <description>With an individual deductible inside a family policy, one person can meet their own first. With a shared deductible, the family total generally applies.</description>
+    </item>
     <item>
       <title>Is There a Waiting Period for Health Insurance in Texas? When Coverage Starts and What It Covers</title>
       <link>https://chasincoverage.com/blog/is-there-a-waiting-period-for-health-insurance-in-texas-when-coverage/</link>
@@ -139,13 +146,6 @@
       <guid isPermaLink="true">https://chasincoverage.com/blog/take-regular-prescriptions-how-to-check-drug-coverage-before-buying/</guid>
       <pubDate>Tue, 24 Nov 2026 12:00:00 GMT</pubDate>
       <description>Before buying an individual health insurance plan, check every prescription you take against the insurance plan's formulary (its official list of...</description>
-    </item>
-    <item>
-      <title>Leaving a Job to Work for Yourself? COBRA, Texas State Continuation, or Your Own Health Insurance Plan</title>
-      <link>https://chasincoverage.com/blog/leaving-a-job-to-work-for-yourself-cobra-texas-state-continuation-or/</link>
-      <guid isPermaLink="true">https://chasincoverage.com/blog/leaving-a-job-to-work-for-yourself-cobra-texas-state-continuation-or/</guid>
-      <pubDate>Mon, 23 Nov 2026 12:00:00 GMT</pubDate>
-      <description>When you leave a job to work for yourself, you do not have to keep your old employer's coverage through COBRA. You can continue that group insurance...</description>
     </item>
   </channel>
 </rss>
