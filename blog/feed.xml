@@ -6,7 +6,14 @@
     <atom:link href="https://chasincoverage.com/blog/feed.xml" rel="self" type="application/rss+xml" />
     <description>Plain-English answers about health insurance from licensed agent Chase Tabor.</description>
     <language>en-us</language>
-    <lastBuildDate>Sat, 12 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 13 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Does My Texas Health Insurance Work in Another State? What Travelers and Families Should Know</title>
+      <link>https://chasincoverage.com/blog/does-my-texas-health-insurance-work-in-another-state-what-travelers/</link>
+      <guid isPermaLink="true">https://chasincoverage.com/blog/does-my-texas-health-insurance-work-in-another-state-what-travelers/</guid>
+      <pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Under federal rules, most health insurance covers an emergency at any hospital, even out of state. Routine care away from home depends on your network.</description>
+    </item>
     <item>
       <title>How Does a Family Deductible Work in Texas if One Person Needs Care</title>
       <link>https://chasincoverage.com/blog/how-does-a-family-deductible-work-in-texas-if-one-person-needs-care/</link>
@@ -139,13 +146,6 @@
       <guid isPermaLink="true">https://chasincoverage.com/blog/one-family-member-has-a-health-condition-how-self-employed-families/</guid>
       <pubDate>Wed, 25 Nov 2026 12:00:00 GMT</pubDate>
       <description>Yes, a self-employed family can split coverage across two separate health insurance plans. One family member with a pre-existing condition (a health...</description>
-    </item>
-    <item>
-      <title>Take Regular Prescriptions? How to Check Drug Coverage Before Buying Your Own Health Insurance Plan</title>
-      <link>https://chasincoverage.com/blog/take-regular-prescriptions-how-to-check-drug-coverage-before-buying/</link>
-      <guid isPermaLink="true">https://chasincoverage.com/blog/take-regular-prescriptions-how-to-check-drug-coverage-before-buying/</guid>
-      <pubDate>Tue, 24 Nov 2026 12:00:00 GMT</pubDate>
-      <description>Before buying an individual health insurance plan, check every prescription you take against the insurance plan's formulary (its official list of...</description>
     </item>
   </channel>
 </rss>
