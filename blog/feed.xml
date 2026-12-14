@@ -6,7 +6,14 @@
     <atom:link href="https://chasincoverage.com/blog/feed.xml" rel="self" type="application/rss+xml" />
     <description>Plain-English answers about health insurance from licensed agent Chase Tabor.</description>
     <language>en-us</language>
-    <lastBuildDate>Sun, 13 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Is Accident Insurance Worth It if You're Self-Employed in Texas? What It Pays and What It Doesn't</title>
+      <link>https://chasincoverage.com/blog/is-accident-insurance-worth-it-if-youre-self-employed-in-texas-what-it/</link>
+      <guid isPermaLink="true">https://chasincoverage.com/blog/is-accident-insurance-worth-it-if-youre-self-employed-in-texas-what-it/</guid>
+      <pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Accident insurance can be worth it for self-employed Texans as an add-on to major medical coverage, but it only pays part of the bills for some injuries.</description>
+    </item>
     <item>
       <title>Does My Texas Health Insurance Work in Another State? What Travelers and Families Should Know</title>
       <link>https://chasincoverage.com/blog/does-my-texas-health-insurance-work-in-another-state-what-travelers/</link>
@@ -139,13 +146,6 @@
       <guid isPermaLink="true">https://chasincoverage.com/blog/can-a-business-with-2-employees-get-group-health-insurance-in-texas/</guid>
       <pubDate>Tue, 01 Dec 2026 12:00:00 GMT</pubDate>
       <description>Yes, a business with 2 employees can get group health insurance in Texas. Texas law treats a business with 2 to 50 employees as a small employer, so a...</description>
-    </item>
-    <item>
-      <title>One Family Member Has a Health Condition? How Self-Employed Families Split Health Insurance Plans</title>
-      <link>https://chasincoverage.com/blog/one-family-member-has-a-health-condition-how-self-employed-families/</link>
-      <guid isPermaLink="true">https://chasincoverage.com/blog/one-family-member-has-a-health-condition-how-self-employed-families/</guid>
-      <pubDate>Wed, 25 Nov 2026 12:00:00 GMT</pubDate>
-      <description>Yes, a self-employed family can split coverage across two separate health insurance plans. One family member with a pre-existing condition (a health...</description>
     </item>
   </channel>
 </rss>
