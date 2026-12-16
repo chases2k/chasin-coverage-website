@@ -7,9 +7,7 @@
    - Phone and tablet (up to 900px wide): a small bar at the bottom first, with no backdrop and no scroll lock
      (Google: banners that use a small part of the screen are fine, boxes that cover the page are not). Its button
      opens the form in a lower panel. Desktop: a centered box; Esc, the X or a click outside closes it.
-   - Sends through script.js's path: the FormSubmit email, then the HQ backup when that fails or is slow.
-   - Analytics, event names only, never what was typed: quote_popup_shown, quote_popup_opened (phone bar tapped),
-     quote_popup_closed, quote_popup_sent.
+   - Contact and quote share the HQ receipt path. Home experiment controls are absent on other pages.
    All markup and styles are added only when the box opens. */
 (() => {
   try {
@@ -21,8 +19,6 @@
     const SHOW_AT_SCROLL = 0.4;
     const SCROLL_COUNTS_AFTER_MS = 3000; // landing mid-page (a link from Google, the back button) is not reading 40% of it
     const AGAIN_AFTER_MS = 7 * 24 * 60 * 60 * 1000;
-    // Chase's call on the preview card: false = a request with the box left unticked still sends, marked "Text OK: No"
-    const CONSENT_REQUIRED = false;
     const CONSENT_TEXT =
       "Yes, Chase Tabor of Chasin' Coverage may call or text me at this number about my quote request, including texts sent by his automated assistant. I don't have to agree to this to buy anything. Message and data rates may apply. How often depends on our conversation. Reply STOP to stop texts or HELP for help.";
     const SEEN = "cc_qp_seen"; // when the box last opened by itself (ms)
@@ -55,8 +51,29 @@
       }
     }, true);
 
-    if (store.getItem(DONE) === "1") return;
-    if (Date.now() - (Number(store.getItem(SEEN)) || 0) < AGAIN_AFTER_MS) return;
+    const lead = window.ccLead;
+    const home = window.ccHome;
+    if (!lead) return; // A cached legacy loader must never handle a new quote form.
+    function suppressed() {
+      return store.getItem(DONE) === "1" ||
+        Date.now() - (Number(store.getItem(SEEN)) || 0) < AGAIN_AFTER_MS;
+    }
+    function exit() {
+      if (state === "wait" || state === "checking") stop();
+      else if (state === "shown") close(false);
+    }
+    document.addEventListener("cc-booking", exit);
+    document.addEventListener("cc-route-exit", exit);
+    document.addEventListener("cc-original", () => {
+      if (state !== "shown" || !root) return;
+      // Retire C even on an open tab. The quote form itself is identical in both arms.
+      const choices = root.querySelector(".qp-routes");
+      if (choices) {
+        choices.remove();
+        showForm(root.querySelector(".qp-card"));
+      }
+      root.querySelector(".qp-back")?.remove();
+    });
 
     const busy = () => {
       if (document.hidden) return true;
@@ -81,19 +98,47 @@
       window.removeEventListener("scroll", onScroll);
       state = "closed";
     };
-    const open = () => {
-      if (state !== "wait") return;
-      if (typeof window.ccSendLead !== "function") return stop();
-      if (busy()) {
-        clearTimeout(timer);
-        timer = setTimeout(open, 4000);
-        return;
-      }
+    const later = () => {
+      state = "wait";
+      clearTimeout(timer);
+      timer = setTimeout(open, 4000);
+    };
+    function display() {
       stop();
       state = "shown";
-      try { store.setItem(SEEN, String(Date.now())); } catch (_) { /* ignore */ }
-      build();
-      ev("quote_popup_shown");
+      try { store.setItem(SEEN, String(Date.now())); } catch (_) {}
+      try {
+        build();
+        home?.visible(true);
+        ev("quote_popup_shown");
+        lead.trace(root.classList.contains("qp-bar") ? "bar" :
+          root.querySelector(".qp-routes") ? "choices" : "form");
+      } catch (_) {
+        lead.trace("render_error");
+        close(false);
+      }
+    }
+    const open = async () => {
+      if (state !== "wait") return;
+      if (busy()) return later();
+      state = "checking";
+      const check = () => state === "checking" && !suppressed() && !busy();
+      async function attempt() {
+        if (state !== "checking" || suppressed()) return stop();
+        if (busy()) return later();
+        if (home) await home.assign(check);
+        if (state !== "checking") return;
+        if (suppressed()) return stop();
+        if (busy()) return later();
+        display();
+      }
+      try {
+        if (home) await home.run(attempt);
+        else await attempt();
+      } catch (_) {
+        lead.trace("unassignable");
+        if (state === "checking" && !busy()) display();
+      }
     };
 
     const css = `
@@ -137,6 +182,25 @@
 .qp-bar .qp-form{gap:10px;padding:12px 16px 14px}
 .qp-bar .qp-ok{font-size:12px}
 body.qp-on .sticky-cta,body.qp-on .chat-widget{visibility:hidden}
+.qp-form[hidden]{display:none}
+.qp-note,.qp-done{overflow-wrap:anywhere}
+.qp-routes{display:grid;gap:12px;padding:20px 20px 10px}
+.qp-route{width:100%;display:flex;align-items:center;gap:14px;border-radius:14px;min-height:78px;padding:14px;background:white;border:1px solid #b9cfe8;text-align:left;color:#0b1f3a;text-decoration:none;font:600 16px/1.32 "DM Sans",system-ui,sans-serif;cursor:pointer}
+.qp-route svg{width:42px;height:42px;flex:none;border-radius:13px;background:#e7f1ff;color:#1058b5;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;padding:10px}
+.qp-route small{display:block;font-size:14px;color:#4a607a;font-weight:500;margin-top:4px}
+.qp-route span:last-child{margin-left:auto;font-size:21px}
+.qp-route:hover{background:#eff6ff;border-color:#1058b5}
+.qp-route:first-child{background:linear-gradient(150deg,#1a6fd4,#0b4fad);color:white}
+.qp-route:first-child small{color:white}
+.qp-route:first-child svg{background:#ffffff22;color:white}
+.qp-route:first-child:hover{background:#0a3d8f}
+.qp-decline,.qp-back{min-height:44px;color:#104d9a;font:600 15px system-ui,sans-serif;border:0;cursor:pointer;background:transparent}
+.qp-back{margin-left:14px}
+.qp-routes :focus-visible,.qp-back:focus-visible,.qp-ok :focus-visible{outline:3px solid #0a3d8f;outline-offset:3px}
+.qp-bar .qp-routes{padding:14px 14px 6px;gap:10px}
+.qp-bar .qp-route{min-height:72px;padding:10px;gap:11px}
+@media(max-width:360px),(max-height:650px){.qp-bar .qp-sub{display:none}.qp-bar .qp-head{padding-top:10px;padding-bottom:8px}}
+@media(max-height:510px){.qp-bar .qp-card:has(.qp-cta){display:grid;grid-template-columns:1fr auto;background:#0a3d8f;align-items:center}.qp-bar .qp-cta{padding:5px 50px 5px 0}.qp-bar .qp-title{font-size:16px}.qp-bar .qp-head{padding:8px}.qp-bar .qp-cta .qp-go{font-size:14px;padding:0 10px}}
 @media (max-width:340px){.qp-row{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:no-preference){.qp-box{animation:qp-fade .2s ease-out}.qp-box .qp-card{animation:qp-pop .25s cubic-bezier(.22,1,.36,1)}.qp-bar .qp-card{animation:qp-up .3s cubic-bezier(.22,1,.36,1)}}
 @keyframes qp-fade{from{opacity:0}}
@@ -166,10 +230,13 @@ body.qp-on .sticky-cta,body.qp-on .chat-widget{visibility:hidden}
 
     function close(byVisitor) {
       if (!root) return;
-      if (byVisitor && !sent) ev("quote_popup_closed");
+      if (byVisitor && !sent) { ev("quote_popup_closed"); lead.trace("decline"); }
+      home?.visible(false);
       document.removeEventListener("keydown", onKey);
       root.remove();
       root = null;
+      document.dispatchEvent(new Event("cc-prompt-closed"));
+      if (home && !sent) addRecovery();
       document.body.classList.remove("qp-on");
       state = "closed";
       if (lastFocus && document.contains(lastFocus) && typeof lastFocus.focus === "function") {
@@ -188,7 +255,7 @@ body.qp-on .sticky-cta,body.qp-on .chat-widget{visibility:hidden}
       };
       const hp = el("input", { type: "text", name: "_gotcha", tabindex: "-1", autocomplete: "off", "aria-hidden": "true" });
       const hpWrap = el("div", { class: "qp-hp", "aria-hidden": "true" }, hp);
-      const box = el("input", { type: "checkbox", name: "text_ok", id: "qp-ok" });
+      const box = el("input", { type: "checkbox", name: "text_ok", id: "qp-ok", autocomplete: "off" });
       const okLab = el("label", { class: "qp-ok", for: "qp-ok" }, box,
         el("span", {}, CONSENT_TEXT + " ", el("a", { href: "/privacy.html", target: "_blank", rel: "noopener", text: "Privacy Policy" })));
       const send = el("button", { type: "submit", class: "qp-send", text: "Get my free quote" });
@@ -199,50 +266,42 @@ body.qp-on .sticky-cta,body.qp-on .chat-widget{visibility:hidden}
         field("Email", "email", "email", "email", true),
         okLab, send, note);
 
+      lead.watch(f, "quote");
       f.addEventListener("submit", async (e) => {
         e.preventDefault();
+        if (lead.busy(f)) return;
+        lead.trace("quote_attempt");
         note.textContent = "";
         note.classList.remove("err");
-        const v = (n) => (f.elements[n].value || "").trim();
-        const first = v("first"), last = v("last"), phone = v("phone"), email = v("email");
+        if (lead.trap(f, note)) { lead.trace("quote_check"); return; }
+        const v = n => f.elements[n].value.trim();
+        const phone = v("phone"), email = v("email");
+        const name = [v("first"), v("last")].filter(Boolean).join(" ");
         const digits = phone.replace(/\D/g, "");
-        const bad = (msg, n) => { note.textContent = msg; note.classList.add("err"); f.elements[n].focus(); };
-        if (digits.length < 10 || digits.length > 11) return bad("Please enter your phone number with area code.", "phone");
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return bad("Please enter your email address.", "email");
-        if (CONSENT_REQUIRED && !box.checked) return bad("Please tick the box so Chase can call or text you.", "text_ok");
-        if (hp.value) { done("Thanks - your request was sent. Chase will follow up soon."); return; } // bots: same answer, nothing sent
-        const name = [first, last].filter(Boolean).join(" ");
-        const payload = {
-          name: name || "-",
-          first_name: first || "-",
-          last_name: last || "-",
-          email,
-          phone,
-          text_ok: box.checked ? "Yes" : "No",
-          consent_text: box.checked ? CONSENT_TEXT : "-",
-          form: "quote-popup",
-          page: location.pathname,
-          _subject: `Chasin Coverage quote popup - ${name || email}`,
-          _template: "table",
-          _replyto: email,
+        const bad = (msg, field, issue) => {
+          lead.trace("quote_" + issue);
+          note.textContent = msg;
+          note.classList.add("err");
+          f.elements[field].focus();
         };
-        send.disabled = true;
-        send.textContent = "Sending…";
-        note.textContent = "Sending your request…";
-        let how = "";
-        try { how = await window.ccSendLead(payload); } catch (_) { how = ""; }
-        if (how) {
+        if (name.length > 100) return bad("Please shorten the name to 100 characters.", "first", "length");
+        if (phone.length > 40 || digits.length < 10 || digits.length > 11 || !/^[+()\d.\s-]+$/.test(phone))
+          return bad("Please enter your phone number with area code.", "phone", phone ? "invalid" : "required");
+        if (email.length > 200 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+          return bad("Please enter your email address.", "email", email ? "invalid" : "required");
+        const receipt = await lead.submit(f, send, note, {
+          name, email, phone, text_ok: box.checked ? "Yes" : "No", consent_text: CONSENT_TEXT,
+          form: "quote-popup", page: location.pathname, _gotcha: hp.value
+        });
+        if (receipt) {
           sent = true;
           ev("quote_popup_sent");
-          done(how === "email" ? "Thanks - your request was sent. Chase will follow up soon." : "Saved - Chase will follow up soon.");
-        } else {
-          send.disabled = false;
-          send.textContent = "Get my free quote";
-          note.classList.add("err");
-          note.textContent = "Could not send right now. Email chase@chasincoverage.com or call 318-880-7508.";
+          done("Your request was saved. Reference " + receipt + ".");
         }
       });
       const done = (msg) => {
+        document.getElementById("cc-recover")?.remove();
+        card.querySelector(".qp-back")?.remove();
         const closeBtn = el("button", { type: "button", class: "qp-go", text: "Close" });
         closeBtn.addEventListener("click", () => close(true));
         f.replaceWith(el("div", { class: "qp-done", role: "status" }, el("p", { text: msg }), closeBtn));
@@ -252,7 +311,75 @@ body.qp-on .sticky-cta,body.qp-on .chat-widget{visibility:hidden}
       return f;
     }
 
-    function build() {
+        function addRecovery() {
+      // On a reload we keep only the correlation marker, never the entered fields.
+      if (!lead.pending("quote-popup") || document.getElementById("cc-recover")) return;
+      const anchor = document.getElementById("contact-form");
+      if (!anchor) return;
+      const recover = el("button", { type: "button", id: "cc-recover", class: "btn btn-ghost",
+        text: "Check an unconfirmed quote request" });
+      recover.addEventListener("click", () => {
+        if (root) return;
+        stop();
+        state = "shown";
+        build(true);
+      });
+      anchor.after(recover);
+    }
+    function showForm(card) {
+      card.querySelector(".qp-title").textContent = "Request a free quote";
+      card.querySelector(".qp-sub")?.remove();
+      const existing = card.querySelector(".qp-form");
+      const f = existing || form(card);
+      f.hidden = false;
+      if (home?.active()?.arm === "c" && !card.querySelector(".qp-back")) {
+        const back = el("button", { type: "button", class: "qp-back", text: "← All options" });
+        back.addEventListener("click", () => {
+          if (lead.busy(f) || home?.active()?.arm !== "c") return;
+          f.hidden = true;
+          back.remove();
+          choices(card);
+        });
+        f.before(back);
+      }
+      card.scrollTop = 0;
+      f.elements.first.focus({ preventScroll: true });
+    }
+    function choices(card) {
+      card.querySelector(".qp-title").textContent = "How would you like to start?";
+      card.querySelector(".qp-sub")?.remove();
+      const route = (tag, title, sub, href, path) => {
+        const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        icon.setAttribute("viewBox", "0 0 24 24");
+        icon.setAttribute("aria-hidden", "true");
+        const shape = document.createElementNS(icon.namespaceURI, "path");
+        shape.setAttribute("d", path);
+        icon.append(shape);
+        return el(tag, { class: "qp-route", ...(href ? { href } : { type: "button" }) },
+          icon, el("span", {}, el("strong", { text: title }), el("small", { text: sub })),
+          el("span", { "aria-hidden": "true", text: "→" }));
+      };
+      const quote = route("button", "Request a quote", "Leave your phone and email.", "",
+        "M6 3h9l4 4v14H5V3Zm8 0v6h5M9 13h6m-6 4h4");
+      const call = route("a", "Call Chase", "318-880-7508", "tel:+13188807508",
+        "M6 3H4a2 2 0 0 0-2 2c1 9 8 16 17 17a2 2 0 0 0 2-2v-4l-5-2-2 2-6-6 2-2-2-5Z");
+      const book = route("a", "Pick a time", "Plan a free 15-minute call.", "#book",
+        "M3 5h18v16H3zM7 3v4m10-4v4M3 10h18m-13 5 2.5 2.5L16 13");
+      const decline = el("button", { type: "button", class: "qp-decline", text: "No thanks, keep browsing" });
+      const list = el("div", { class: "qp-routes" }, quote, call, book, decline);
+      quote.addEventListener("click", () => {
+        lead.trace("route_quote");
+        list.remove();
+        showForm(card);
+        lead.trace("form");
+      });
+      decline.addEventListener("click", () => close(true));
+      card.append(list);
+      card.scrollTop = 0;
+      if (card.isConnected) quote.focus({ preventScroll: true });
+    }
+
+    function build(recovering = false) {
       lastFocus = document.activeElement;
       if (!document.getElementById("qp-css")) document.head.append(el("style", { id: "qp-css" }, css));
       const phone = window.matchMedia("(max-width: 900px)").matches;
@@ -262,7 +389,7 @@ body.qp-on .sticky-cta,body.qp-on .chat-widget{visibility:hidden}
         el("p", { class: "qp-title", id: "qp-title", text: phone ? "Want a free quote?" : "Request a free quote" }),
         el("p", { class: "qp-sub", text: phone ? "Leave your number and Chase will get back to you." : "Leave your number and email, and Chase will get back to you." }));
       const card = el("div", { class: "qp-card" }, x, head);
-      if (phone) {
+      if (phone && !recovering) {
         // step 1: a small bar; the visitor opens the form
         root = el("div", { class: "qp qp-bar", role: "region", "aria-labelledby": "qp-title" }, card);
         const go = el("button", { type: "button", class: "qp-go", text: "Get my free quote" });
@@ -271,23 +398,24 @@ body.qp-on .sticky-cta,body.qp-on .chat-widget{visibility:hidden}
         go.addEventListener("click", () => {
           ev("quote_popup_opened");
           cta.remove();
-          head.querySelector(".qp-title").textContent = "Request a free quote";
-          head.querySelector(".qp-sub").remove();
-          const f = form(card);
-          f.elements.first.focus({ preventScroll: true });
+          if (home?.active()?.arm === "c") { choices(card); lead.trace("choices"); }
+          else { showForm(card); lead.trace("form"); }
         });
       } else {
-        root = el("div", { class: "qp qp-box", role: "dialog", "aria-modal": "true", "aria-labelledby": "qp-title" }, card);
+        root = el("div", { class: phone ? "qp qp-bar" : "qp qp-box", role: phone ? "region" : "dialog", "aria-modal": phone ? "false" : "true", "aria-labelledby": "qp-title" }, card);
         card.setAttribute("tabindex", "-1");
-        form(card);
+        if (!recovering && home?.active()?.arm === "c") choices(card);
+        else form(card);
         root.addEventListener("mousedown", (e) => { if (e.target === root) close(true); });
       }
       document.addEventListener("keydown", onKey);
       document.body.classList.add("qp-on");
       document.body.append(root);
-      if (!phone) card.focus({ preventScroll: true });
+      if (!phone || recovering) card.focus({ preventScroll: true });
     }
 
+    if (home) addRecovery();
+    if (suppressed()) return;
     timer = setTimeout(open, SHOW_AFTER_MS);
     window.addEventListener("scroll", onScroll, { passive: true });
   } catch (_) {

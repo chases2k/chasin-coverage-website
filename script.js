@@ -1,71 +1,183 @@
+// Shared by contact and quote. A saved HQ request is the only success path.
 (() => {
-  // Form endpoint: FormSubmit AJAX → chasincoverage@gmail.com
-  // First successful submit may require confirming the email (FormSubmit activation).
-  // To switch to Formspree later, set FORM_ENDPOINT to https://formspree.io/f/YOUR_ID
-  const FORM_ENDPOINT = "https://formsubmit.co/ajax/chasincoverage@gmail.com";
-  // Backup: when that send fails or takes over 20 seconds, the same fields go to Chase's HQ, which keeps the message
-  // as a Website lead and tells Lucy (Dec 2). The visitor sees "Saved" only when HQ confirms.
-  const FORM_BACKUP = "https://chasin-hq.chasincoverage.workers.dev/api/site/form";
-  const FORM_WAIT_MS = 20000;
+  "use strict";
+  const HQ = "https://chasin-hq.chasincoverage.workers.dev/api/site/";
+  const MAIL = "https://formsubmit.co/ajax/chasincoverage@gmail.com";
+  const opts = { cache: "no-store", credentials: "omit", redirect: "error", referrerPolicy: "no-referrer" };
+  const refPattern = /^[a-f0-9]{32}$/;
+  const issued = new Set();
+  const memory = new Map();
+  const key = (form) => "cc_pending_v1_" + form;
+  const locked = new WeakSet();
+  const trace = (event) => window.ccHome?.trace(event);
+  const digest = async (value) => Array.from(new Uint8Array(
+    await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value))
+  ), b => b.toString(16).padStart(2, "0")).join("");
 
-  // One send path for every form on the site (the contact form, the quote popup). The email send is never cancelled:
-  // a slow one still arrives. After 20 s without an answer, or a failure, the same fields also go to HQ (same person,
-  // not a second lead). Answers "email", "backup", or "" when neither confirmed. onEmailFail runs before the backup.
-  // A confirmed send also tells the quote popup never to open in this browser again.
-  const sendLead = async (payload, onEmailFail) => {
-    let giveUpTimer;
-    const emailSend = (async () => {
-      const res = await fetch(FORM_ENDPOINT, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify(payload),
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || String(data && data.success) === "false") {
-        throw new Error(
-          (data && (data.error || data.message)) || `Send failed (${res.status})`
-        );
-      }
-    })();
-    emailSend.catch(() => {}); // a late failure after the backup is not an error on the page
-    const sentOk = (how) => {
-      try { localStorage.setItem("cc_qp_done", "1"); } catch (_) { /* ignore */ }
-      return how;
-    };
+  // A deadline is not a cancellation. A late receipt can still own its single notice.
+  function within(promise, ms) {
+    let timer;
+    return Promise.race([promise, new Promise(resolve => {
+      timer = setTimeout(() => resolve(null), ms);
+    })]).finally(() => clearTimeout(timer));
+  }
+  async function post(route, body) {
+    const response = await fetch(HQ + route, {
+      ...opts, method: "POST", headers: { "Content-Type": "text/plain;charset=UTF-8" },
+      body: JSON.stringify(body)
+    });
+    const data = await response.json().catch(() => null);
+    return { status: response.status, data };
+  }
+  function settings() {
+    return within(fetch("/cc-release.json", opts).then(r => r.status === 200 ? r.json() : null)
+      .catch(() => null), 3200);
+  }
+
+  function read(form) {
+    if (memory.has(form)) return memory.get(form);
     try {
-      await Promise.race([
-        emailSend,
-        new Promise((_, reject) => {
-          giveUpTimer = setTimeout(() => reject(new Error("slow")), FORM_WAIT_MS);
-        }),
-      ]);
-      return sentOk("email");
-    } catch (err) {
-      if (onEmailFail) onEmailFail();
-      const backupStop = new AbortController();
-      const backupTimer = setTimeout(() => backupStop.abort(), 15000);
-      try {
-        const res = await fetch(FORM_BACKUP, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=UTF-8" },
-          body: JSON.stringify({ ...payload, _gotcha: "" }),
-          signal: backupStop.signal,
-        });
-        return res.ok ? sentOk("backup") : "";
-      } catch (e) {
-        return "";
-      } finally {
-        clearTimeout(backupTimer);
-      }
-    } finally {
-      clearTimeout(giveUpTimer);
+      const row = JSON.parse(sessionStorage.getItem(key(form)));
+      if (row && /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(row.id) &&
+          Number.isInteger(row.rev) && row.rev > 0 && row.rev <= 100 &&
+          /^[a-f0-9]{64}$/.test(row.hash)) return row;
+    } catch (_) { /* storage unavailable */ }
+    return null;
+  }
+  function write(form, row) {
+    memory.set(form, row);
+    try {
+      if (row) sessionStorage.setItem(key(form), JSON.stringify(row));
+      else sessionStorage.removeItem(key(form));
+    } catch (_) { /* retain the in-page guard */ }
+  }
+  async function prepare(payload) {
+    const prior = read(payload.form);
+    const id = prior ? prior.id : crypto.randomUUID();
+    const hash = await digest(id + JSON.stringify(payload));
+    const rev = prior ? prior.rev + Number(hash !== prior.hash) : 1;
+    if (rev > 100) throw new Error("revision limit");
+    const row = { id, hash, rev };
+    write(payload.form, row);
+    return { ...payload, request_id: id, revision: rev };
+  }
+  async function notify(saved) {
+    const { request_id, revision, receipt } = saved;
+    if (issued.has(receipt)) return;
+    issued.add(receipt);
+    let status = "unknown";
+    try {
+      // No reply-to, lead fields or page URL. HQ is the single follow-up queue.
+      const notice = await within(fetch(MAIL, {
+        ...opts, method: "POST", keepalive: true,
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          _subject: "HQ notice only - " + receipt + " v" + revision,
+          message: "Lucy owns review. Check the latest HQ record before action. Ref " + receipt + " v" + revision
+        })
+      }).then(async r => ({ ok: r.ok, data: await r.json().catch(() => null) })), 20000);
+      if (notice?.ok && [true, "true"].includes(notice.data?.success)) status = "accepted";
+      else if (notice && (!notice.ok || [false, "false"].includes(notice.data?.success))) status = "failed";
+    } catch (_) { /* unknown, never retry mail */ }
+    trace("mail_" + status);
+    const ack = await within(post("notice", { request_id, revision, receipt, status }), 8000);
+    if (ack?.status !== 200 || ack.data?.ok !== true) trace("notice_unknown");
+  }
+  async function save(body, surface) {
+    const { data, status } = await post("receipt", body);
+    if (![200, 201].includes(status) || data?.ok !== true || data.saved !== true ||
+        data.request_id !== body.request_id || data.revision !== body.revision ||
+        typeof data.receipt !== "string" || !refPattern.test(data.receipt) ||
+        typeof data.notify !== "boolean") {
+      trace(surface + ([400, 409, 429, 503].includes(status) ? "_http_" + status : "_invalid_ack"));
+      return null;
     }
-  };
-  window.ccSendLead = sendLead;
+    if (data.notify) notify(data).catch(() => trace("notice_unknown"));
+    trace(surface + "_ack");
+    return data.receipt;
+  }
 
+  function retryNote(node, form, detail) {
+    node.replaceChildren(document.createTextNode(detail + " "));
+    for (const [label, href] of [["Call 318-880-7508", "tel:+13188807508"], ["Email Chase", "mailto:chase@chasincoverage.com"]]) {
+      const a = document.createElement("a");
+      a.href = href;
+      a.textContent = label;
+      a.style.textDecoration = "underline";
+      node.append(a, " ");
+    }
+    node.classList.add(form.id === "contact-form" ? "error" : "err");
+  }
+  function trap(form, note) {
+    const hp = form.elements._gotcha;
+    if (hp && hp.value === "") return false;
+    retryNote(note, form, "We couldn’t verify this request. If your browser filled the extra box, clear it and try again.");
+    if (hp) {
+      const wrap = hp.closest(".qp-hp");
+      if (wrap) {
+        wrap.removeAttribute("aria-hidden");
+        wrap.classList.remove("qp-hp");
+      }
+      hp.classList.remove("hp-field");
+      hp.removeAttribute("aria-hidden");
+      hp.removeAttribute("tabindex");
+      if (!hp.labels.length) {
+        const label = document.createElement("label");
+        label.textContent = "Leave this box empty";
+        hp.before(label);
+        label.append(hp);
+      }
+      hp.focus();
+    }
+    return true;
+  }
+  function watch(form, surface) {
+    form.addEventListener("input", () => trace(surface + "_start"), { once: true });
+  }
+  async function submit(form, button, note, payload) {
+    if (locked.has(form)) return null;
+    locked.add(form);
+    const surface = payload.form === "contact" ? "contact" : "quote";
+    const label = button.textContent;
+    const controls = [...form.elements].filter(x => !x.disabled);
+    controls.forEach(x => { x.disabled = true; });
+    button.textContent = "Saving…";
+    note.textContent = "Checking that your request is saved…";
+    const failure = "We couldn’t confirm a save. Your details are still here. Try again here or contact Chase directly.";
+    try {
+      const release = await settings();
+      if (release?.delivery !== "on") {
+        trace(surface + "_unavailable");
+        retryNote(note, form, failure);
+        return null;
+      }
+      const body = await prepare(payload);
+      const browser = window.ccHome?.browser();
+      if (browser) body.browser_id = browser;
+      trace(surface + "_save");
+      const receipt = await within(save(body, surface), 15000);
+      if (receipt) {
+        write(payload.form, null);
+        try { localStorage.setItem("cc_qp_done", "1"); } catch (_) {}
+        trace(surface + "_receipt");
+        return receipt;
+      }
+    } catch (_) { /* no verified save */ }
+    finally {
+      controls.forEach(x => { x.disabled = false; });
+      button.textContent = label;
+      locked.delete(form);
+    }
+    trace(surface + "_unknown");
+    retryNote(note, form, failure);
+    return null;
+  }
+  window.ccLead = { submit, trap, watch, trace, post, within, settings, digest,
+    pending: (form) => !!read(form), busy: (form) => locked.has(form) };
+})();
+try { window.ccStartHome?.(window.ccLead); } catch (_) { /* ordinary links stay available */ }
+
+(() => {
   const year = document.getElementById("year");
   if (year) year.textContent = String(new Date().getFullYear());
 
@@ -262,6 +374,7 @@
   // In-page Book links: scroll to the embedded calendar (stay on site)
   document.querySelectorAll('a[href="#book"]').forEach((a) => {
     a.addEventListener("click", (e) => {
+      if (window.ccHome) return;
       const t = document.getElementById("book");
       if (!t) return;
       e.preventDefault();
@@ -553,92 +666,51 @@
     });
   }
 
-  // Contact form → FormSubmit (reliable on mobile; no mailto client required)
+  // The HTML button remains disabled until a receipt-aware handler is installed.
   const form = document.getElementById("contact-form");
   const note = document.getElementById("form-note");
   const submitBtn = document.getElementById("contact-submit");
-  if (!form) return;
-
+  const lead = window.ccLead;
+  if (!form || !note || !submitBtn || !lead) return;
+  const legacy = (name) => {
+    try { if (typeof window.gtag === "function") window.gtag("event", name); } catch (_) {}
+  };
+  lead.watch(form, "contact");
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
-    if (note) {
-      note.textContent = "";
-      note.classList.remove("error");
+    if (lead.busy(form)) return;
+    lead.trace("contact_attempt");
+    note.classList.remove("error");
+    if (lead.trap(form, note)) { lead.trace("contact_check"); return; }
+    const values = {};
+    const limits = { name: 100, email: 200, phone: 40, state: 40, need: 100, message: 1500 };
+    for (const [key, max] of Object.entries(limits)) {
+      const input = form.elements[key];
+      const value = input.value.trim();
+      const invalid = key === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+      if ((["name", "email", "state"].includes(key) && !value) || invalid || value.length > max) {
+        lead.trace(value.length > max ? "contact_length" : invalid ? "contact_invalid" : "contact_required");
+        note.textContent = value.length > max ? "Please shorten this field to " + max + " characters." :
+          invalid ? "Please check your email address." : "Name, email and state are required.";
+        note.classList.add("error");
+        input.focus();
+        return;
+      }
+      values[key] = value;
     }
-
-    const name = (form.name.value || "").trim();
-    const email = (form.email.value || "").trim();
-    const phone = (form.phone.value || "").trim();
-    const state = (form.state.value || "").trim();
-    const need = (form.need.value || "").trim();
-    const message = (form.message.value || "").trim();
-    const hp = (form._gotcha && form._gotcha.value) || "";
-
-    if (hp) {
-      // Silent drop for bots
-      if (note) note.textContent = "Thanks - your message was sent.";
+    const receipt = await lead.submit(form, submitBtn, note, {
+      ...values, form: "contact", page: location.pathname, _gotcha: form.elements._gotcha.value,
+      text_ok: "Not offered", consent_text: ""
+    });
+    if (receipt) {
+      note.textContent = "Your request was saved. Reference " + receipt + ".";
       form.reset();
-      return;
-    }
-
-    if (!name || !email || !state) {
-      if (note) {
-        note.textContent = "Name, email, and state are required.";
-        note.classList.add("error");
-      }
-      return;
-    }
-
-    if (submitBtn) {
-      submitBtn.disabled = true;
-      submitBtn.textContent = "Sending…";
-    }
-    if (note) note.textContent = "Sending your message…";
-
-    const payload = {
-      name,
-      email,
-      phone: phone || "-",
-      state,
-      need: need || "-",
-      message: message || "-",
-      _subject: `Chasin Coverage website lead - ${name} (${state})`,
-      _template: "table",
-      _replyto: email,
-    };
-
-    try {
-      const how = await sendLead(payload, () => {
-        // Analytics: the event name only, never what was typed
-        if (typeof window.gtag === "function") window.gtag("event", "contact_form_failed");
-      });
-      if (how === "email") {
-        form.reset();
-        // Analytics: the event name only, never what was typed
-        if (typeof window.gtag === "function") window.gtag("event", "contact_form_sent");
-        if (note) {
-          note.classList.remove("error");
-          note.textContent =
-            "Thanks - your message was sent. Chase will follow up soon.";
-        }
-      } else if (how === "backup") {
-        form.reset();
-        if (note) {
-          note.classList.remove("error");
-          note.textContent = "Saved - Chase will follow up soon.";
-        }
-      } else if (note) {
-        note.classList.add("error");
-        note.textContent =
-          "Could not send right now. Email chase@chasincoverage.com or call 318-880-7508.";
-      }
-    } finally {
-      if (submitBtn) {
-        submitBtn.disabled = false;
-        submitBtn.textContent = "Send message";
-      }
-    }
+      legacy("contact_form_sent");
+    } else legacy("contact_form_failed");
   });
+  note.style.overflowWrap = "anywhere";
+  note.textContent = lead.pending("contact") ? "A previous request is unconfirmed. Re-enter the same details here to check it." : "";
+  submitBtn.disabled = false;
 })();
 
 /* ============================================================
@@ -660,7 +732,10 @@
       iframe.title = "Book a free 15-minute consult (Calendly)";
       iframe.loading = "lazy";
       iframe.allow = "camera; microphone; fullscreen";
-      iframe.addEventListener("load", () => iframe.classList.add("is-loaded"));
+      iframe.addEventListener("load", () => {
+        iframe.classList.add("is-loaded");
+        document.dispatchEvent(new Event("cc-frame-loaded"));
+      });
       shell.appendChild(iframe);
     };
     if (reduceMotion || !("IntersectionObserver" in window)) {
@@ -746,7 +821,7 @@
   try {
     if (document.querySelector('script[src*="quote-popup.js"]')) return;
     const s = document.createElement("script");
-    s.src = "/quote-popup.js?v=20261202v1";
+    s.src = "/quote-popup.js?v=20261215r1";
     s.defer = true;
     document.head.appendChild(s);
   } catch (_) {

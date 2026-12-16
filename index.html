@@ -16,7 +16,10 @@
         if (ccFlag) localStorage.setItem('cc_team', ccFlag[1]);
         if (localStorage.getItem('cc_team') === '1') ccTeam = true;
       } catch (e) {}
-      gtag('config', 'G-FX1JZG5YDH', ccTeam ? { traffic_type: 'internal' } : {});
+      gtag('config', 'G-FX1JZG5YDH', {
+        page_location: location.origin + '/', page_referrer: document.referrer ? new URL(document.referrer).origin : '',
+        ...(ccTeam ? { traffic_type: 'internal' } : {})
+      });
     </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -948,8 +951,7 @@
             class="contact-form reveal reveal-delay-1"
             id="contact-form"
             novalidate
-            action="https://formsubmit.co/ajax/chasincoverage@gmail.com"
-            method="POST"
+            method="dialog"
           >
             <h3 class="form-title">Or send a quick message</h3>
             <input
@@ -961,8 +963,6 @@
               autocomplete="off"
               aria-hidden="true"
             />
-            <input type="hidden" name="_subject" value="Chasin Coverage website lead" />
-            <input type="hidden" name="_template" value="table" />
             <div class="field">
               <label for="name">Name <span class="req" aria-hidden="true">*</span><span class="sr-only">(required)</span></label>
               <input id="name" name="name" type="text" autocomplete="name" required placeholder="Your name" />
@@ -1045,8 +1045,8 @@
               <label for="message">Message</label>
               <textarea id="message" name="message" rows="4" placeholder="Household size, timing, whatever helps."></textarea>
             </div>
-            <button type="submit" class="btn btn-primary btn-block" id="contact-submit">Send message</button>
-            <p class="form-note" id="form-note" role="status" aria-live="polite"></p>
+            <button type="submit" class="btn btn-primary btn-block" id="contact-submit" disabled>Send message</button>
+            <p class="form-note" id="form-note" role="status" aria-live="polite">If sending is unavailable, call or book a time below.</p>
             <p class="fine">
               Or
               <a href="#book">book a time above</a>
@@ -1117,8 +1117,8 @@
       <a class="sticky-cta-book" href="#book">Book my free call</a>
     </div>
 
-    <script src="tap-events.js?v=20261123v1" defer></script>
-    <script src="script.js?v=20261202v4"></script>
+    <script src="home-conversion.js?v=20261215r1"></script>
+    <script src="script.js?v=20261215r1"></script>
     <script src="chat.js?v=20261006v5" defer></script>
   </body>
 </html>
