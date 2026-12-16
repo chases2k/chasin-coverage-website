@@ -6,7 +6,14 @@
     <atom:link href="https://chasincoverage.com/blog/feed.xml" rel="self" type="application/rss+xml" />
     <description>Plain-English answers about health insurance from licensed agent Chase Tabor.</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 15 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Can I Get Health Insurance for Just My Child in Texas? Your Options in Plain Words</title>
+      <link>https://chasincoverage.com/blog/can-i-get-health-insurance-for-just-my-child-in-texas-your-options-in/</link>
+      <guid isPermaLink="true">https://chasincoverage.com/blog/can-i-get-health-insurance-for-just-my-child-in-texas-your-options-in/</guid>
+      <pubDate>Wed, 16 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Yes. In Texas you can cover only your child through CHIP or Medicaid, a child-only Marketplace insurance plan, or a parent's work insurance plan.</description>
+    </item>
     <item>
       <title>What Happens to Your Health Insurance After a Divorce in Texas? Deadlines and Options</title>
       <link>https://chasincoverage.com/blog/what-happens-to-your-health-insurance-after-a-divorce-in-texas/</link>
@@ -139,13 +146,6 @@
       <guid isPermaLink="true">https://chasincoverage.com/blog/best-health-insurance-if-youre-self-employed-in-texas-how-to-pick-the/</guid>
       <pubDate>Wed, 02 Dec 2026 12:00:00 GMT</pubDate>
       <description>The short answer: no single insurance plan is best for every self-employed Texan. If your income could earn a Marketplace tax credit, or someone in...</description>
-    </item>
-    <item>
-      <title>How Long Do You Have to Add a Newborn to Health Insurance in Texas? The New 60-Day Rule in Plain Words</title>
-      <link>https://chasincoverage.com/blog/how-long-do-you-have-to-add-a-newborn-to-health-insurance-in-texas-the/</link>
-      <guid isPermaLink="true">https://chasincoverage.com/blog/how-long-do-you-have-to-add-a-newborn-to-health-insurance-in-texas-the/</guid>
-      <pubDate>Tue, 01 Dec 2026 12:00:00 GMT</pubDate>
-      <description>In Texas, you have 60 days to add a newborn to a state-regulated health insurance plan issued or renewed on or after January 1, 2026.</description>
     </item>
   </channel>
 </rss>
