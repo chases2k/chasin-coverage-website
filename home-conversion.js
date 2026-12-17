@@ -281,6 +281,18 @@
       if (ack?.status !== 200 || ack.data?.ok !== true || ack.data.verified !== false) throw new Error();
       trace("book_claim");
     }
+    // Calendly booking message -> invitee id (lowercase) or null. Only https://api.calendly.com: the documented event URL
+    // and the two invitee shapes (with or without /api/v2/), whole string matched, same event id in both.
+    function calendlyInvitee(data) {
+      const ev = data && data.payload && data.payload.event && data.payload.event.uri;
+      const inv = data && data.payload && data.payload.invitee && data.payload.invitee.uri;
+      if (typeof ev !== "string" || typeof inv !== "string") return null;
+      const e = /^https:\/\/api\.calendly\.com\/scheduled_events\/([A-Za-z0-9-]+)$/.exec(ev);
+      const i = /^https:\/\/api\.calendly\.com\/(?:api\/v2\/)?scheduled_events\/([A-Za-z0-9-]+)\/invitees\/([A-Za-z0-9-]+)$/.exec(inv);
+      if (!e || !i || e[1] !== i[1]) return null;
+      const E = e[1].toLowerCase(), I = i[2].toLowerCase();
+      return uuid.test(E) && uuid.test(I) ? I : null;
+    }
     window.addEventListener("message", e => {
       if (e.origin !== "https://calendly.com" || !e.source ||
           e.source !== shell.querySelector("iframe")?.contentWindow) return;
@@ -295,14 +307,9 @@
         selected = true;
         legacy("booking_time_selected", "book_selected");
       } else if (data?.event === "calendly.event_scheduled") {
-        const event = data.payload?.event?.uri;
-        const invitee = data.payload?.invitee?.uri;
-        const base = "https://api.calendly.com/scheduled_events/";
-        if (typeof event !== "string" || !event.startsWith(base) ||
-            !uuid.test(event.slice(base.length).toLowerCase()) || typeof invitee !== "string" ||
-            !invitee.startsWith(event + "/invitees/")) { trace("book_unmatched"); return; }
-        const value = invitee.slice((event + "/invitees/").length).toLowerCase();
-        if (!uuid.test(value) || signals.has(value)) return;
+        const value = calendlyInvitee(data);
+        if (!value) { trace("book_unmatched"); return; }
+        if (signals.has(value)) return;
         signals.add(value);
         suppress();
         legacy("booking_scheduled", "book_signal");
