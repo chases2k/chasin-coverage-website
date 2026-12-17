@@ -52,11 +52,11 @@
     { k: ["dental", "vision", "life insurance", "medicare"],
       a: "Chase covers Medical, Life, Dental, and Vision for individuals, families, and small businesses. Tell him what you need on the free call and he'll point you the right way." },
     { k: ["contact", "phone", "number", "call", "text", "email", "reach", "reach you", "get in touch", "contact you", "talk to", "talk with", "speak to", "speak with", "phone number", "email address", "your number", "book", "schedule", "calendly"],
-      a: 'Easiest: <a href="#book">book a free 15-minute call</a>. Or <a href="tel:+13188807508">call/text 318-880-7508</a> · <a href="mailto:chase@chasincoverage.com">chase@chasincoverage.com</a>.', isHTML: true },
+      a: 'Easiest: <a href="#book">book a free 15-minute call</a>. Or <a href="tel:+13188807508">call</a>/<a href="sms:+13188807508">text</a> 318-880-7508 · <a href="mailto:chase@chasincoverage.com">chase@chasincoverage.com</a>.', isHTML: true },
     { k: ["hello", "hi there", "hey", "what do you help", "what do you do", "help with"],
       a: "Chase helps with Medical, Life, Dental, and Vision coverage — job changes, COBRA, early retirement, or a plan review. The free 15-minute call is the fastest way to real answers." },
     { k: ["human", "real person", "chase", "are you", "ai", "robot", "bot"],
-      a: "This is the AI helper — Chase follows up personally. Fastest route to him: <a href=\"#book\">book the free call</a> or <a href=\"tel:+13188807508\">text 318-880-7508</a>.", isHTML: true },
+      a: "This is the AI helper — Chase follows up personally. Fastest route to him: <a href=\"#book\">book the free call</a> or <a href=\"sms:+13188807508\">text 318-880-7508</a>.", isHTML: true },
   ];
 
   // Keyword match against the visitor's message. Intentionally simple (no
@@ -138,8 +138,13 @@
   const addMsg = (text, who, isHTML) => {
     const el = document.createElement("div");
     el.className = `chat-msg chat-msg-${who}`;
-    if (isHTML) el.innerHTML = text;
-    else el.textContent = text;
+    if (isHTML) {
+      el.innerHTML = text;
+      // Only Home has the booking section; elsewhere send reply links to Home's, like the page's own Book links.
+      if (!document.getElementById("book")) {
+        el.querySelectorAll('a[href="#book"]').forEach((a) => a.setAttribute("href", "/#book"));
+      }
+    } else el.textContent = text;
     log.appendChild(el);
     log.scrollTop = log.scrollHeight;
     return el;
@@ -166,7 +171,9 @@
         if (q === "Book the free call") {
           const bookLink = document.querySelector('a[href="#book"]');
           if (bookLink) bookLink.click();
-          setOpen(false);
+          setOpen(false, true);
+          // No booking section on this page (every page but Home): go to Home's, the target of this page's own Book links.
+          if (!bookLink && !document.getElementById("book")) location.assign("/#book");
           return;
         }
         input.value = q;
@@ -176,7 +183,8 @@
     });
   };
 
-  const setOpen = (open) => {
+  // keepFocus: closed by a jump to the booking section; focus stays where the jump put it.
+  const setOpen = (open, keepFocus) => {
     if (open) {
       closing = false;
       panel.classList.remove("is-closing");
@@ -202,10 +210,11 @@
     fab.setAttribute("aria-expanded", "false");
     fab.classList.remove("is-open");
     const finish = () => {
+      const away = keepFocus && !panel.contains(document.activeElement);
       panel.hidden = true;
       panel.classList.remove("is-closing");
       closing = false;
-      fab.focus();
+      if (!away) fab.focus();
     };
     if (reduceMotion) {
       finish();
@@ -234,6 +243,13 @@
 
   fab.addEventListener("click", () => setOpen(panel.hidden));
   root.querySelector("#chat-close").addEventListener("click", () => setOpen(false));
+  // A booking link in a reply: the click itself is left alone (the page's jump and its measuring run as before);
+  // the chat then closes so the booking section is not covered.
+  log.addEventListener("click", (e) => {
+    const a = e.target.closest && e.target.closest('a[href="#book"], a[href="/#book"]');
+    if (!a || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    setOpen(false, true);
+  });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && !panel.hidden) setOpen(false);
   });
@@ -300,7 +316,7 @@
       addMsg(ABSENT_NOTICE_HTML, "assistant", true);
     } else {
       addMsg(
-        "I couldn't find an answer for that — Chase can help directly: <a href=\"#book\">book the free call</a> or <a href=\"tel:+13188807508\">text 318-880-7508</a>.",
+        "I couldn't find an answer for that — Chase can help directly: <a href=\"#book\">book the free call</a> or <a href=\"sms:+13188807508\">text 318-880-7508</a>.",
         "assistant",
         true
       );
