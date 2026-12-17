@@ -207,6 +207,40 @@
       if (!top) top = target.getBoundingClientRect().top + scrollY;
       return Math.max(0, top - offset - 8);
     }
+    // Content above #book can still move while the smooth scroll runs, and #book slides in when it appears. Once the
+    // scroll has ended and the slide-in is over, correct the remaining drift once, instantly (html has
+    // scroll-behavior: smooth, so "auto" would start a second animated scroll). The visitor's own input cancels it.
+    function settle(target) {
+      let over = false, last = NaN, still = 0, frames = 0;
+      const inputs = ["wheel", "touchstart", "keydown", "pointerdown"];
+      const quit = () => { over = true; inputs.forEach(n => removeEventListener(n, quit, true)); removeEventListener("scrollend", ended); removeEventListener("pagehide", quit); };
+      const correct = () => {
+        if (over) return;
+        quit();
+        const now = place(target);
+        if (Math.abs(now - scrollY) > 2) window.scrollTo({ top: now, behavior: "instant" });
+      };
+      const afterSlide = () => {
+        if (over) return;
+        const anims = target.getAnimations ? target.getAnimations().filter(a => a.playState === "running") : [];
+        if (!anims.length) return correct();
+        Promise.race([Promise.all(anims.map(a => a.finished.catch(() => {}))), new Promise(r => setTimeout(r, 1000))]).then(correct);
+      };
+      let fired = false;
+      const ended = () => { if (!fired && !over) { fired = true; afterSlide(); } };
+      inputs.forEach(n => addEventListener(n, quit, { capture: true, passive: true }));
+      addEventListener("pagehide", quit);
+      addEventListener("scrollend", ended);
+      // where scrollend is missing: the position has not moved for 6 frames, or 3 s at most
+      const poll = () => {
+        if (over || fired) return;
+        still = scrollY === last ? still + 1 : 0;
+        last = scrollY;
+        if (still >= 6 || ++frames > 180) return ended();
+        requestAnimationFrame(poll);
+      };
+      requestAnimationFrame(poll);
+    }
     function jump() {
       const target = document.getElementById("book");
       if (!target) { trace("book_missing"); return; }
@@ -214,12 +248,9 @@
       target.focus({ preventScroll: true });
       const smooth = !matchMedia("(prefers-reduced-motion: reduce)").matches;
       const want = place(target);
-      window.scrollTo({ top: want, behavior: smooth ? "smooth" : "auto" });
-      // Content above can still grow while scrolling. Settle once, only if the visitor has not scrolled away.
-      setTimeout(() => {
-        const now = place(target);
-        if (Math.abs(scrollY - want) < 120 && Math.abs(now - scrollY) > 4) window.scrollTo({ top: now, behavior: "auto" });
-      }, smooth ? 1000 : 60);
+      const instant = !smooth;
+      window.scrollTo({ top: want, behavior: instant ? "instant" : "smooth" });
+      settle(target);
       try { history.replaceState(null, "", location.pathname + location.search + "#book"); } catch (_) {}
     }
     function arrival() {
