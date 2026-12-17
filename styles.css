@@ -4343,3 +4343,15 @@ body.has-sticky-cta .chat-widget {
 /* Home: link to the owner-operator and truck driver page under the six "This is for you if" cards (2026-12-05) */
 .fit-more { margin: 1.25rem 0 0; text-align: center; font-size: 1rem; }
 .fit-more a { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Top banner on narrow screens (2026-12-17): shorten the short banner text with "…" so it never runs into the
+   phone number. On at 374 px and below at normal text size; the em unit follows the browser text size, so larger
+   text switches it on at wider screens too (the second part only matters with larger text: at normal size 24.25em
+   is 388 px, below its 389 px start). Screens of 375 px and wider at normal text size are untouched. */
+@media (max-width: 23.4em), (min-width: 389px) and (max-width: 24.25em) {
+  .top-banner-short {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
