@@ -68,8 +68,9 @@
     let status = "unknown";
     try {
       // No reply-to, lead fields or page URL. HQ is the single follow-up queue.
+      // FormSubmit refuses a post with no Referer ("open this page through a web server"): send the site origin only.
       const notice = await within(fetch(MAIL, {
-        ...opts, method: "POST", keepalive: true,
+        ...opts, referrerPolicy: "origin", method: "POST", keepalive: true,
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
           _subject: "HQ notice only - " + receipt + " v" + revision,
