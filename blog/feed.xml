@@ -6,7 +6,14 @@
     <atom:link href="https://chasincoverage.com/blog/feed.xml" rel="self" type="application/rss+xml" />
     <description>Plain-English answers about health insurance from licensed agent Chase Tabor.</description>
     <language>en-us</language>
-    <lastBuildDate>Thu, 17 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <item>
+      <title>How to Compare Two Health Insurance Plans in Texas: What to Check Side by Side</title>
+      <link>https://chasincoverage.com/blog/how-to-compare-two-health-insurance-plans-in-texas-what-to-check-side/</link>
+      <guid isPermaLink="true">https://chasincoverage.com/blog/how-to-compare-two-health-insurance-plans-in-texas-what-to-check-side/</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Put each insurance plan's Summary of Benefits and Coverage side by side. Then compare total yearly cost, your doctors, your drugs and the written limits.</description>
+    </item>
     <item>
       <title>Can I Put My Boyfriend or Girlfriend on My Health Insurance in Texas? The Rules in Plain Words</title>
       <link>https://chasincoverage.com/blog/can-i-put-my-boyfriend-or-girlfriend-on-my-health-insurance-in-texas/</link>
@@ -139,13 +146,6 @@
       <guid isPermaLink="true">https://chasincoverage.com/blog/1099-in-texas-your-health-insurance-options-when-no-employer-covers/</guid>
       <pubDate>Thu, 03 Dec 2026 12:00:00 GMT</pubDate>
       <description>The short answer: as a 1099 worker in Texas, you buy your own health insurance. Your choices are a Marketplace insurance plan from HealthCare.gov, an...</description>
-    </item>
-    <item>
-      <title>Private Health Insurance in Texas (Not Obamacare): Who It Fits and Who Should Skip It</title>
-      <link>https://chasincoverage.com/blog/private-health-insurance-in-texas-not-obamacare-who-it-fits-and-who/</link>
-      <guid isPermaLink="true">https://chasincoverage.com/blog/private-health-insurance-in-texas-not-obamacare-who-it-fits-and-who/</guid>
-      <pubDate>Wed, 02 Dec 2026 12:00:00 GMT</pubDate>
-      <description>The short answer: a private health insurance plan outside the ACA (Obamacare) rules can fit Texans who are healthy right now, earn too much for a...</description>
     </item>
   </channel>
 </rss>
