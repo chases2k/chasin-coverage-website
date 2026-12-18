@@ -4355,3 +4355,11 @@ body.has-sticky-cta .chat-widget {
     text-overflow: ellipsis;
   }
 }
+
+/* Home header glow (2026-12-17): the mouse-follow glow (#header-sheen, a 240 px circle centred on the pointer) could
+   reach up to 120 px past the right edge and make the page wider than the window (4 px at 1280 px after a click on
+   the header Book link). Clip the header sideways only; up and down stay visible, and the menu drawer is fixed, so it
+   is not clipped. Only on Home with a mouse (body.has-pointer is set there only). */
+body.has-pointer .site-header {
+  overflow-x: clip;
+}
