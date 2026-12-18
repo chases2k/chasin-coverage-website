@@ -210,8 +210,8 @@
     // Content above #book can still move while the smooth scroll runs, and #book slides in when it appears. Once the
     // scroll has ended and the slide-in is over, correct the remaining drift once, instantly (html has
     // scroll-behavior: smooth, so "auto" would start a second animated scroll). The visitor's own input cancels it.
-    function settle(target) {
-      let over = false, last = NaN, still = 0, frames = 0;
+    function settle(target, from) {
+      let over = false, last = NaN;
       const inputs = ["wheel", "touchstart", "keydown", "pointerdown"];
       const quit = () => { over = true; inputs.forEach(n => removeEventListener(n, quit, true)); removeEventListener("scrollend", ended); removeEventListener("pagehide", quit); };
       const correct = () => {
@@ -231,12 +231,16 @@
       inputs.forEach(n => addEventListener(n, quit, { capture: true, passive: true }));
       addEventListener("pagehide", quit);
       addEventListener("scrollend", ended);
-      // where scrollend is missing: the position has not moved for 6 frames, or 3 s at most
+      // where scrollend is missing: once the scroll has started, the position has not moved for 100 ms, or 3 s at
+      // most. Counted in time, not frames: on a fast screen (120 to 240 Hz) 180 frames can pass before a long smooth
+      // scroll ends.
+      const began = performance.now();
+      let movedAt = began;
       const poll = () => {
         if (over || fired) return;
-        still = scrollY === last ? still + 1 : 0;
-        last = scrollY;
-        if (still >= 6 || ++frames > 180) return ended();
+        const t = performance.now();
+        if (scrollY !== last) { last = scrollY; movedAt = t; }
+        if ((last !== from && t - movedAt >= 100) || t - began > 3000) return ended();
         requestAnimationFrame(poll);
       };
       requestAnimationFrame(poll);
@@ -248,9 +252,9 @@
       target.focus({ preventScroll: true });
       const smooth = !matchMedia("(prefers-reduced-motion: reduce)").matches;
       const want = place(target);
-      const instant = !smooth;
+      const instant = !smooth, from = scrollY;
       window.scrollTo({ top: want, behavior: instant ? "instant" : "smooth" });
-      settle(target);
+      settle(target, from);
       try { history.replaceState(null, "", location.pathname + location.search + "#book"); } catch (_) {}
     }
     function arrival() {
