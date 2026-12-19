@@ -6,7 +6,14 @@
     <atom:link href="https://chasincoverage.com/blog/feed.xml" rel="self" type="application/rss+xml" />
     <description>Plain-English answers about health insurance from licensed agent Chase Tabor.</description>
     <language>en-us</language>
-    <lastBuildDate>Fri, 18 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Can My LLC Pay for My Health Insurance in Texas? The Tax Rules in Plain Words</title>
+      <link>https://chasincoverage.com/blog/can-my-llc-pay-for-my-health-insurance-in-texas-the-tax-rules-in-plain/</link>
+      <guid isPermaLink="true">https://chasincoverage.com/blog/can-my-llc-pay-for-my-health-insurance-in-texas-the-tax-rules-in-plain/</guid>
+      <pubDate>Sat, 19 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Usually yes. How it works depends on how the IRS taxes your LLC, and the health insurance deduction goes on your own federal tax return.</description>
+    </item>
     <item>
       <title>How to Compare Two Health Insurance Plans in Texas: What to Check Side by Side</title>
       <link>https://chasincoverage.com/blog/how-to-compare-two-health-insurance-plans-in-texas-what-to-check-side/</link>
@@ -139,13 +146,6 @@
       <guid isPermaLink="true">https://chasincoverage.com/blog/local-agent-or-healthcare-gov-in-texas-how-to-decide-who-helps-you/</guid>
       <pubDate>Thu, 03 Dec 2026 12:00:00 GMT</pubDate>
       <description>The short answer: if you expect a Marketplace tax credit, start on HealthCare.gov, on your own or with the free help it lists near your ZIP code. A...</description>
-    </item>
-    <item>
-      <title>1099 in Texas: Your Health Insurance Options When No Employer Covers You</title>
-      <link>https://chasincoverage.com/blog/1099-in-texas-your-health-insurance-options-when-no-employer-covers/</link>
-      <guid isPermaLink="true">https://chasincoverage.com/blog/1099-in-texas-your-health-insurance-options-when-no-employer-covers/</guid>
-      <pubDate>Thu, 03 Dec 2026 12:00:00 GMT</pubDate>
-      <description>The short answer: as a 1099 worker in Texas, you buy your own health insurance. Your choices are a Marketplace insurance plan from HealthCare.gov, an...</description>
     </item>
   </channel>
 </rss>
