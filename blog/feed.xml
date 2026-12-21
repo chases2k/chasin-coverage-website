@@ -6,7 +6,14 @@
     <atom:link href="https://chasincoverage.com/blog/feed.xml" rel="self" type="application/rss+xml" />
     <description>Plain-English answers about health insurance from licensed agent Chase Tabor.</description>
     <language>en-us</language>
-    <lastBuildDate>Sun, 20 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <item>
+      <title>How Do I Know If I Have an HMO or PPO in Texas? What to Check</title>
+      <link>https://chasincoverage.com/blog/how-do-i-know-if-i-have-an-hmo-or-ppo-in-texas-what-to-check/</link>
+      <guid isPermaLink="true">https://chasincoverage.com/blog/how-do-i-know-if-i-have-an-hmo-or-ppo-in-texas-what-to-check/</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Check your member ID card and benefits summary for HMO, PPO, EPO or POS. If not shown, ask your insurer for the insurance plan type and network name.</description>
+    </item>
     <item>
       <title>Is Short-Term Health Insurance a Good Idea in Texas? Who It Fits and What It Leaves Out</title>
       <link>https://chasincoverage.com/blog/is-short-term-health-insurance-a-good-idea-in-texas-who-it-fits-and/</link>
@@ -139,13 +146,6 @@
       <guid isPermaLink="true">https://chasincoverage.com/blog/can-my-child-stay-on-my-health-insurance-until-26-in-texas-what/</guid>
       <pubDate>Fri, 04 Dec 2026 12:00:00 GMT</pubDate>
       <description>Yes. In Texas you can usually keep a child on your health insurance plan until age 26, even if they marry, move out or stop being your tax dependent.</description>
-    </item>
-    <item>
-      <title>Premium Going Up in 2027? Where to Get Your Health Insurance Plan Reviewed in Montgomery County</title>
-      <link>https://chasincoverage.com/blog/premium-going-up-in-2027-where-to-get-your-health-insurance-plan/</link>
-      <guid isPermaLink="true">https://chasincoverage.com/blog/premium-going-up-in-2027-where-to-get-your-health-insurance-plan/</guid>
-      <pubDate>Fri, 04 Dec 2026 12:00:00 GMT</pubDate>
-      <description>The short answer: you can get your 2027 renewal reviewed even after it renews on its own. For a Marketplace insurance plan, HealthCare.gov's Find Local...</description>
     </item>
   </channel>
 </rss>
