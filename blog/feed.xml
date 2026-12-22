@@ -6,7 +6,14 @@
     <atom:link href="https://chasincoverage.com/blog/feed.xml" rel="self" type="application/rss+xml" />
     <description>Plain-English answers about health insurance from licensed agent Chase Tabor.</description>
     <language>en-us</language>
-    <lastBuildDate>Mon, 21 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Does Health Insurance Cover Work Injuries if You're Self-Employed in Texas? What to Check</title>
+      <link>https://chasincoverage.com/blog/does-health-insurance-cover-work-injuries-if-youre-self-employed-in/</link>
+      <guid isPermaLink="true">https://chasincoverage.com/blog/does-health-insurance-cover-work-injuries-if-youre-self-employed-in/</guid>
+      <pubDate>Tue, 22 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Sometimes. Texas lets health insurance policies leave out injuries tied to workers' compensation law, so read your policy's exclusions before you get hurt.</description>
+    </item>
     <item>
       <title>How Do I Know If I Have an HMO or PPO in Texas? What to Check</title>
       <link>https://chasincoverage.com/blog/how-do-i-know-if-i-have-an-hmo-or-ppo-in-texas-what-to-check/</link>
@@ -139,13 +146,6 @@
       <guid isPermaLink="true">https://chasincoverage.com/blog/can-you-buy-health-insurance-any-time-of-year-in-texas-your-options/</guid>
       <pubDate>Sat, 05 Dec 2026 12:00:00 GMT</pubDate>
       <description>Only some kinds. In Texas, traditional health insurance is sold in open enrollment or after a life change. Some other insurance plans sell all year.</description>
-    </item>
-    <item>
-      <title>Can My Child Stay on My Health Insurance Until 26 in Texas? What Parents Should Know</title>
-      <link>https://chasincoverage.com/blog/can-my-child-stay-on-my-health-insurance-until-26-in-texas-what/</link>
-      <guid isPermaLink="true">https://chasincoverage.com/blog/can-my-child-stay-on-my-health-insurance-until-26-in-texas-what/</guid>
-      <pubDate>Fri, 04 Dec 2026 12:00:00 GMT</pubDate>
-      <description>Yes. In Texas you can usually keep a child on your health insurance plan until age 26, even if they marry, move out or stop being your tax dependent.</description>
     </item>
   </channel>
 </rss>
