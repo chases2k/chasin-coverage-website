@@ -6,7 +6,14 @@
     <atom:link href="https://chasincoverage.com/blog/feed.xml" rel="self" type="application/rss+xml" />
     <description>Plain-English answers about health insurance from licensed agent Chase Tabor.</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 22 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Can You Be Denied Health Insurance in Texas? When a Company Can Say No</title>
+      <link>https://chasincoverage.com/blog/can-you-be-denied-health-insurance-in-texas-when-a-company-can-say-no/</link>
+      <guid isPermaLink="true">https://chasincoverage.com/blog/can-you-be-denied-health-insurance-in-texas-when-a-company-can-say-no/</guid>
+      <pubDate>Wed, 23 Dec 2026 12:00:00 GMT</pubDate>
+      <description>It depends on the type. An ACA insurance plan can't deny you in Texas for a health problem, but a private insurance plan outside the ACA rules can.</description>
+    </item>
     <item>
       <title>Does Health Insurance Cover Work Injuries if You're Self-Employed in Texas? What to Check</title>
       <link>https://chasincoverage.com/blog/does-health-insurance-cover-work-injuries-if-youre-self-employed-in/</link>
@@ -139,13 +146,6 @@
       <guid isPermaLink="true">https://chasincoverage.com/blog/can-you-have-two-health-insurance-plans-in-texas-how-primary-and/</guid>
       <pubDate>Sat, 05 Dec 2026 12:00:00 GMT</pubDate>
       <description>Yes. You can have two health insurance plans in Texas. A state rule decides which one pays first, and the second can pay part of what is left.</description>
-    </item>
-    <item>
-      <title>Can You Buy Health Insurance Any Time of Year in Texas? Your Options Outside Open Enrollment</title>
-      <link>https://chasincoverage.com/blog/can-you-buy-health-insurance-any-time-of-year-in-texas-your-options/</link>
-      <guid isPermaLink="true">https://chasincoverage.com/blog/can-you-buy-health-insurance-any-time-of-year-in-texas-your-options/</guid>
-      <pubDate>Sat, 05 Dec 2026 12:00:00 GMT</pubDate>
-      <description>Only some kinds. In Texas, traditional health insurance is sold in open enrollment or after a life change. Some other insurance plans sell all year.</description>
     </item>
   </channel>
 </rss>
