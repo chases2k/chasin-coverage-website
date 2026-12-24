@@ -3,7 +3,7 @@
 > Independent health insurance agency owned by Chase Tabor, a licensed agent (National Producer Number 22123071) based in Magnolia, TX, near Houston. Chasin' Coverage helps individuals, families, and small businesses find Medical, Life, Dental, and Vision coverage. Consults are free, 15 minutes, and no-pressure: Chase compares real plan options for the client's state, explains tradeoffs in plain English, and handles enrollment. Clients never pay a guidance fee — Chase is compensated by carriers only when someone enrolls.
 
 ## Services
-- Medical / health plans: individual, family, and small-business (including 2-3 person micro-groups and owner-only setups)
+- Medical / health plans: individual and family, including separate plans for small business owners and each of their workers (not company group plans)
 - Life insurance: protection sized to household and budget
 - Dental insurance: preventive and full dental
 - Vision insurance: exams, lenses, and frames that pair with the medical plan
