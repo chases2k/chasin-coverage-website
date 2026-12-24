@@ -38,7 +38,7 @@
     { k: ["free call", "consult", "15 minute", "15-minute", "15 min", "what happens on the call", "appointment", "meeting", "phone call", "expect"],
       a: "You tell Chase your situation: state, household, budget, doctors, timeline. He outlines next steps. No pressure to buy on the call." },
     { k: ["small business", "business", "employee", "team of", "company", "2-3", "micro-group", "owner-only", "group plan", "group vs"],
-      a: "Yes. Micro-groups and owner-only setups are common. Chase walks through group vs individual and what usually fits the budget." },
+      a: "Yes. Chase helps each worker, and the owner, get their own separate plan. He doesn't set up company group plans." },
     { k: ["agent", "broker", "instead of", "why use", "carrier directly", "healthcare.gov", "by myself", "on my own"],
       a: "One carrier only shows their own products. An independent agent compares across options for your state." },
     { k: ["open enrollment", "enrollment", "enroll", "deadline", "special enrollment", "qualifying", "life event", "window"],
