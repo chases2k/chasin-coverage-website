@@ -37,17 +37,34 @@
     let root = null;
     let sent = false;
     let lastFocus = null;
+    let parked = null; // the prompt with a draft, set aside while the visitor looks at the calendar (memory only)
+    let lastField = null;
+    // The prompt's own Call and Book, and the draft's return, exist on Home only (the page with the calendar). Every
+    // other page keeps the original prompt.
+    const onHome = () => /^\/(index\.html)?$/.test(location.pathname) && !!document.getElementById("book");
 
     // Booking taps: the page's #book links and the Calendly links (the same ones tap-events.js counts)
     document.addEventListener("click", (e) => {
       const t = e.target && e.target.nodeType === 1 ? e.target : e.target && e.target.parentElement;
       const a = t && t.closest ? t.closest("a[href]") : null;
-      if (!a || (root && root.contains(a))) return;
+      if (!a) return;
+      if (root && root.contains(a)) {
+        // The prompt's own Book. Home's script handles it when it is there; without it (not loaded, or rolled back),
+        // the prompt steps aside here and the page moves to the calendar, so nothing stays over it.
+        if (!window.ccHome && state === "shown" && a.classList.contains("qp-act") && a.getAttribute("href") === "#book" &&
+            !e.ctrlKey && !e.metaKey && !e.altKey && !e.shiftKey) {
+          e.preventDefault();
+          markDone();
+          exit();
+          requestAnimationFrame(toBook);
+        }
+        return;
+      }
       const h = (a.getAttribute("href") || "").trim().toLowerCase();
       if (h === "#book" || h.startsWith("https://calendly.com/chasincoverage")) {
         markDone();
         if (state === "wait") stop();
-        else if (state === "shown") close(false);
+        else if (state === "shown") exit();
       }
     }, true);
 
@@ -58,9 +75,89 @@
       return store.getItem(DONE) === "1" ||
         Date.now() - (Number(store.getItem(SEEN)) || 0) < AGAIN_AFTER_MS;
     }
-    function exit() {
+    // Typed details are never thrown away by a booking jump: with a draft in the quote form, the prompt steps aside
+    // instead of closing (only where this page has the calendar to step aside for). C's Call choice with a draft keeps
+    // the prompt as it is: the page stays put during a call.
+    function draft() {
+      const f = root && root.querySelector(".qp-form");
+      return !!f && Array.from(f.querySelectorAll("input:not([type=hidden]):not([type=checkbox])"))
+        .some((i) => i.name !== "_gotcha" && i.value.trim());
+    }
+    function exit(e) {
       if (state === "wait" || state === "checking") stop();
-      else if (state === "shown") close(false);
+      else if (state === "shown") {
+        if (!sent && draft() && e?.type === "cc-route-exit") return;
+        if (!sent && draft() && onHome()) park();
+        else close(false);
+      }
+    }
+    // Only when Home's script is missing: the calendar's layout position (not the drawn one, which includes its 22px
+    // slide-in) below the sticky header, then one instant correction once the scroll has ended. Input cancels it.
+    function toBook() {
+      const t = document.getElementById("book");
+      if (!t) return;
+      const place = () => {
+        let top = 0;
+        for (let n = t; n && typeof n.offsetTop === "number"; n = n.offsetParent) top += n.offsetTop;
+        if (!top) top = t.getBoundingClientRect().top + window.scrollY;
+        return Math.max(0, top - (document.querySelector(".site-header")?.offsetHeight || 120) - 8);
+      };
+      try { t.tabIndex = -1; t.focus({ preventScroll: true }); } catch (_) { /* ignore */ }
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: place(), behavior: reduce ? "instant" : "smooth" });
+      try { history.replaceState(null, "", location.pathname + location.search + "#book"); } catch (_) { /* ignore */ }
+      const inputs = ["wheel", "touchstart", "keydown", "pointerdown"];
+      let over = false;
+      const quit = () => { over = true; inputs.forEach((n) => window.removeEventListener(n, quit, true)); };
+      const fix = () => {
+        if (over) return;
+        quit();
+        const want = place();
+        if (Math.abs(want - window.scrollY) > 2) window.scrollTo({ top: want, behavior: "instant" });
+      };
+      inputs.forEach((n) => window.addEventListener(n, quit, { capture: true, passive: true }));
+      window.addEventListener("scrollend", () => setTimeout(fix, 50), { once: true });
+      setTimeout(fix, 1600);
+    }
+    // Out of the page (nothing covers the calendar or its fallback link), not destroyed. No event, nothing stored.
+    function park() {
+      parked = root;
+      home?.visible(false);
+      document.removeEventListener("keydown", onKey);
+      root.remove();
+      root = null;
+      document.body.classList.remove("qp-on");
+      state = "parked";
+      document.dispatchEvent(new Event("cc-prompt-closed"));
+      if (document.getElementById("qp-return")) return;
+      const book = document.getElementById("book");
+      const back = el("button", { type: "button", id: "qp-return", class: "btn btn-ghost", text: "Back to my quote request" });
+      back.addEventListener("click", unpark);
+      const line = book.querySelector(".calendly-fallback");
+      if (line) line.after(back); else book.prepend(back);
+    }
+    // Back with the draft, always as the original quote form (the form is the same in both versions). C's choices and
+    // "All options" are not brought back: while the prompt was set aside nothing rechecked HQ, so the comparison may
+    // have been stopped meanwhile. Call and Book stay in the form's header.
+    function unpark() {
+      document.getElementById("qp-return")?.remove();
+      if (!parked || root || sent) return;
+      root = parked;
+      parked = null;
+      state = "shown";
+      const card = root.querySelector(".qp-card");
+      root.querySelector(".qp-routes")?.remove();
+      root.querySelector(".qp-back")?.remove();
+      showForm(card, true);
+      lastFocus = document.getElementById("book") || lastFocus;
+      document.addEventListener("keydown", onKey);
+      document.body.classList.add("qp-on");
+      document.body.append(root);
+      home?.visible(true);
+      const f = root.querySelector(".qp-form");
+      const target = f && !f.hidden ? (lastField && f.contains(lastField) ? lastField : f.elements.first)
+        : root.querySelector(".qp-routes .qp-route");
+      try { (target || card).focus({ preventScroll: true }); } catch (_) { /* ignore */ }
     }
     document.addEventListener("cc-booking", exit);
     document.addEventListener("cc-route-exit", exit);
@@ -185,6 +282,19 @@ body.qp-on .sticky-cta,body.qp-on .chat-widget{visibility:hidden}
 .qp-form[hidden]{display:none}
 .qp-note,.qp-done{overflow-wrap:anywhere}
 .qp-routes{display:grid;gap:12px;padding:20px 20px 10px}
+.qp-acts{display:flex;gap:8px;margin-top:10px}
+.qp-acts[hidden]{display:none}
+.qp-act{flex:1;display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 12px;border:1.5px solid rgba(255,255,255,.75);border-radius:999px;color:#fff;text-decoration:none;font:700 15px "DM Sans",system-ui,sans-serif;white-space:nowrap}
+.qp-act:hover{background:rgba(255,255,255,.14)}
+.qp-act:focus-visible{outline:3px solid #8ec5ff;outline-offset:2px}
+.qp-cta.qp-cta-acts{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center}
+.qp-cta .qp-acts{display:contents}
+.qp-cta .qp-act{flex:none;min-width:64px;min-height:46px;border-color:#b9cfe8;color:#104d9a;background:#fff}
+.qp-cta .qp-act:hover{background:#eff6ff}
+.qp-cta .qp-act:focus-visible{outline-color:#0a3d8f}
+@media (max-width:340px){.qp-cta .qp-act{min-width:56px;padding:0 8px;font-size:14px}}
+#qp-return{margin:0 0 12px}
+#qp-saved{margin:0 0 12px;padding:12px 14px;border-radius:12px;background:#eaf6ee;border:1px solid #b7dfc3;color:#0b1f3a;font:600 15px/1.4 "DM Sans",system-ui,sans-serif;overflow-wrap:anywhere}
 .qp-route{width:100%;display:flex;align-items:center;gap:14px;border-radius:14px;min-height:78px;padding:14px;background:white;border:1px solid #b9cfe8;text-align:left;color:#0b1f3a;text-decoration:none;font:600 16px/1.32 "DM Sans",system-ui,sans-serif;cursor:pointer}
 .qp-route svg{width:42px;height:42px;flex:none;border-radius:13px;background:#e7f1ff;color:#1058b5;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;padding:10px}
 .qp-route small{display:block;font-size:14px;color:#4a607a;font-weight:500;margin-top:4px}
@@ -267,6 +377,7 @@ body.qp-on .sticky-cta,body.qp-on .chat-widget{visibility:hidden}
         okLab, send, note);
 
       lead.watch(f, "quote");
+      f.addEventListener("focusin", (e) => { if (e.target.name && e.target.type !== "hidden") lastField = e.target; });
       f.addEventListener("submit", async (e) => {
         e.preventDefault();
         if (lead.busy(f)) return;
@@ -301,10 +412,26 @@ body.qp-on .sticky-cta,body.qp-on .chat-widget{visibility:hidden}
       });
       const done = (msg) => {
         document.getElementById("cc-recover")?.remove();
+        const back = document.getElementById("qp-return");
         card.querySelector(".qp-back")?.remove();
         const closeBtn = el("button", { type: "button", class: "qp-go", text: "Close" });
         closeBtn.addEventListener("click", () => close(true));
         f.replaceWith(el("div", { class: "qp-done", role: "status" }, el("p", { text: msg }), closeBtn));
+        if (parked && parked.contains(card)) {
+          // Saved while set aside for the calendar (Book tapped during the save): the same confirmation goes where the
+          // visitor is, under the calendar's fallback line in place of the return button. The prompt is finished.
+          parked = null;
+          state = "closed";
+          const saved = el("p", { id: "qp-saved", role: "status", "aria-live": "polite" });
+          const book = document.getElementById("book");
+          const line = book && book.querySelector(".calendly-fallback");
+          if (back) back.replaceWith(saved);
+          else if (line) line.after(saved);
+          else if (book) book.prepend(saved);
+          requestAnimationFrame(() => { saved.textContent = msg; }); // filled after it is in the page, so it is announced
+          return;
+        }
+        back?.remove();
         closeBtn.focus();
       };
       card.append(f);
@@ -326,13 +453,14 @@ body.qp-on .sticky-cta,body.qp-on .chat-widget{visibility:hidden}
       });
       anchor.after(recover);
     }
-    function showForm(card) {
+    function showForm(card, plain = false) {
       card.querySelector(".qp-title").textContent = "Request a free quote";
+      actions(card, card.querySelector(".qp-head"));
       card.querySelector(".qp-sub")?.remove();
       const existing = card.querySelector(".qp-form");
       const f = existing || form(card);
       f.hidden = false;
-      if (home?.active()?.arm === "c" && !card.querySelector(".qp-back")) {
+      if (!plain && home?.active()?.arm === "c" && !card.querySelector(".qp-back")) {
         const back = el("button", { type: "button", class: "qp-back", text: "← All options" });
         back.addEventListener("click", () => {
           if (lead.busy(f) || home?.active()?.arm !== "c") return;
@@ -347,6 +475,7 @@ body.qp-on .sticky-cta,body.qp-on .chat-widget{visibility:hidden}
     }
     function choices(card) {
       card.querySelector(".qp-title").textContent = "How would you like to start?";
+      hideActions(card);
       card.querySelector(".qp-sub")?.remove();
       const route = (tag, title, sub, href, path) => {
         const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
@@ -379,6 +508,24 @@ body.qp-on .sticky-cta,body.qp-on .chat-widget{visibility:hidden}
       if (card.isConnected) quote.focus({ preventScroll: true });
     }
 
+    // Plain Call and Book, Home only, reachable before anything is answered. The same in both versions; removed while
+    // C's own choices (which already offer both) are on screen, so nothing is shown twice. Call never closes the
+    // prompt, so focus and anything typed stay put; Book steps it aside for this page's calendar.
+    function actions(card, where) {
+      if (!onHome()) return null;
+      let acts = card.querySelector(".qp-acts");
+      if (!acts) {
+        acts = el("div", { class: "qp-acts" },
+          el("a", { class: "qp-act", href: "tel:+13188807508", "aria-label": "Call 318-880-7508", text: "Call" }),
+          el("a", { class: "qp-act", href: "#book", "aria-label": "Book a free 15-minute call", text: "Book" }));
+      }
+      if (acts.parentNode !== where) where.append(acts);
+      acts.hidden = false;
+      return acts;
+    }
+    function hideActions(card) {
+      card.querySelector(".qp-acts")?.remove(); // out of the page, not just hidden: one Call and one Book link at any time
+    }
     function build(recovering = false) {
       lastFocus = document.activeElement;
       if (!document.getElementById("qp-css")) document.head.append(el("style", { id: "qp-css" }, css));
@@ -393,10 +540,14 @@ body.qp-on .sticky-cta,body.qp-on .chat-widget{visibility:hidden}
         // step 1: a small bar; the visitor opens the form
         root = el("div", { class: "qp qp-bar", role: "region", "aria-labelledby": "qp-title" }, card);
         const go = el("button", { type: "button", class: "qp-go", text: "Get my free quote" });
-        const cta = el("div", { class: "qp-cta" }, go);
+        const withActs = onHome();
+        const cta = el("div", { class: withActs ? "qp-cta qp-cta-acts" : "qp-cta" }, go);
         card.append(cta);
+        if (withActs) actions(card, cta);
         go.addEventListener("click", () => {
           ev("quote_popup_opened");
+          const acts = card.querySelector(".qp-acts");
+          if (acts && cta.contains(acts)) head.append(acts);
           cta.remove();
           if (home?.active()?.arm === "c") { choices(card); lead.trace("choices"); }
           else { showForm(card); lead.trace("form"); }
@@ -405,7 +556,7 @@ body.qp-on .sticky-cta,body.qp-on .chat-widget{visibility:hidden}
         root = el("div", { class: phone ? "qp qp-bar" : "qp qp-box", role: phone ? "region" : "dialog", "aria-modal": phone ? "false" : "true", "aria-labelledby": "qp-title" }, card);
         card.setAttribute("tabindex", "-1");
         if (!recovering && home?.active()?.arm === "c") choices(card);
-        else form(card);
+        else { form(card); actions(card, head); }
         root.addEventListener("mousedown", (e) => { if (e.target === root) close(true); });
       }
       document.addEventListener("keydown", onKey);

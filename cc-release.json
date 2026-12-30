@@ -1,6 +1,6 @@
 {
   "delivery": "on",
-  "split": false,
-  "starts_at": null,
-  "ends_at": null
+  "split": true,
+  "starts_at": "2026-12-30T06:00:00.000Z",
+  "ends_at": "2027-01-13T06:00:00.000Z"
 }
