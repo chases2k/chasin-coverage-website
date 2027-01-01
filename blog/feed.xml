@@ -6,7 +6,14 @@
     <atom:link href="https://chasincoverage.com/blog/feed.xml" rel="self" type="application/rss+xml" />
     <description>Plain-English answers about health insurance from licensed agent Chase Tabor.</description>
     <language>en-us</language>
-    <lastBuildDate>Wed, 23 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 12:00:00 GMT</lastBuildDate>
+    <item>
+      <title>How Do I Check if My Doctor Is in Network? Texas Tips Before You Buy</title>
+      <link>https://chasincoverage.com/blog/how-do-i-check-if-my-doctor-is-in-network-texas-tips-before-you-buy/</link>
+      <guid isPermaLink="true">https://chasincoverage.com/blog/how-do-i-check-if-my-doctor-is-in-network-texas-tips-before-you-buy/</guid>
+      <pubDate>Fri, 01 Jan 2027 12:00:00 GMT</pubDate>
+      <description>Check your insurance plan's directory. Call the insurer and the office to confirm your doctor is in network at the address you visit.</description>
+    </item>
     <item>
       <title>Can You Be Denied Health Insurance in Texas? When a Company Can Say No</title>
       <link>https://chasincoverage.com/blog/can-you-be-denied-health-insurance-in-texas-when-a-company-can-say-no/</link>
@@ -139,13 +146,6 @@
       <guid isPermaLink="true">https://chasincoverage.com/blog/do-small-businesses-have-to-offer-health-insurance-in-texas-what/</guid>
       <pubDate>Sun, 06 Dec 2026 12:00:00 GMT</pubDate>
       <description>No. Texas businesses with fewer than 50 full-time employees, counting part-time hours, do not have to offer health insurance and owe no federal penalty.</description>
-    </item>
-    <item>
-      <title>Can You Have Two Health Insurance Plans in Texas? How Primary and Secondary Coverage Works</title>
-      <link>https://chasincoverage.com/blog/can-you-have-two-health-insurance-plans-in-texas-how-primary-and/</link>
-      <guid isPermaLink="true">https://chasincoverage.com/blog/can-you-have-two-health-insurance-plans-in-texas-how-primary-and/</guid>
-      <pubDate>Sat, 05 Dec 2026 12:00:00 GMT</pubDate>
-      <description>Yes. You can have two health insurance plans in Texas. A state rule decides which one pays first, and the second can pay part of what is left.</description>
     </item>
   </channel>
 </rss>
