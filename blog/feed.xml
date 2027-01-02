@@ -6,7 +6,14 @@
     <atom:link href="https://chasincoverage.com/blog/feed.xml" rel="self" type="application/rss+xml" />
     <description>Plain-English answers about health insurance from licensed agent Chase Tabor.</description>
     <language>en-us</language>
-    <lastBuildDate>Fri, 01 Jan 2027 12:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 12:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Can I Use My HSA to Pay Health Insurance Premiums if I'm Self-Employed? Texas Guide</title>
+      <link>https://chasincoverage.com/blog/can-i-use-my-hsa-to-pay-health-insurance-premiums-if-im-self-employed/</link>
+      <guid isPermaLink="true">https://chasincoverage.com/blog/can-i-use-my-hsa-to-pay-health-insurance-premiums-if-im-self-employed/</guid>
+      <pubDate>Sat, 02 Jan 2027 12:00:00 GMT</pubDate>
+      <description>If you're self-employed, you generally can't use a health savings account (HSA) tax-free to pay your monthly health insurance premium.</description>
+    </item>
     <item>
       <title>How Do I Check if My Doctor Is in Network? Texas Tips Before You Buy</title>
       <link>https://chasincoverage.com/blog/how-do-i-check-if-my-doctor-is-in-network-texas-tips-before-you-buy/</link>
@@ -139,13 +146,6 @@
       <guid isPermaLink="true">https://chasincoverage.com/blog/epo-vs-ppo-in-texas-which-health-insurance-plan-type-fits-you-and-your/</guid>
       <pubDate>Sun, 06 Dec 2026 12:00:00 GMT</pubDate>
       <description>In Texas, an EPO pays only for doctors in its network, except emergencies. A PPO also pays part of the bill when you see a doctor outside the network.</description>
-    </item>
-    <item>
-      <title>Do Small Businesses Have to Offer Health Insurance in Texas? What Owners With Under 50 Employees Should Know</title>
-      <link>https://chasincoverage.com/blog/do-small-businesses-have-to-offer-health-insurance-in-texas-what/</link>
-      <guid isPermaLink="true">https://chasincoverage.com/blog/do-small-businesses-have-to-offer-health-insurance-in-texas-what/</guid>
-      <pubDate>Sun, 06 Dec 2026 12:00:00 GMT</pubDate>
-      <description>No. Texas businesses with fewer than 50 full-time employees, counting part-time hours, do not have to offer health insurance and owe no federal penalty.</description>
     </item>
   </channel>
 </rss>

@@ -56,7 +56,7 @@
   </url>
   <url>
     <loc>https://chasincoverage.com/blog/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -381,6 +381,12 @@
   <url>
     <loc>https://chasincoverage.com/blog/how-do-i-check-if-my-doctor-is-in-network-texas-tips-before-you-buy/</loc>
     <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://chasincoverage.com/blog/can-i-use-my-hsa-to-pay-health-insurance-premiums-if-im-self-employed/</loc>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
